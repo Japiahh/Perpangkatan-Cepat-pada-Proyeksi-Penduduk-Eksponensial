@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Perpangkatan Cepat pada Proyeksi Penduduk</title>
+<meta name="claude:search" content="Situs bergaya makalah jurnal tentang perbandingan running time perpangkatan iteratif (O(n)) dan rekursif fast exponentiation (O(log n)) untuk proyeksi penduduk eksponensial. Sidebar daftar isi per bab dan subbab, satu halaman per bab, plus aplikasi pengukuran dengan tabel dan grafik.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{--bg:#ebebeb;--paper:#ffffff;--side:#ffffff;--text:#1a1f26;--muted:#667085;--line:#dedede;--accent:#1e40af;--a:#b45309;--b:#0f766e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--paper:#1c1f25;--side:#181b20;--text:#e6e3dc;--muted:#9aa0a8;--line:#2d3139;--accent:#8fb0ff;--a:#f59e0b;--b:#2dd4bf;color-scheme:dark}}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{--bg:#14161a;--paper:#1c1f25;--side:#181b20;--text:#e6e3dc;--muted:#9aa0a8;--line:#2d3139;--accent:#8fb0ff;--a:#f59e0b;--b:#2dd4bf;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Source Serif 4",Georgia,"Times New Roman",serif}
+.shell{--hb:136px;display:grid;grid-template-columns:minmax(240px,20%) 1fr;min-height:100vh;min-height:100dvh}
+aside{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--paper);padding:0}
+aside nav{flex:1;min-height:0;overflow-y:auto;padding:16px 18px 24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
+footer{background:var(--paper);color:var(--text);min-height:136px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-content:center;font-size:.9rem;line-height:1.5}
+footer small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.brand,.ph{height:var(--hb);display:flex;flex-direction:column;justify-content:center;color:var(--text)}
+.brand{padding:0 18px;flex:none}
+.brand small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+.brand b{display:block;font-size:1.05rem;line-height:1.3;margin:6px 0;font-weight:600}
+#toc,#toc ul{list-style:none;margin:0;padding:0}
+#toc>li{margin-bottom:6px}
+#toc a{display:block;color:var(--muted);text-decoration:none;font-size:.92rem;line-height:1.4;padding:3px 0}
+#toc>li>a{color:var(--text);font-weight:600;padding-top:6px}
+#toc>li>a .n{color:var(--muted);margin-right:8px;font-weight:400}
+#toc ul{margin-left:22px;border-left:1px solid var(--line);padding-left:12px}
+#toc a:hover{color:var(--text)}
+#toc>li>a.on{text-decoration:underline;text-underline-offset:4px}
+#toc ul a.cur{color:var(--text);font-style:italic}
+main{min-width:0;padding:0}
+.wrap{margin:0}
+.page{display:none}.page.on{display:block}
+.ph{background:var(--paper);padding:0 24px;margin-bottom:8px}
+.ph span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.ph h1{margin:4px 0 0;font-size:1.7rem;font-weight:600;line-height:1.25}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 28px;margin:0 8px 8px;scroll-margin-top:8px}
+.sheet h2{font-size:1.12rem;margin:0 0 12px;font-weight:600}
+.sheet h2 .n{margin-right:10px;color:var(--muted);font-weight:400}
+.sheet p{margin:0 0 12px;text-align:justify;hyphens:auto}
+.ph-note{color:var(--muted);font-style:italic;border:1px dashed var(--line);border-radius:8px;padding:14px;text-align:center}
+.eq{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;margin:14px 0}
+.eq .no{text-align:right}
+.algo{border-top:1.5px solid var(--text);border-bottom:1.5px solid var(--text);margin:14px 0;padding:0 0 8px;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.algo b{display:block;font:600 14px/1.5 "Source Serif 4",Georgia,serif;padding:6px 0;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.cap{font-size:.88rem;color:var(--muted);margin:6px 0 14px;text-align:left!important}
+.cap b{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:.95rem}
+.radios{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:4px}
+.radios label,.chk{display:flex;align-items:center;gap:6px;color:var(--text);font-size:.95rem;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--paper);color:var(--text);padding:7px 14px;border-radius:6px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
+#status{color:var(--muted);font-size:.86rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;white-space:nowrap;font-variant-numeric:tabular-nums;border-top:1.5px solid var(--text);border-bottom:1.5px solid var(--text)}
+th,td{padding:6px 10px;text-align:right}
+th{border-bottom:1px solid var(--text);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.legend{display:flex;gap:18px;font-size:.88rem;flex-wrap:wrap}
+.dot{display:inline-block;width:18px;height:0;border-top:2px solid;margin-right:6px;vertical-align:middle}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--muted);font:13px "Source Serif 4",Georgia,serif}
+.empty{color:var(--muted);font-style:italic}
+@media(max-width:760px){.shell{--hb:auto;min-height:0;grid-template-columns:1fr;grid-template-rows:auto auto}aside{position:static;height:auto;max-height:34vh;border-bottom:1px solid var(--line)}.brand,.ph{padding:14px 16px}.sheet{margin:0 6px 6px;padding:18px 16px}}
+textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:.9rem;resize:vertical}
+.rg{color:var(--muted);font-size:.8rem}
+.trace{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;font-size:.9rem}
+.trace h3{font-size:.95rem;margin:0 0 6px}
+.trace ol{margin:0;padding-left:24px}
+.trace p{margin:0 0 6px;font-size:.88rem;text-align:left}
+button[hidden]{display:none}
+.drop{display:block;border:1px dashed var(--muted);border-radius:8px;padding:22px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop b{color:var(--text)}.drop.on{background:var(--bg)}
+select{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:.92rem}
+.sheet ol{margin:0 0 12px;padding-left:24px}
+.sheet li{margin-bottom:4px;text-align:justify}
+sup.fn{font-size:.7em;line-height:0;margin-left:1px}
+.fnotes{margin-top:18px;font-size:.78rem;line-height:1.5}
+.fnotes::before{content:"";display:block;width:35%;border-top:1px solid var(--text);margin-bottom:6px}
+.fnotes p{margin:0 0 3px}
+.sg{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.8em;margin:0 2px}
+.sg sup,.sg sub{vertical-align:baseline;font-size:.85em;line-height:1.1}
+.sg b{font-size:1.5em;font-weight:400}
+.ph{position:relative;padding-right:150px!important}
+.theme{position:absolute;right:24px;top:50%;transform:translateY(-50%)}
+@media(max-width:760px){.theme{right:16px}}
+.reflist p{margin:0 0 10px;padding-left:2em;text-indent:-2em}
+.reflist a,.fnotes a{color:inherit;overflow-wrap:anywhere}
+.sheet h3{font-size:.98rem;margin:18px 0 8px;font-weight:600}
+.sheet h3:first-child{margin-top:0}
+.sheet code{font-size:.85em}
+.tt{white-space:normal}
+.tt th,.tt td{text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tt th:first-child,.tt td:first-child{width:20%}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+<div class="brand"><small>Analisis Kompleksitas Algoritma</small><b>Perpangkatan Cepat pada Proyeksi Penduduk Eksponensial</b><small>Kelompok 2 · Tugas Besar 2026/2027</small></div>
+<nav><ol id="toc"></ol></nav>
+</aside>
+<main id="main"><div class="wrap">
+
+<section class="page" id="aplikasi" data-t="Aplikasi" data-app>
+<article class="sheet" data-t="Data Historis">
+<p>Laju pertumbuhan r dihitung dari data jumlah penduduk historis hasil sensus BPS (bps.go.id), sebagai laju pertumbuhan majemuk antara dua tahun sensus. Untuk wilayah lain, unggah file dari BPS atau data.go.id (CSV atau Excel).</p>
+<p class="cap" style="margin:0 0 8px"><b>Tabel 3.</b> Jumlah penduduk 34 provinsi, hasil Sensus Penduduk 2000, 2010, dan 2020.<sup class="fn" data-r="bpsT00,bpsT10,bpsT20,bpsR20"></sup></p>
+<div class="scroll" style="max-height:340px;overflow:auto" id="bpsT"></div>
+<p class="cap" id="dsrc" style="margin:6px 0 8px"></p>
+<div class="row" style="margin:10px 0 8px"><select id="bpsW" aria-label="Provinsi"></select><select id="bpsP" aria-label="Periode"></select><button id="useBps">Gunakan dataset BPS</button></div>
+<p class="cap" style="margin:0 0 14px">Data sebelum 2000 tidak dipakai. Tanda – berarti provinsi belum tercatat terpisah. Karena pemekaran, periode yang tidak sebanding tidak disediakan untuk Riau, Sulawesi Selatan, Papua, dan Kalimantan Timur; Kalimantan Utara hanya memiliki satu titik data.</p>
+<label class="drop" id="drop" for="file"><input type="file" id="file" accept=".csv,.txt,.xlsx,.xls" hidden><b>Pilih file</b> atau seret ke sini</label>
+<p class="cap" id="rres" style="margin-top:10px"></p>
+</article>
+<article class="sheet" data-t="Pengaturan">
+<div class="grid">
+<div><label for="wil">Wilayah (label)</label><select id="wil" style="width:100%"></select></div>
+<div><label for="p0">Penduduk awal P₀ (jiwa)</label><input type="number" id="p0" value="48274162" min="1"></div>
+<div><label for="r">Laju pertumbuhan r (% per tahun)</label><input type="number" id="r" value="1.57" step="0.01"></div>
+</div>
+<p class="cap" id="src" style="margin:8px 0 0"></p>
+<div style="margin-top:12px"><label>Algoritma</label>
+<div class="radios">
+<label><input type="radio" name="alg" value="iter"> Iteratif (perkalian berulang)</label>
+<label><input type="radio" name="alg" value="rec"> Rekursif (fast exponentiation)</label>
+<label><input type="radio" name="alg" value="both" checked> Keduanya</label>
+</div></div>
+<div style="margin-top:12px"><label for="sizes">Ukuran masukan t (jumlah periode proyeksi), pisahkan dengan koma</label>
+<input type="text" id="sizes" value="1,10,20,50,100,200,500,1000,2000,3000,5000,7500,10000"></div>
+<div class="grid" style="margin-top:12px"><div><label for="reps">Pengulangan pengukuran per ukuran (1–20)</label><input type="number" id="reps" value="5" min="1" max="20"></div></div>
+<div class="row"><button id="auto">Isi otomatis 1–10000</button><button id="best">Skenario terbaik</button><button id="worst">Skenario terburuk</button><button id="both">Terbaik + terburuk</button></div>
+<p class="cap" style="margin:8px 0 0">Terbaik: t = 2<sup>k</sup> (satu bit 1). Terburuk: t = 2<sup>k</sup> − 1 (semua bit 1). Skenario hanya memengaruhi jumlah perkalian algoritma rekursif.</p>
+<div class="row"><button class="primary" id="run">Jalankan</button><span id="status"></span></div>
+</article>
+<article class="sheet" data-t="Tabel">
+<p class="cap"><b>Tabel 1.</b> Perbandingan running time (µs; rata-rata dengan rentang min–maks dari pengulangan) dan jumlah perkalian.</p>
+<div class="scroll" id="tbl"><div class="empty">Tekan “Jalankan” untuk melihat hasil.</div></div>
+<p class="cap" id="valid"></p>
+<p class="cap" id="env"></p>
+<div class="row"><button id="csv" hidden>Unduh tabel (CSV)</button></div>
+</article>
+<article class="sheet" data-t="Grafik">
+<div class="row" style="margin:0 0 8px;gap:8px 20px">
+<label class="chk"><input type="radio" name="ymode" value="time" checked> Running time</label>
+<label class="chk"><input type="radio" name="ymode" value="ops"> Jumlah perkalian</label>
+<label class="chk"><input type="checkbox" id="theo"> Kurva teoretis</label>
+<label class="chk"><input type="checkbox" id="logy"> Skala log (sumbu y)</label>
+</div>
+<div class="legend" id="legend" style="margin-bottom:6px"></div>
+<div id="chart"><div class="empty">Grafik muncul setelah dijalankan.</div></div>
+<p class="cap"><b>Gambar 1.</b> <span id="figcap">Running time terhadap ukuran masukan t.</span> <span id="cross"></span></p>
+<div class="row"><button id="svg" hidden>Unduh grafik (SVG)</button></div>
+</article>
+<article class="sheet" data-t="Rasio Penggandaan">
+<p>Rasio T(2n)/T(n) menunjukkan kelas kompleksitas: mendekati 2 untuk O(n) dan mendekati 1 untuk O(log n). Rasio jumlah perkalian bebas dari derau pengukuran.</p>
+<div class="row" style="margin:0 0 10px"><label for="n0" style="margin:0">n awal</label><input type="number" id="n0" value="1000" min="1" style="width:110px"><button id="dbl">Hitung rasio</button></div>
+<p class="cap"><b>Tabel 2.</b> Rasio penggandaan ukuran masukan (n, 2n, 4n, ...).</p>
+<div class="scroll" id="dtbl"><div class="empty">Tekan “Hitung rasio”.</div></div>
+</article>
+<article class="sheet" data-t="Proyeksi">
+<div class="row" style="margin:0 0 10px"><label for="y0" style="margin:0">Tahun dasar</label><input type="number" id="y0" value="2020" style="width:100px"><label for="hz" style="margin:0">Horizon (tahun)</label><input type="number" id="hz" value="10" min="1" max="100" style="width:90px"><button id="proj">Hitung proyeksi</button></div>
+<div class="scroll" id="ptbl"><div class="empty">Tekan “Hitung proyeksi”.</div></div>
+<div id="pchart" style="margin-top:16px"></div>
+<p class="cap" id="pcap"></p>
+</article>
+<article class="sheet" data-t="Jejak Langkah">
+<p>Penelusuran perhitungan x<sup>n</sup> untuk n kecil dengan x = 1 + r, membandingkan perkalian berulang dengan pemanggilan rekursif.</p>
+<div class="row" style="margin:0 0 12px"><label for="tn" style="margin:0">n (1–30)</label><input type="number" id="tn" value="13" min="1" max="30" style="width:90px"><button id="trace">Telusuri</button></div>
+<div class="trace" id="trc"></div>
+</article>
+<article class="sheet" data-t="Author">
+<h3>Author</h3>
+<p>Created by Kelompok 2 · Kelas IF-49-06</p>
+<div class="scroll"><table><thead><tr><th>No.</th><th>Nama</th><th>NIM</th></tr></thead><tbody>
+<tr><td>1</td><td>Mochamad Rizkyka Zainal Rafi`i</td><td>103012500055</td></tr>
+<tr><td>2</td><td>Rayhan Muzab Fauzan</td><td>103012530021</td></tr>
+<tr><td>3</td><td>Lazhi Nadri Ramadhan</td><td>103012500295</td></tr>
+</tbody></table></div>
+</article>
+</section>
+
+<section class="page" id="bab-1" data-t="Pendahuluan">
+<article class="sheet" data-t="Latar Belakang">
+<p>Mata kuliah Analisis Kompleksitas Algoritma bertujuan agar mahasiswa memahami kompleksitas waktu, mampu menghitung kompleksitas waktu asimtotik untuk algoritma iteratif maupun rekursif, serta mampu menentukan apakah suatu algoritma tepat digunakan untuk persoalan tertentu dari sisi efisiensi. Kemampuan tersebut dievaluasi melalui tes tertulis. Namun, untuk melihat esensi perhitungan kompleksitas algoritma, mahasiswa perlu mempraktikkan secara langsung efek dari perbedaan efisiensi dua algoritma, sehingga diperlukan pengerjaan tugas besar.</p>
+<p>Tugas besar ini mengambil topik perpangkatan cepat (<i>fast exponentiation</i>), yaitu perbandingan antara algoritma perpangkatan naif dengan kompleksitas O(n) dan algoritma perpangkatan cepat dengan kompleksitas O(log n). Studi kasus yang digunakan berasal dari bidang kependudukan (publik/pemerintahan), yaitu proyeksi pertumbuhan penduduk per wilayah menggunakan model eksponensial berdasarkan data jumlah penduduk historis dari Badan Pusat Statistik (BPS) dan data.go.id.</p>
+<p>Pada model eksponensial, proyeksi jumlah penduduk dihitung melalui operasi perpangkatan, sehingga pemilihan algoritma perpangkatan menjadi inti dari komputasinya. Oleh karena itu, kasus ini sesuai untuk membandingkan efisiensi algoritma iteratif dan algoritma rekursif.</p>
+</article>
+<article class="sheet" data-t="Rumusan Masalah">
+<p>Berdasarkan latar belakang tersebut, rumusan masalah dalam tugas besar ini adalah sebagai berikut.</p>
+<ol>
+<li>Bagaimana algoritma iteratif dan algoritma rekursif untuk menghitung perpangkatan pada proyeksi pertumbuhan penduduk dengan model eksponensial?</li>
+<li>Bagaimana kelas kompleksitas waktu dari masing-masing algoritma?</li>
+<li>Bagaimana perbandingan <i>running time</i> kedua algoritma pada berbagai ukuran masukan?</li>
+</ol>
+</article>
+<article class="sheet" data-t="Tujuan">
+<p>Tujuan umum tugas besar ini adalah mengasah kemampuan mahasiswa dalam membandingkan dua algoritma dari sisi efisiensi, sehingga mahasiswa memahami pentingnya efisiensi suatu algoritma. Secara khusus, tujuan yang ingin dicapai adalah sebagai berikut.</p>
+<ol>
+<li>Menentukan algoritma iteratif dan algoritma rekursif untuk menghitung perpangkatan pada proyeksi pertumbuhan penduduk, beserta alasan pemilihannya.</li>
+<li>Membangun aplikasi sederhana yang mengimplementasikan kedua algoritma tersebut.</li>
+<li>Menentukan kelas kompleksitas waktu masing-masing algoritma dan menganalisis <i>running time</i> keduanya pada berbagai ukuran masukan.</li>
+<li>Membandingkan efisiensi kedua algoritma berdasarkan hasil analisis dan grafik <i>running time</i>.</li>
+</ol>
+</article>
+<article class="sheet" data-t="Batasan Masalah">
+<p>Ruang lingkup tugas besar ini dibatasi sebagai berikut.</p>
+<ol>
+<li>Topik yang dibahas adalah perpangkatan cepat (<i>fast exponentiation</i>) dengan studi kasus proyeksi pertumbuhan penduduk menggunakan model eksponensial.</li>
+<li>Data yang digunakan adalah data jumlah penduduk historis dari BPS / data.go.id untuk satu wilayah.</li>
+<li>Algoritma yang dibandingkan adalah satu algoritma iteratif dan satu algoritma rekursif.</li>
+<li>Aplikasi yang dibuat berbasis web dengan fitur minimal sesuai ketentuan tugas: antarmuka utama, pilihan algoritma, penentuan ukuran masukan, tabel perbandingan <i>running time</i>, dan grafik <i>running time</i>.</li>
+<li>Efisiensi yang dianalisis dibatasi pada kompleksitas waktu, dengan pengujian pada berbagai ukuran masukan.</li>
+</ol>
+</article>
+</section>
+
+<section class="page" id="bab-2" data-t="Landasan Teori">
+<article class="sheet" data-t="Kompleksitas Waktu">
+<p>Suatu algoritma tidak cukup hanya benar, tetapi juga harus efisien. Analisis algoritma bertujuan mengukur efisiensi algoritma dari segi waktu maupun ruang memori, serta membandingkan dua algoritma atau lebih untuk masalah yang sama.<sup class="fn" data-r="tc"></sup></p>
+<p>Efisiensi waktu diukur terhadap ukuran masukan (<i>input size</i>), yaitu parameter n yang menyatakan besar masukan, misalnya banyaknya elemen pada larik untuk pengurutan dan pencarian, atau derajat polinomial untuk perhitungan polinomial. Selain itu, ditetapkan pula operasi dasar (<i>basic operation</i>), yaitu operasi terpenting yang paling banyak memakan waktu pada iterasi terdalam algoritma.<sup class="fn" data-r="tc"></sup></p>
+<p>Misalkan C(n) menyatakan banyaknya eksekusi operasi dasar dan c<sub>op</sub> menyatakan waktu eksekusi satu operasi dasar pada suatu komputer. Waktu jalan (<i>running time</i>) algoritma dapat diaproksimasi dengan persamaan <span class="eqr" data-k="runtime"></span>.<sup class="fn" data-r="tc"></sup></p>
+<div class="eq"><span></span><span><i>T</i>(<i>n</i>) ≈ <i>c</i><sub>op</sub> · <i>C</i>(<i>n</i>)</span><span class="no" data-k="runtime"></span></div>
+<p>Untuk ukuran masukan yang besar, pengaruh c<sub>op</sub> tidak signifikan dibandingkan dengan banyaknya operasi dasar yang dieksekusi. Oleh karena itu, kompleksitas waktu pada umumnya dihitung berdasarkan banyaknya eksekusi operasi dasar saja, tanpa memperhatikan c<sub>op</sub>.<sup class="fn" data-r="tc"></sup></p>
+<p>Apabila banyaknya iterasi bergantung pada data masukan, kompleksitas waktu dibedakan menjadi kasus terbaik T<sub>min</sub>(n), kasus terburuk T<sub>max</sub>(n), dan kasus rata-rata T<sub>avg</sub>(n). Pada pencarian beruntun (<i>sequential search</i>), misalnya, T<sub>min</sub>(n) = 1, T<sub>max</sub>(n) = n, dan T<sub>avg</sub>(n) = (n + 1)/2.<sup class="fn" data-r="tc"></sup></p>
+</article>
+<article class="sheet" data-t="Notasi Asimtotik">
+<p>Pada ukuran masukan yang cukup besar, suku berpangkat tertinggi suatu fungsi mendominasi nilai fungsi tersebut. Pada f(n) = 0,1n² + n + 100, misalnya, untuk n = 1000 suku kuadratik bernilai 100.000 sedangkan f(n) = 101.100. Oleh karena itu, dalam penentuan kelas kompleksitas hanya pangkat tertinggi yang dipertimbangkan, sehingga g(n) = 5n² + 100n + 20 tergolong berorde n².<sup class="fn" data-r="asy"></sup></p>
+<p>Perilaku asimtotik dinyatakan dengan tiga notasi, yaitu O, Ω, dan Θ, yang hanya menjelaskan perilaku fungsi setelah suatu titik n<sub>0</sub> tertentu. Secara analogi, O menyerupai relasi ≤, Ω menyerupai ≥, dan Θ menyerupai =. Definisi formalnya diberikan pada persamaan <span class="eqr" data-k="o"></span> sampai <span class="eqr" data-k="th"></span>, dengan c, c<sub>1</sub>, dan c<sub>2</sub> konstanta positif serta n<sub>0</sub> bilangan bulat tak negatif.<sup class="fn" data-r="asy"></sup></p>
+<div class="eq"><span></span><span><i>O</i>(<i>f</i>(<i>n</i>)) = { <i>g</i>(<i>n</i>) | 0 ≤ <i>g</i>(<i>n</i>) ≤ <i>c</i>·<i>f</i>(<i>n</i>) untuk semua <i>n</i> ≥ <i>n</i><sub>0</sub> }</span><span class="no" data-k="o"></span></div>
+<div class="eq"><span></span><span>Ω(<i>f</i>(<i>n</i>)) = { <i>g</i>(<i>n</i>) | 0 ≤ <i>c</i>·<i>f</i>(<i>n</i>) ≤ <i>g</i>(<i>n</i>) untuk semua <i>n</i> ≥ <i>n</i><sub>0</sub> }</span><span class="no" data-k="om"></span></div>
+<div class="eq"><span></span><span>Θ(<i>f</i>(<i>n</i>)) = { <i>g</i>(<i>n</i>) | <i>c</i><sub>1</sub>·<i>f</i>(<i>n</i>) ≤ <i>g</i>(<i>n</i>) ≤ <i>c</i><sub>2</sub>·<i>f</i>(<i>n</i>) untuk semua <i>n</i> ≥ <i>n</i><sub>0</sub> }</span><span class="no" data-k="th"></span></div>
+<p>Sebagai contoh, n² + 10n ∈ O(n²) karena untuk n ≥ 10 berlaku n² + 10n ≤ 2n², yaitu dengan c = 2 dan n<sub>0</sub> = 10.<sup class="fn" data-r="asy"></sup></p>
+<p>Notasi asimtotik memiliki sifat berikut. Jika f<sub>1</sub>(n) ∈ O(g<sub>1</sub>(n)) dan f<sub>2</sub>(n) ∈ O(g<sub>2</sub>(n)), maka f<sub>1</sub>(n) + f<sub>2</sub>(n) ∈ O(max{g<sub>1</sub>(n), g<sub>2</sub>(n)}) dan f<sub>1</sub>(n) · f<sub>2</sub>(n) ∈ O(g<sub>1</sub>(n) · g<sub>2</sub>(n)). Sifat yang sama berlaku pula untuk notasi Θ dan Ω.<sup class="fn" data-r="asy"></sup></p>
+<p>Kelas efisiensi dasar yang umum dijumpai, dari pertumbuhan paling lambat hingga paling cepat, adalah konstan (1), logaritmik (log n), linear (n), n log n, kuadratik (n²), kubik (n³), eksponensial (2<sup>n</sup>), dan faktorial (n!).<sup class="fn" data-r="asy"></sup></p>
+</article>
+<article class="sheet" data-t="Analisis Algoritma Iteratif">
+<p>Perhitungan kompleksitas algoritma iteratif mengikuti rancangan umum berikut.<sup class="fn" data-r="it"></sup></p>
+<ol>
+<li>Menentukan parameter yang menjadi ukuran masukan.</li>
+<li>Mengidentifikasi operasi dasar.</li>
+<li>Memeriksa apakah banyaknya eksekusi operasi dasar hanya bergantung pada ukuran masukan. Jika ada properti lain yang memengaruhi, ditentukan kasus terbaik, terburuk, dan rata-rata.</li>
+<li>Menyatakan banyaknya eksekusi operasi dasar dalam bentuk penjumlahan (sigma).</li>
+<li>Menentukan orde laju pertumbuhan dengan aturan dasar dan aturan manipulasi penjumlahan.</li>
+</ol>
+<p>Aturan dasar penjumlahan yang digunakan adalah sebagai berikut, sedangkan aturan manipulasinya adalah konstanta dapat dikeluarkan dari penjumlahan dan penjumlahan dapat dipecah untuk suku yang dijumlahkan atau dikurangkan.<sup class="fn" data-r="it"></sup></p>
+<div class="eq"><span></span><span><span class="sg"><sup><i>u</i></sup><b>∑</b><sub><i>i</i>=<i>l</i></sub></span> 1 = <i>u</i> − <i>l</i> + 1 &nbsp;(<i>l</i> ≤ <i>u</i>)</span><span class="no" data-k="s1"></span></div>
+<div class="eq"><span></span><span><span class="sg"><sup><i>n</i></sup><b>∑</b><sub><i>i</i>=1</sub></span> <i>i</i> = 1 + 2 + … + <i>n</i> = <i>n</i>(<i>n</i> + 1)/2 ≈ <i>n</i>²/2 ∈ <i>O</i>(<i>n</i>²)</span><span class="no" data-k="s2"></span></div>
+<p>Sebagai contoh, pada algoritma pencarian nilai maksimum untuk larik A[0..n−1], operasi dasarnya adalah perbandingan A[i] &gt; maxval. Banyaknya perbandingan hanya bergantung pada n, yaitu C(n) = <span class="sg"><sup><i>n</i>−1</sup><b>∑</b><sub><i>i</i>=1</sub></span> 1 = n − 1 ∈ O(n).<sup class="fn" data-r="it"></sup> Pada algoritma pengecekan elemen unik dengan dua gelung bersarang, kasus terburuknya menghasilkan C<sub>worst</sub>(n) = n(n − 1)/2 ∈ O(n²).<sup class="fn" data-r="it"></sup></p>
+<p>Gelung yang membagi dua nilai n pada setiap iterasi menghasilkan pertumbuhan logaritmik. Pada algoritma penghitung digit biner, untuk n = 2<sup>k</sup> terdapat log<sub>2</sub> n + 1 perbandingan sehingga kompleksitasnya O(log n).<sup class="fn" data-r="it"></sup></p>
+</article>
+<article class="sheet" data-t="Analisis Algoritma Rekursif">
+<p>Langkah penentuan kompleksitas algoritma rekursif serupa dengan algoritma iteratif, tetapi banyaknya operasi dasar dinyatakan dengan relasi rekurensi. Langkahnya adalah menentukan ukuran masukan, mengidentifikasi operasi dasar, menentukan kasus terbaik, terburuk, dan rata-rata bila ada, menyusun relasi rekurensi beserta kondisi awal untuk C(n), lalu menyelesaikan relasi tersebut untuk memperoleh orde pertumbuhannya.<sup class="fn" data-r="reca"></sup></p>
+<p>Sebagai contoh, algoritma perpangkatan rekursif power(x, n) yang mengembalikan x<sup>n</sup> dengan satu perkalian pada setiap pemanggilan memiliki operasi dasar berupa perkalian. Banyaknya perkalian M(n) memenuhi M(0) = 0 dan M(n) = M(n − 1) + 1 untuk n &gt; 0. Dengan substitusi mundur diperoleh M(n) = M(n − 1) + 1 = M(n − 2) + 2 = … = M(n − i) + i = M(0) + n = n, sehingga M(n) ∈ O(n).<sup class="fn" data-r="reca"></sup></p>
+<p>Selain substitusi, relasi rekurensi dapat diselesaikan dengan persamaan karakteristik dan peubah variabel.<sup class="fn" data-r="reca,recb"></sup> Relasi rekurensi linier homogen berbentuk a<sub>0</sub>t<sub>n</sub> + a<sub>1</sub>t<sub>n−1</sub> + … + a<sub>k</sub>t<sub>n−k</sub> = 0, dengan koefisien konstan; disebut linier karena setiap t<sub>i</sub> berpangkat satu dan homogen karena kombinasi liniernya sama dengan nol. Persamaan karakteristiknya adalah a<sub>0</sub>r<sup>k</sup> + a<sub>1</sub>r<sup>k−1</sup> + … + a<sub>k</sub> = 0. Jika terdapat k akar berbeda r<sub>1</sub>, …, r<sub>k</sub>, solusinya adalah t<sub>n</sub> = c<sub>1</sub>r<sub>1</sub><sup>n</sup> + … + c<sub>k</sub>r<sub>k</sub><sup>n</sup>; untuk akar r yang berganda m, solusinya memuat r<sup>n</sup>, nr<sup>n</sup>, …, n<sup>m−1</sup>r<sup>n</sup>. Konstanta c<sub>i</sub> ditentukan dari kondisi awal.<sup class="fn" data-r="reca"></sup></p>
+<p>Sebagai contoh, relasi t<sub>n</sub> − 3t<sub>n−1</sub> − 4t<sub>n−2</sub> = 0 dengan t<sub>0</sub> = 0 dan t<sub>1</sub> = 1 memiliki persamaan karakteristik r² − 3r − 4 = 0, yaitu (r − 4)(r + 1) = 0, sehingga t<sub>n</sub> = c<sub>1</sub>4<sup>n</sup> + c<sub>2</sub>(−1)<sup>n</sup>. Kondisi awal menghasilkan c<sub>1</sub> = 1/5 dan c<sub>2</sub> = −1/5.<sup class="fn" data-r="reca"></sup></p>
+<p>Untuk relasi linier non-homogen a<sub>0</sub>t<sub>n</sub> + … + a<sub>k</sub>t<sub>n−k</sub> = b<sup>n</sup>p(n), dengan p(n) polinomial berderajat d, persamaan karakteristiknya adalah (a<sub>0</sub>r<sup>k</sup> + … + a<sub>k</sub>)(r − b)<sup>d+1</sup> = 0.<sup class="fn" data-r="recb"></sup></p>
+<p>Teknik peubah variabel digunakan untuk relasi yang suku rekursifnya membagi n, misalnya T(n) = T(n/2) + 1 untuk n &gt; 1 dengan n = 2<sup>k</sup> dan T(1) = 1. Substitusi n = 2<sup>k</sup> menghasilkan t<sub>k</sub> = t<sub>k−1</sub> + 1 dengan persamaan karakteristik (r − 1)(r − 1) = 0, sehingga t<sub>k</sub> = c<sub>1</sub> + c<sub>2</sub>k. Dengan mengembalikan k = log<sub>2</sub> n dan menggunakan kondisi awal diperoleh solusi pada persamaan <span class="eqr" data-k="bagi"></span>.<sup class="fn" data-r="recb"></sup></p>
+<div class="eq"><span></span><span><i>T</i>(<i>n</i>) = 1 + log<sub>2</sub> <i>n</i> ∈ <i>O</i>(log <i>n</i>)</span><span class="no" data-k="bagi"></span></div>
+</article>
+<article class="sheet" data-t="Perpangkatan Cepat (Fast Exponentiation)"><p>Perpangkatan x<sup>n</sup>, dengan n bilangan bulat tak negatif, dapat dihitung secara naif dengan mengalikan x berulang kali sehingga banyaknya perkalian sebanding dengan n. Perpangkatan cepat (<i>fast exponentiation</i>), dikenal juga sebagai <i>exponentiation by squaring</i>, mengurangi banyaknya perkalian dengan menggunakan kembali hasil pangkat yang lebih kecil melalui pengkuadratan.<sup class="fn" data-r="lev,clrs"></sup></p>
+<p>Gagasan dasarnya adalah membagi dua eksponen pada setiap langkah (<i>decrease-by-half</i>), sebagaimana dinyatakan pada persamaan <span class="eqr" data-k="fe"></span>.<sup class="fn" data-r="lev"></sup></p>
+<div class="eq"><span></span><span><i>x<sup>n</sup></i> = 1, jika <i>n</i> = 0;<br><i>x<sup>n</sup></i> = (<i>x</i><sup><i>n</i>/2</sup>)², jika <i>n</i> genap;<br><i>x<sup>n</sup></i> = (<i>x</i><sup>(<i>n</i>−1)/2</sup>)² · <i>x</i>, jika <i>n</i> ganjil</span><span class="no" data-k="fe"></span></div>
+
+<p>Nilai pangkat setengah cukup dihitung satu kali, disimpan, lalu dikuadratkan. Jika fungsi rekursif dipanggil dua kali untuk nilai yang sama, banyaknya perkalian kembali menjadi linear.</p>
+<p>Sebagai contoh, untuk n = 13 urutan eksponen yang dipanggil adalah 13 → 6 → 3 → 1 → 0. Saat kembali dari rekursi dihitung x¹ = 1² · x, x³ = (x¹)² · x, x⁶ = (x³)², dan x¹³ = (x⁶)² · x. Total perkaliannya 7, sedangkan perkalian berulang memerlukan 13. Pola ini berkaitan dengan representasi biner 13 = 1101<sub>2</sub>: setiap bit memerlukan satu pengkuadratan dan setiap bit bernilai 1 memerlukan satu perkalian tambahan dengan x.<sup class="fn" data-r="clrs"></sup></p></article>
+<article class="sheet" data-t="Model Pertumbuhan Penduduk Eksponensial">
+<p>Pertumbuhan penduduk dimodelkan secara eksponensial menurut persamaan <span class="eqr" data-k="model"></span>, dengan P₀ sebagai jumlah penduduk awal, r sebagai laju pertumbuhan per periode, dan t sebagai jumlah periode proyeksi. Komputasi inti persamaan tersebut adalah perpangkatan (1 + r)<sup>t</sup>, sehingga efisiensi proyeksi ditentukan oleh algoritma perpangkatan yang digunakan.</p>
+<div class="eq"><span></span><span><i>P</i>(<i>t</i>) = <i>P</i>₀ · (1 + <i>r</i>)<sup><i>t</i></sup></span><span class="no" data-k="model"></span></div>
+</article>
+</section>
+
+<section class="page" id="bab-3" data-t="Pembahasan">
+<article class="sheet" data-t="Studi Kasus dan Data">
+<h3>3.1.1 Gambaran Studi Kasus</h3>
+<p>Studi kasus dalam tugas ini adalah proyeksi jumlah penduduk Provinsi Jawa Barat dengan model pertumbuhan eksponensial pada persamaan <span class="eqr" data-k="model"></span>. Data historis diambil dari tiga sensus penduduk yang diselenggarakan Badan Pusat Statistik (BPS), yaitu SP2000, SP2010, dan SP2020. Dari data tersebut ditentukan dua masukan model, yaitu jumlah penduduk awal P₀, yang diambil dari sensus terakhir (SP2020), dan laju pertumbuhan r. Laju r dihitung sebagai laju pertumbuhan majemuk antara dua tahun sensus menurut persamaan <span class="eqr" data-k="laju"></span>.</p>
+<div class="eq"><span></span><span><i>r</i> = (<i>P</i><sub><i>z</i></sub> / <i>P</i><sub><i>a</i></sub>)<sup>1/(<i>z</i> − <i>a</i>)</sup> − 1</span><span class="no" data-k="laju"></span></div>
+<p>dengan P<sub>a</sub> dan P<sub>z</sub> berturut-turut adalah jumlah penduduk pada tahun sensus awal a dan tahun sensus akhir z. Periode 2010–2020 dipakai sebagai periode utama karena paling mutakhir, sedangkan periode 2000–2010 dan 2000–2020 dipakai sebagai pembanding.</p>
+<p>Setelah P₀ dan r diperoleh, komputasi inti proyeksi adalah perpangkatan (1 + r)<sup>t</sup>. Pada Algoritma 1 dan Algoritma 2, bilangan yang dipangkatkan adalah x = 1 + r, yaitu bilangan riil yang sedikit di atas 1 (untuk Jawa Barat periode 2010–2020, x ≈ 1,0115), dan eksponennya adalah n = t, yaitu banyaknya tahun proyeksi. Dengan demikian, data BPS menentukan nilai x, sedangkan ukuran masukan yang divariasikan pada kedua algoritma adalah t.</p>
+<p>Jawa Barat dipilih karena tiga alasan. Pertama, provinsi ini berpenduduk terbanyak pada ketiga sensus dan memuat sekitar 17–18% penduduk Indonesia (Tabel 6). Kedua, angkanya tersedia pada ketiga sensus dengan cakupan wilayah yang sebanding, sebab Banten sudah tercatat sebagai provinsi tersendiri pada SP2000 sehingga tidak memengaruhi angka 2000, 2010, maupun 2020. Ketiga, tiga titik data memungkinkan penghitungan tiga laju pertumbuhan sehingga pengaruh pemilihan periode terhadap nilai x dapat ditunjukkan. Aplikasi pada tugas ini juga menyediakan provinsi lain, sehingga prosedur yang sama dapat diterapkan pada wilayah berbeda.</p>
+
+<h3>3.1.2 Sumber Data</h3>
+<p>Data yang digunakan adalah data sekunder berupa jumlah penduduk menurut provinsi hasil sensus penduduk BPS. Angka tahun 2020 dan 2010 diambil dari tabel pada portal sensus BPS (sensus.bps.go.id),<sup class="fn" data-r="bpsT20,bpsT10"></sup> sedangkan angka tahun 2000 mengacu pada tabel statistik BPS “Penduduk Indonesia menurut Provinsi 1971, 1980, 1990, 1995, 2000 dan 2010”,<sup class="fn" data-r="bpsT00"></sup> yang bersumber dari Sensus Penduduk 1971, 1980, 1990, dan 2000 serta Survei Penduduk Antar Sensus (SUPAS) 1995. Data sebelum 2000 tidak digunakan agar cakupan wilayah tidak terpengaruh pemekaran Banten dari Jawa Barat.</p>
+<p>Seluruh angka merupakan hasil pencacahan sensus yang dinyatakan dalam jiwa. Hasil SP2020 mencatat 270,20 juta penduduk Indonesia pada September 2020, bertambah 32,56 juta jiwa dibandingkan hasil SP2010.<sup class="fn" data-r="bpsR20"></sup> BPS juga mempublikasikan laju pertumbuhan penduduk nasional sebesar 1,25% per tahun pada 2010–2020 dan 1,49% per tahun pada 2000–2010. Karakteristik ketiga sensus diringkas pada Tabel 4.</p>
+<p class="cap"><b>Tabel 4.</b> Karakteristik tiga sensus penduduk yang digunakan.</p>
+<div class="scroll"><table><thead><tr><th>Sensus</th><th>Waktu pelaksanaan</th><th>Penduduk Indonesia (jiwa)</th><th>Provinsi dalam data</th><th>Laju nasional per tahun menurut BPS</th></tr></thead><tbody>
+<tr><td>SP2000</td><td>Juni 2000</td><td>206.264.595</td><td>30</td><td>–</td></tr>
+<tr><td>SP2010</td><td>Mei 2010</td><td>237.641.326</td><td>33</td><td>1,49% (2000–2010)</td></tr>
+<tr><td>SP2020</td><td>September 2020</td><td>270.203.917</td><td>34</td><td>1,25% (2010–2020)</td></tr>
+</tbody></table></div>
+<p class="cap">Catatan: jumlah provinsi adalah provinsi yang memiliki angka pada sensus tersebut. Provinsi hasil pemekaran belum tercatat terpisah pada sensus sebelum pembentukannya.</p>
+
+<h3>3.1.3 Spesifikasi Data</h3>
+<p>Tabel 5 merangkum spesifikasi tabel sumber BPS yang digunakan. Tabel SP2010 menyajikan penduduk menurut provinsi, daerah perkotaan/perdesaan, dan jenis kelamin, sedangkan tabel SP2020 menyajikan penduduk menurut provinsi, kelompok umur lima tahunan, dan jenis kelamin. Dari kedua tabel hanya nilai total (seluruh daerah atau seluruh umur, laki-laki dan perempuan) yang digunakan, karena model pada persamaan <span class="eqr" data-k="model"></span> hanya memerlukan jumlah penduduk total suatu wilayah. Kolom lainnya, seperti perkotaan/perdesaan dan kelompok umur, tidak dipakai.</p>
+<p class="cap"><b>Tabel 5.</b> Spesifikasi tabel sumber data BPS.<sup class="fn" data-r="bpsT10,bpsT20"></sup></p>
+<div class="scroll"><table class="tt"><thead><tr><th>Aspek</th><th>Tabel SP2010</th><th>Tabel SP2020</th></tr></thead><tbody>
+<tr><td>Alamat</td><td>sensus.bps.go.id/topik/tabular/sp2010/10/0/0</td><td>sensus.bps.go.id/topik/tabular/sp2020/3/1/2</td></tr>
+<tr><td>Indikator</td><td>Jumlah Penduduk</td><td>Jumlah Penduduk; Jumlah Penduduk menurut Administrasi Kependudukan</td></tr>
+<tr><td>Satuan</td><td>Jiwa</td><td>Jiwa</td></tr>
+<tr><td>Baris</td><td>33 provinsi dan total Indonesia, dengan kode BPS dua digit</td><td>34 provinsi dan total Indonesia, dengan kode BPS dua digit</td></tr>
+<tr><td>Kolom</td><td>Perkotaan, Perdesaan, dan Total, masing-masing menurut laki-laki, perempuan, dan total (9 kolom)</td><td>Kelompok umur 0–4 sampai 95+, tidak terjawab, dan total, masing-masing menurut laki-laki, perempuan, dan total</td></tr>
+<tr><td>Nilai yang dipakai</td><td>Kolom Total, Total</td><td>Kolom Total, Total pada blok Jumlah Penduduk (hasil sensus)</td></tr>
+<tr><td>Total nasional</td><td>237.641.326</td><td>270.203.917</td></tr>
+<tr><td>Konsep penduduk</td><td>Menetap paling sedikit 6 bulan, atau kurang dari 6 bulan tetapi bermaksud menetap</td><td>Berdomisili 1 tahun atau lebih, atau kurang dari 1 tahun tetapi bertujuan menetap 1 tahun atau lebih</td></tr>
+<tr><td>Penerbit</td><td>BPS</td><td>BPS (Jumlah Penduduk); Kementerian Dalam Negeri (Administrasi Kependudukan)</td></tr>
+<tr><td>Frekuensi pembaruan</td><td>Lebih dari dua tahunan</td><td>Lebih dari dua tahunan (sensus); semesteran (Administrasi Kependudukan)</td></tr>
+<tr><td>Format akses</td><td>Tabel HTML dan ekspor JSON</td><td>Tabel HTML</td></tr>
+</tbody></table></div>
+<p>Tabel SP2000 berbentuk matriks dengan provinsi pada baris dan tahun pada kolom (1971, 1980, 1990, 1995, 2000, dan 2010). Kolom 1995 berasal dari SUPAS, bukan sensus, dan tidak digunakan. Pada tabel ini Jawa Barat tahun 1995 tercatat 39.206.787 jiwa, lebih besar daripada angka tahun 2000 sebesar 35.729.537 jiwa karena angka 1995 masih mencakup Banten.</p>
+<p>Ekspor JSON tabel SP2010 memuat 603 baris dengan bidang antara lain id_wilayah, kode_wilayah, nama_wilayah, level_wilayah, nama_indikator, nama_kategori_1 sampai nama_kategori_5, period, dan nilai. Jumlah penduduk total provinsi diperoleh dari baris yang kategori perkotaan/perdesaan dan kategori jenis kelaminnya sama-sama bernilai “Total”. Pada contoh yang diperiksa, baris tingkat provinsi tercatat ganda sehingga perlu dideduplikasi sebelum diolah.</p>
+<p>Data studi kasus Jawa Barat dan perhitungan laju pertumbuhannya disajikan pada Tabel 6 dan Tabel 7. Data lengkap seluruh provinsi disajikan pada Tabel 3.</p>
+<p class="cap"><b>Tabel 6.</b> Jumlah penduduk Jawa Barat dan Indonesia hasil sensus.</p>
+<div class="scroll"><table><thead><tr><th>Sensus</th><th>Jawa Barat (jiwa)</th><th>Indonesia (jiwa)</th><th>Porsi Jawa Barat (%)</th></tr></thead><tbody>
+<tr><td>SP2000</td><td>35.729.537</td><td>206.264.595</td><td>17,32</td></tr>
+<tr><td>SP2010</td><td>43.053.732</td><td>237.641.326</td><td>18,12</td></tr>
+<tr><td>SP2020</td><td>48.274.162</td><td>270.203.917</td><td>17,87</td></tr>
+</tbody></table></div>
+<p class="cap"><b>Tabel 7.</b> Laju pertumbuhan majemuk penduduk Jawa Barat menurut persamaan <span class="eqr" data-k="laju"></span>.</p>
+<div class="scroll"><table><thead><tr><th>Periode</th><th>Selang (tahun)</th><th>P<sub>a</sub> (jiwa)</th><th>P<sub>z</sub> (jiwa)</th><th>Pertambahan (jiwa)</th><th>r (% per tahun)</th></tr></thead><tbody>
+<tr><td>2000–2010</td><td>10</td><td>35.729.537</td><td>43.053.732</td><td>7.324.195</td><td>1,88</td></tr>
+<tr><td>2010–2020</td><td>10</td><td>43.053.732</td><td>48.274.162</td><td>5.220.430</td><td>1,15</td></tr>
+<tr><td>2000–2020</td><td>20</td><td>35.729.537</td><td>48.274.162</td><td>12.544.625</td><td>1,52</td></tr>
+</tbody></table></div>
+<p>Dengan periode utama 2010–2020, masukan model untuk Jawa Barat adalah P₀ = 48.274.162 jiwa pada tahun dasar 2020 dan r = 1,15% per tahun. Sebagai gambaran, proyeksi untuk t = 10 tahun menghasilkan P(10) ≈ 54,13 juta jiwa pada tahun 2030.</p>
+
+<h3>3.1.4 Praproses dan Validasi Data</h3>
+<p>Data dari tabel sumber disusun menjadi satu berkas CSV melalui langkah berikut.</p>
+<ol>
+<li>Nilai total setiap provinsi diambil dari kolom Total pada tabel sumber (Tabel 5).</li>
+<li>Nama provinsi disamakan dengan nama yang berlaku saat ini dan dikunci dengan kode BPS dua digit, karena penamaannya berbeda antarsensus, misalnya “Nanggroe Aceh Darussalam” pada SP2010 dan “Aceh” pada SP2020.</li>
+<li>Angka disimpan sebagai bilangan bulat tanpa pemisah ribuan. Sel dibiarkan kosong, bukan bernilai 0, apabila provinsi belum berdiri sendiri pada sensus tersebut, yaitu Kepulauan Riau, Sulawesi Barat, dan Papua Barat pada 2000, serta Kalimantan Utara pada 2000 dan 2010.</li>
+<li>Jumlah seluruh provinsi pada setiap tahun dibandingkan dengan total nasional resmi BPS (206.264.595; 237.641.326; dan 270.203.917). Ketiganya sama persis, dan pemeriksaan ini dijalankan otomatis oleh aplikasi setiap berkas dimuat.</li>
+<li>Periode provinsi yang cakupan wilayahnya berubah akibat pemekaran dibatasi agar laju pertumbuhan tidak terdistorsi, yaitu Riau, Sulawesi Selatan, dan Papua hanya untuk 2010–2020, serta Kalimantan Timur hanya untuk 2000–2010.</li>
+</ol>
+<p>Struktur berkas hasil praproses diringkas pada Tabel 8. Berkas berformat CSV dengan pengodean UTF-8 dan pemisah koma, terdiri atas satu baris judul, 34 baris provinsi, dan satu baris total resmi BPS. Keutuhan berkas diperiksa dengan SHA-256, yang bernilai <code style="word-break:break-all">6243a7c8405be0f7fed014e0731be6519bc44663fd37be22edd30a2f6c5264a5</code>. Rincian sumber dan langkah audit terdapat pada berkas SUMBER.md yang menyertai dataset.</p>
+<p class="cap"><b>Tabel 8.</b> Atribut berkas data penduduk-provinsi-sp2000-2020.csv.</p>
+<div class="scroll"><table class="tt"><thead><tr><th>Atribut</th><th>Tipe</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>kode_bps</td><td>Bilangan bulat</td><td>Kode provinsi BPS dua digit (misalnya 32 untuk Jawa Barat); 00 untuk baris total resmi</td></tr>
+<tr><td>provinsi</td><td>Teks</td><td>Nama provinsi yang berlaku saat ini; TOTAL_RESMI_BPS untuk baris total nasional</td></tr>
+<tr><td>sp2000</td><td>Bilangan bulat</td><td>Jumlah penduduk hasil SP2000 (jiwa); kosong bila provinsi belum ada</td></tr>
+<tr><td>sp2010</td><td>Bilangan bulat</td><td>Jumlah penduduk hasil SP2010 (jiwa); kosong bila provinsi belum ada</td></tr>
+<tr><td>sp2020</td><td>Bilangan bulat</td><td>Jumlah penduduk hasil SP2020 (jiwa)</td></tr>
+</tbody></table></div>
+
+<h3>3.1.5 Keterbatasan Data</h3>
+<ol>
+<li><b>Perbedaan konsep penduduk.</b> SP2010 memakai batas tinggal 6 bulan, sedangkan SP2020 memakai batas 1 tahun (Tabel 5). Laju pertumbuhan periode 2010–2020 karenanya tidak sepenuhnya sebanding dengan periode sebelumnya.</li>
+<li><b>Selang waktu yang tidak tepat 10 tahun.</b> Sensus dilaksanakan pada bulan yang berbeda (Mei 2010 dan September 2020), sehingga selang sebenarnya lebih dari 10 tahun, sedangkan aplikasi memakai selisih tahun kalender (z − a). Sebagai ilustrasi, dengan rumus yang sama laju nasional 2010–2020 adalah 1,29% per tahun, sedangkan BPS menerbitkan 1,25%. Karena itu, laju pada Tabel 7 tidak dimaksudkan identik dengan angka yang dipublikasikan BPS.</li>
+<li><b>Beberapa versi angka SP2000.</b> Total nasional SP2000 dijumpai dalam beberapa versi, yaitu sekitar 203 juta (hasil cacah awal), 205,1 juta pada publikasi BPS tentang SP2010, dan 206.264.595 yang memuat estimasi untuk wilayah yang tidak dapat dicacah penuh, antara lain Aceh. Tugas ini memakai 206.264.595 karena sesuai dengan tabel BPS 1971–2010 dan sama dengan jumlah angka provinsi.</li>
+<li><b>Hanya tiga titik data.</b> Laju diasumsikan konstan sepanjang horizon proyeksi. Padahal laju Jawa Barat turun dari 1,88% (2000–2010) menjadi 1,15% (2010–2020), sehingga pemilihan periode sangat memengaruhi nilai x dan hasil proyeksi.</li>
+<li><b>Perubahan wilayah administrasi.</b> Pemekaran provinsi membuat angka antarsensus tidak selalu sebanding. Hal ini ditangani dengan pembatasan periode pada langkah ke-5 praproses.</li>
+</ol>
+</article>
+<article class="sheet" data-t="Algoritma Iteratif">
+<p>Algoritma iteratif menghitung x<sup>n</sup> dengan mengalikan variabel hasil dengan x sebanyak n kali (Algoritma 1). Pada aplikasi, algoritma ini diimplementasikan sebagai fungsi <code>iter(x, n)</code> dengan x = 1 + r dan n = t.</p>
+<pre class="algo"><b>Algoritma 1. PangkatIteratif</b><strong>function</strong> PangkatIteratif(x, n)
+  <strong>comment</strong> Return x<sup>n</sup> untuk bilangan bulat tak negatif n
+  hasil ← 1
+  <strong>for</strong> i ← 1 <strong>to</strong> n <strong>do</strong>
+    hasil ← hasil * x
+  <strong>return</strong> hasil</pre>
+<p>Ukuran input → n<br>Operasi dasar → perkalian</p>
+<p>Perkalian di dalam perulangan dieksekusi satu kali pada setiap iterasi, berapa pun nilai x. Sebagai contoh, proyeksi untuk t = 10 tahun memerlukan 10 perkalian. Hasil pangkat kemudian dikalikan dengan P₀ untuk memperoleh jumlah penduduk proyeksi.</p>
+</article>
+<article class="sheet" data-t="Algoritma Rekursif">
+<p>Algoritma rekursif memanfaatkan sifat pada persamaan <span class="eqr" data-k="pangkat"></span>: pangkat n dihitung dari pangkat ⌊n/2⌋ yang dikuadratkan, sehingga ukuran masalah berkurang setengahnya pada setiap pemanggilan (Algoritma 2). Pada aplikasi, algoritma ini diimplementasikan sebagai fungsi <code>rec(x, n)</code>, yang juga dipakai untuk menghitung tabel dan grafik proyeksi.</p>
+<div class="eq"><span></span><span><i>x</i><sup><i>n</i></sup> = (<i>x</i><sup>⌊<i>n</i>/2⌋</sup>)² · <i>x</i><sup><i>n</i> mod 2</sup></span><span class="no" data-k="pangkat"></span></div>
+<pre class="algo"><b>Algoritma 2. PangkatCepat</b><strong>function</strong> PangkatCepat(x, n)
+  <strong>comment</strong> Return x<sup>n</sup> untuk bilangan bulat tak negatif n
+  <strong>if</strong> n = 0 <strong>return</strong> 1
+  <strong>else</strong>
+    h ← PangkatCepat(x, ⌊n/2⌋)
+    <strong>if</strong> n mod 2 = 1 <strong>return</strong> h * h * x
+    <strong>else return</strong> h * h</pre>
+<p>Ukuran input → n<br>Operasi dasar → perkalian</p>
+<p>Nilai h disimpan sehingga PangkatCepat hanya dipanggil satu kali pada setiap tingkat rekursi. Setiap pemanggilan dengan n &gt; 0 melakukan satu perkalian jika n genap dan dua perkalian jika n ganjil. Sebagai contoh, untuk t = 10 urutan eksponennya adalah 10 → 5 → 2 → 1 → 0 dengan total 6 perkalian, sedangkan algoritma iteratif memerlukan 10.</p>
+</article>
+<article class="sheet" data-t="Analisis Kompleksitas Waktu">
+<p>Ukuran masukan pada aplikasi adalah t, yaitu jumlah periode proyeksi (n = t), dan operasi dasarnya adalah perkalian. Basis x = 1 + r tidak memengaruhi banyaknya perkalian.</p>
+<p><b>Iteratif.</b> Fungsi <code>iter</code> melakukan satu perkalian pada setiap iterasi, sehingga kolom “Perkalian iter.” pada tabel aplikasi selalu sama dengan t.</p>
+<div class="eq"><span></span><span><i>C</i>(<i>n</i>) = <i>n</i> ∈ Θ(<i>n</i>)</span><span class="no" data-k="cit"></span></div>
+
+<p><b>Rekursif.</b> Fungsi <code>recOps</code> menghitung kolom “Perkalian rek.” dengan relasi rekurensi berikut.</p>
+<div class="eq"><span></span><span><i>M</i>(0) = 0;&nbsp; <i>M</i>(<i>n</i>) = <i>M</i>(⌊<i>n</i>/2⌋) + 1 + (<i>n</i> mod 2), <i>n</i> &gt; 0</span><span class="no" data-k="mrec"></span></div>
+
+<p>Aplikasi menandai setiap ukuran masukan pada kolom “Skenario”:</p>
+<ul>
+<li><b>Terbaik</b>, t = 2<sup>k</sup> (hanya satu bit bernilai 1): M(n) = log<sub>2</sub> n + 2. Contohnya, t = 8192 memerlukan 15 perkalian.</li>
+<li><b>Terburuk</b>, t = 2<sup>k</sup> − 1 (semua bit bernilai 1): M(n) = 2 log<sub>2</sub>(n + 1). Contohnya, t = 16383 memerlukan 28 perkalian.</li>
+<li><b>Umum</b>, nilai t lainnya: M(n) berada di antara kedua batas tersebut. Contohnya, t = 1000 memerlukan 16 perkalian.</li>
+</ul>
+<p>Dengan demikian M(n) ∈ Θ(log n). Skenario tidak memengaruhi algoritma iteratif.</p>
+<p>Pada “Rasio Penggandaan” (Tabel 2 aplikasi), ukuran n, 2n, 4n, dan seterusnya diuji sebanyak enam tingkat. Rasio perkalian iteratif selalu 2,00, sedangkan rasio rekursif mendekati 1; misalnya M(2000)/M(1000) = 17/16 ≈ 1,06. Pada grafik, pilihan “Kurva teoretis” menampilkan c·n untuk iteratif dan c·log<sub>2</sub>(n + 1) untuk rekursif, dengan konstanta c dicocokkan terhadap data hasil pengukuran.</p>
+<p>“Jejak Langkah” memperlihatkan perbedaan tersebut untuk n antara 1 dan 30. Pada nilai awal n = 13, cara iteratif menampilkan 13 perkalian, sedangkan cara rekursif menampilkan pemanggilan 13 → 6 → 3 → 1 → 0 dengan 7 perkalian.</p>
+</article>
+<article class="sheet" data-t="Metode dan Lingkungan Pengujian">
+<p><b>Masukan.</b> Pada “Pengaturan”, pengguna memilih wilayah (P₀ dan r terisi dari dataset dan dapat diubah), algoritma (iteratif, rekursif, atau keduanya), daftar ukuran t, dan jumlah pengulangan 1–20 (nilai awal 5). Ukuran awal adalah 1, 10, 20, 50, 100, 200, 500, 1000, 2000, 3000, 5000, 7500, dan 10000. Tombol yang tersedia dapat mengisi otomatis rentang 1–10000, skenario terbaik, terburuk, atau keduanya.</p>
+<p><b>Pengukuran.</b> Waktu diukur dengan <code>performance.now()</code>. Sebelum diukur, fungsi dijalankan tiga kali sebagai pemanasan. Karena satu pemanggilan terlalu singkat untuk diukur, pemanggilan diulang dalam satu kelompok yang diperbesar empat kali lipat sampai durasinya paling sedikit 10 ms (atau jumlah ulangan melampaui 10 juta). Waktu per pemanggilan dinyatakan dalam µs, lalu dilaporkan rata-rata, minimum, dan maksimumnya dari seluruh pengulangan.</p>
+<p><b>Validasi.</b> Jika kedua algoritma dipilih, hasil keduanya dibandingkan dengan toleransi relatif 10<sup>−9</sup> dan ditandai pada kolom “Valid”.</p>
+<p><b>Keluaran.</b> Aplikasi menampilkan tabel waktu, rasio waktu iteratif terhadap rekursif, jumlah perkalian, dan P(t); grafik waktu atau jumlah perkalian dengan pilihan skala logaritmik dan keterangan ukuran t ketika iteratif mulai konsisten lebih lambat; tabel rasio penggandaan (satu kali pengukuran per ukuran); proyeksi 1–100 tahun dengan algoritma rekursif; serta jejak langkah.</p>
+<p><b>Lingkungan pengujian.</b> Aplikasi berjalan di peramban dan ditulis dengan JavaScript. Baris “Lingkungan uji” menampilkan nama dan versi peramban, jumlah inti prosesor, dan perkiraan RAM jika peramban menyediakannya. Spesifikasi perangkat yang digunakan: prosesor Intel Core i5-1135G7, RAM 8 GB, sistem operasi Windows 10, dan peramban Google Chrome.</p>
+<p>Hasil waktu bergantung pada perangkat, peramban, dan beban sistem, sehingga jumlah perkalian dipakai sebagai pembanding yang bebas derau.</p>
+</article>
+<article class="sheet" data-t="Hasil dan Analisis Perbandingan">
+<p><b>Jumlah perkalian.</b> Tabel 8 menunjukkan jumlah perkalian pada beberapa ukuran masukan bawaan aplikasi. Angka ini sama di perangkat mana pun.</p>
+<p class="cap"><b>Tabel 8.</b> Perbandingan jumlah perkalian kedua algoritma.</p>
+<div class="scroll"><table><thead><tr><th>t</th><th>Iteratif</th><th>Rekursif</th><th>Iteratif ÷ rekursif</th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td>2</td><td>0,5×</td></tr>
+<tr><td>10</td><td>10</td><td>6</td><td>1,7×</td></tr>
+<tr><td>100</td><td>100</td><td>10</td><td>10,0×</td></tr>
+<tr><td>1.000</td><td>1.000</td><td>16</td><td>62,5×</td></tr>
+<tr><td>5.000</td><td>5.000</td><td>18</td><td>277,8×</td></tr>
+<tr><td>10.000</td><td>10.000</td><td>19</td><td>526,3×</td></tr>
+</tbody></table></div>
+<p>Pada t = 1 algoritma rekursif justru memerlukan lebih banyak perkalian (2 berbanding 1). Pada t = 10 ia sudah lebih hemat (6 berbanding 10), dan selisihnya terus membesar: ketika t naik dari 1.000 ke 10.000, perkalian iteratif naik sepuluh kali lipat, sedangkan perkalian rekursif hanya naik dari 16 menjadi 19.</p>
+<p><b>Skenario masukan.</b> Pada ukuran yang berdekatan, t = 8192 (terbaik) memerlukan 15 perkalian rekursif, sedangkan t = 8191 (terburuk) memerlukan 26. Algoritma iteratif memerlukan 8192 dan 8191 perkalian, sehingga praktis tidak terpengaruh skenario.</p>
+<p><b>Running time.</b> Pengujian memakai “Isi otomatis 1–10000” (38 ukuran) dengan 5 pengulangan pada Chrome 158 (8 prosesor logis, RAM ≥8 GB menurut peramban). Sebagian hasilnya disajikan pada Tabel 9.</p>
+<p class="cap"><b>Tabel 9.</b> Rata-rata running time hasil pengukuran.</p>
+<div class="scroll"><table><thead><tr><th>t</th><th>Iteratif (µs)</th><th>Rekursif (µs)</th><th>Rasio</th></tr></thead><tbody>
+<tr><td>1.500</td><td>1,825</td><td>0,073</td><td>24,9×</td></tr>
+<tr><td>2.500</td><td>3,380</td><td>0,085</td><td>39,8×</td></tr>
+<tr><td>5.000</td><td>5,823</td><td>0,090</td><td>64,6×</td></tr>
+<tr><td>7.500</td><td>7,442</td><td>0,081</td><td>91,4×</td></tr>
+<tr><td>10.000</td><td>10,38</td><td>0,084</td><td>123,2×</td></tr>
+</tbody></table></div>
+<p>Waktu iteratif naik kira-kira sebanding dengan t, sedangkan waktu rekursif pada t = 1.500 sampai 10.000 tetap berkisar 0,07–0,10 µs. Iteratif mulai konsisten lebih lambat sejak t ≈ 50. Kenaikan sesaat pada t = 6.000 (8,491 µs, lalu 7,247 µs pada t = 6.500) merupakan fluktuasi pengukuran, karena jumlah perkaliannya tetap bertambah teratur. Kedua algoritma menghasilkan nilai yang sama pada seluruh ukuran masukan. Jumlah perkalian yang lebih sedikit tidak selalu berarti waktu lebih singkat pada t kecil, karena pemanggilan rekursif memiliki biaya tambahan.</p>
+
+<p>Selisih efisiensi kedua algoritma bersumber dari strateginya, yaitu perkalian berulang dibandingkan pembagian dua, dan bukan dari teknik iterasi atau rekursi. Oleh karena itu, perbandingan dalam tugas ini dipahami sebagai algoritma iteratif naif terhadap algoritma rekursif fast exponentiation.</p>
+</article>
+<article class="sheet" data-t="Penjelasan Konten Aplikasi">
+<p>Bagian ini menjelaskan setiap konten pada halaman Aplikasi sesuai urutan tampilnya.</p>
+<h3>Data Historis</h3>
+<p>Tabel jumlah penduduk 34 provinsi dari sensus 2000, 2010, dan 2020. Keterangan di bawahnya menampilkan nama berkas CSV, sidik SHA-256, dan hasil pencocokan total dengan angka resmi BPS (ketiga tahun cocok). Pengguna memilih provinsi dan periode, atau mengunggah berkas sendiri.</p>
+<p><b>Poin penting:</b> Data dapat diperiksa, dan dari data inilah laju r diperoleh.</p>
+<h3>Pengaturan</h3>
+<p>Masukan untuk Jawa Barat periode 2010–2020: P₀ = 48.274.162 dan r = 1,1510% per tahun. Di sini dipilih algoritma, daftar ukuran t, jumlah pengulangan, serta skenario terbaik atau terburuk.</p>
+<p><b>Poin penting:</b> x = 1 + r ≈ 1,0115 adalah basis, sedangkan t adalah ukuran masukan.</p>
+<h3>Tabel running time</h3>
+<p>Untuk setiap t ditampilkan skenario, rata-rata waktu (min–maks), rasio waktu, jumlah perkalian, tanda validasi, dan P(t). Pada t = 10.000: 10.000 berbanding 19 perkalian.</p>
+<p><b>Poin penting:</b> P(t) untuk t ribuan tahun bernilai sangat besar (orde 10<sup>57</sup> jiwa pada t = 10.000) dan tidak realistis; t sebesar itu hanya untuk menguji pertumbuhan waktu.</p>
+<h3>Grafik</h3>
+<p>Garis iteratif naik hampir lurus, sedangkan garis rekursif tampak mendatar. Garis putus vertikal menandai t ≈ 50. Tersedia pilihan jumlah perkalian, kurva teoretis, dan skala logaritmik.</p>
+<p><b>Poin penting:</b> Bentuk grafik memperlihatkan perbedaan Θ(n) dan Θ(log n). Skala log membantu melihat garis rekursif.</p>
+<h3>Rasio Penggandaan</h3>
+<p>Ukuran digandakan dari 1.000 sampai 32.000. Waktu iteratif naik dari 1,081 µs menjadi 31,76 µs, sedangkan rekursif hanya dari 0,068 µs menjadi 0,099 µs. Rasio perkalian iteratif 2,00 dan rekursif 1,05–1,06.</p>
+<p><b>Poin penting:</b> Jika n menjadi dua kali, pekerjaan iteratif ikut dua kali, sedangkan rekursif hanya bertambah sekitar satu perkalian.</p>
+<h3>Proyeksi</h3>
+<p>Proyeksi Jawa Barat 2020–2030 dengan algoritma rekursif: dari 48.274.162 menjadi 54.127.323 jiwa. Pertambahan tahunan naik dari 555.636 menjadi 615.916.</p>
+<p><b>Poin penting:</b> Pertumbuhannya eksponensial, walaupun pada rentang 10 tahun grafiknya tampak hampir lurus.</p>
+<h3>Jejak Langkah</h3>
+<p>Untuk n = 13, iteratif melakukan 13 perkalian satu per satu. Rekursif memanggil 13 → 6 → 3 → 1 → 0 lalu menghitung x¹, x³, x⁶, dan x¹³ dengan 7 perkalian. Keduanya menghasilkan 1,1604.</p>
+<p><b>Poin penting:</b> 13 = 1101<sub>2</sub>: ada 4 bit dan 3 bit bernilai 1, sehingga M(13) = 4 + 3 = 7.</p>
+</article>
+</section>
+
+<section class="page" id="bab-4" data-t="Kesimpulan">
+<article class="sheet" data-t="Kesimpulan">
+<ol>
+<li>Perpangkatan (1 + r)<sup>t</sup> pada proyeksi penduduk dapat dihitung dengan algoritma iteratif, yang mengalikan x sebanyak t kali, atau algoritma rekursif fast exponentiation, yang membagi dua eksponen pada setiap pemanggilan dan menggunakan kembali hasilnya melalui pengkuadratan.</li>
+<li>Kompleksitas waktu algoritma iteratif adalah Θ(t), sedangkan algoritma rekursif Θ(log t), baik pada skenario terbaik (t = 2<sup>k</sup>), terburuk (t = 2<sup>k</sup> − 1), maupun umum. Skenario hanya mengubah faktor pengali pada algoritma rekursif.</li>
+<li>Dari sisi jumlah perkalian, algoritma rekursif jauh lebih efisien pada ukuran masukan besar: untuk t = 10.000 hanya diperlukan 19 perkalian, dibandingkan 10.000 pada algoritma iteratif. Pada t = 1 algoritma iteratif justru lebih hemat.</li>
+<li>Pada perangkat uji (Intel Core i5-1135G7, 8 GB, Windows 10, Chrome), iteratif konsisten lebih lambat sejak t ≈ 50. Pada t = 10.000 waktunya 10,38 µs, sedangkan rekursif 0,084 µs (sekitar 123 kali lebih cepat). Rasio penggandaan waktu iteratif berkisar 1,71–2,30 (mendekati 2) dan rekursif 0,95–1,20 (mendekati 1), sesuai dengan Θ(t) dan Θ(log t).</li>
+</ol>
+</article>
+<article class="sheet" data-t="Saran">
+<ol>
+<li>Untuk proyeksi dengan horizon pendek, misalnya 10 tahun, kedua algoritma sama-sama memadai; fast exponentiation disarankan ketika eksponen besar atau perpangkatan dihitung berulang kali.</li>
+<li>Pengujian sebaiknya dilakukan pada beberapa perangkat dan peramban, dengan aplikasi lain ditutup, agar pengaruh derau pengukuran dapat dibandingkan.</li>
+<li>Penelitian lanjutan dapat menambahkan fast exponentiation versi iteratif untuk memisahkan pengaruh strategi pembagian dua dari biaya pemanggilan rekursif.</li>
+<li>Model eksponensial mengasumsikan laju pertumbuhan tetap, sehingga proyeksi jangka panjang sebaiknya dibandingkan dengan model lain, misalnya model logistik.</li>
+</ol>
+</article>
+</section>
+
+<section class="page" id="referensi" data-t="Referensi" data-app>
+<article class="sheet" data-t="Daftar Referensi"><div class="reflist" id="reflist"></div><p class="cap">Berkas data yang dipakai aplikasi: data/penduduk-provinsi-sp2000-2020.csv. Rincian sumber, hash berkas, dan langkah audit: data/SUMBER.md.</p></article>
+</section>
+
+</div></main>
+</div>
+<footer>
+<div><small>Analisis Kompleksitas Algoritma</small>Tugas Besar 2026/2027 · Kelompok 2<br>Fakultas Informatika, Telkom University</div>
+<div><small>Topik 58</small>Perpangkatan Cepat (Fast Exponentiation)<br>Proyeksi penduduk model eksponensial</div>
+<div><small>Sumber data</small>BPS, Sensus Penduduk 2000, 2010, 2020 (sensus.bps.go.id)<br>Berkas: data/penduduk-provinsi-sp2000-2020.csv</div>
+<div><small>Created by · Kelompok 2 · IF-49-06</small>Mochamad Rizkyka Zainal Rafi`i · 103012500055<br>Rayhan Muzab Fauzan · 103012530021<br>Lazhi Nadri Ramadhan · 103012500295</div>
+</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let sink = 0, data = null, pendingS = null;
+
+/* ---------- navigasi ---------- */
+const pages = [...document.querySelectorAll(".page")], main = $("main"), toc = $("toc");
+let bn = 0;
+pages.forEach(p => {
+  const app = p.hasAttribute("data-app");
+  if (!app) bn++;
+  const sheets = [...p.querySelectorAll(".sheet")];
+  p.insertAdjacentHTML("afterbegin", `<header class="ph"><span>${app ? p.dataset.t : "Bab " + bn}</span><h1>${p.dataset.t}</h1></header>`);
+  sheets.forEach((s, j) => {
+    s.id = p.id + "-s" + (j + 1);
+    s.dataset.n = app ? "" : bn + "." + (j + 1);
+    s.insertAdjacentHTML("afterbegin", `<h2>${s.dataset.n ? `<span class="n">${s.dataset.n}</span>` : ""}${s.dataset.t}</h2>`);
+  });
+  toc.insertAdjacentHTML("beforeend", `<li><a href="#${p.id}" data-p="${p.id}">${app ? "" : `<span class="n">${bn}</span>`}${p.dataset.t}</a><ul>` +
+    sheets.map(s => `<li><a href="#${p.id}" data-s="${s.id}" data-p2="${p.id}">${s.dataset.n} ${s.dataset.t}</a></li>`).join("") + "</ul></li>");
+});
+function show(){
+  let h = location.hash.slice(1);
+  if (!pages.some(p => p.id === h)) h = "aplikasi";
+  pages.forEach(p => p.classList.toggle("on", p.id === h));
+  toc.querySelectorAll("[data-p]").forEach(a => a.classList.toggle("on", a.dataset.p === h));
+  if (pendingS) { $(pendingS).scrollIntoView({ block: "start" }); pendingS = null; } else window.scrollTo(0, 0);
+  spy();
+}
+function spy(){
+  const p = document.querySelector(".page.on"); let cur = null;
+  const top = 90;
+  p.querySelectorAll(".sheet").forEach(s => { if (s.getBoundingClientRect().top <= top) cur = s.id; });
+  toc.querySelectorAll("[data-s]").forEach(a => a.classList.toggle("cur", a.dataset.s === cur));
+}
+toc.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  e.preventDefault();
+  const pid = a.dataset.p || a.dataset.p2;
+  pendingS = a.dataset.s || null;
+  if (location.hash.slice(1) === pid) show(); else location.hash = pid;
+});
+addEventListener("hashchange", show);
+addEventListener("scroll", spy, { passive: true });
+
+/* ---------- algoritma dan pengukuran ---------- */
+function iter(x, n){ let r = 1; for (let i = 0; i < n; i++) r *= x; return r; }
+function rec(x, n){ if (n === 0) return 1; const h = rec(x, n >> 1); return (n & 1) ? h * h * x : h * h; }
+function recOps(n){ return n === 0 ? 0 : recOps(n >> 1) + ((n & 1) ? 2 : 1); }
+const scen = n => n > 0 && (n & (n - 1)) === 0 ? "terbaik" : n > 0 && ((n + 1) & n) === 0 ? "terburuk" : "umum";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tick = () => new Promise(res => setTimeout(res, 0));
+function measure(fn, x, n){
+  for (let i = 0; i < 3; i++) sink += fn(x, n);
+  let reps = 1, el = 0;
+  for (;;){
+    const t0 = performance.now();
+    for (let i = 0; i < reps; i++) sink += fn(x, n);
+    el = performance.now() - t0;
+    if (el >= 10 || reps > 1e7) break;
+    reps *= 4;
+  }
+  return el / reps * 1000;
+}
+function stat(fn, x, n, k){ const a = []; for (let i = 0; i < k; i++) a.push(measure(fn, x, n)); return { m: a.reduce((s, v) => s + v, 0) / k, lo: Math.min(...a), hi: Math.max(...a) }; }
+const fmtT = v => v == null ? "–" : (v < 10 ? v.toFixed(3) : v < 1000 ? v.toFixed(2) : v.toFixed(0));
+const fmtP = v => isFinite(v) ? Math.round(v).toLocaleString("id-ID") : "∞ (overflow)";
+function parseSizes(){
+  const s = $("sizes").value.split(/[\s,;]+/).map(Number).filter(v => Number.isInteger(v) && v >= 0 && v <= 1e6);
+  return [...new Set(s)].sort((a, b) => a - b);
+}
+const setSizes = a => { $("sizes").value = [...new Set(a)].sort((p, q) => p - q).join(","); };
+const pw = Array.from({ length: 14 }, (_, i) => 2 ** i), wr = pw.map(v => 2 * v - 1);
+$("auto").onclick = () => { const a = [1]; for (let i = 10; i <= 10000; i += i < 100 ? 10 : i < 1000 ? 100 : 500) a.push(i); setSizes(a); };
+$("best").onclick = () => setSizes(pw);
+$("worst").onclick = () => setSizes(wr);
+$("both").onclick = () => setSizes([...pw, ...wr]);
+
+function envInfo(){
+  const ua = navigator.userAgent; let b = "Browser", v = "";
+  for (const [k, n] of [["Edg", "Edge"], ["Firefox", "Firefox"], ["Chrome", "Chrome"], ["Version", "Safari"]]){ const m = ua.match(new RegExp(k + "/(\\d+)")); if (m){ b = n; v = m[1]; break; } }
+  return `${b} ${v} · ${navigator.hardwareConcurrency || "?"} inti prosesor` + (navigator.deviceMemory ? ` · ≥${navigator.deviceMemory} GB RAM` : "");
+}
+$("env").textContent = "Lingkungan uji: " + envInfo() + ".";
+
+$("run").onclick = async () => {
+  const sizes = parseSizes(), p0 = +$("p0").value, r = (+$("r").value) / 100, k = Math.min(20, Math.max(1, (+$("reps").value | 0) || 1));
+  const mode = document.querySelector("input[name=alg]:checked").value;
+  if (!sizes.length || !(p0 > 0) || !isFinite(r)) { $("status").textContent = "Periksa kembali input (ukuran t harus bilangan bulat 0–1.000.000)."; return; }
+  const x = 1 + r, rows = [], btn = $("run");
+  btn.disabled = true;
+  for (let i = 0; i < sizes.length; i++){
+    const n = sizes[i];
+    $("status").textContent = `Mengukur t = ${n} (${i + 1}/${sizes.length})…`;
+    await tick();
+    const w = { n, sc: scen(n), oi: n, or: recOps(n) };
+    if (mode !== "rec"){ const s = stat(iter, x, n, k); w.ti = s.m; w.til = s.lo; w.tih = s.hi; }
+    if (mode !== "iter"){ const s = stat(rec, x, n, k); w.tr = s.m; w.trl = s.lo; w.trh = s.hi; }
+    const a = iter(x, n), b = rec(x, n);
+    w.ok = a === b || Math.abs(a - b) <= 1e-9 * Math.abs(a);
+    w.p = p0 * (mode === "iter" ? a : b);
+    rows.push(w);
+  }
+  data = { rows, mode, k, wil: $("wil").value.trim() || "wilayah" };
+  btn.disabled = false;
+  $("status").textContent = "Selesai.";
+  renderTable(); renderChart(); updExport();
+};
+
+const rg = (lo, hi, k) => k > 1 ? ` <span class="rg">(${fmtT(lo)}–${fmtT(hi)})</span>` : "";
+function renderTable(){
+  const { rows, mode, k } = data, I = mode !== "rec", R = mode !== "iter", B = mode === "both";
+  let h = "<table><thead><tr><th>t</th><th>Skenario</th>" + (I ? "<th>Iteratif (µs)</th>" : "") + (R ? "<th>Rekursif (µs)</th>" : "") + (B ? "<th>Rasio</th>" : "") +
+    (I ? "<th>Perkalian iter.</th>" : "") + (R ? "<th>Perkalian rek.</th>" : "") + (B ? "<th>Valid</th>" : "") + `<th>P(t), ${esc(data.wil)}</th></tr></thead><tbody>`;
+  for (const w of rows){
+    h += `<tr><td>${w.n}</td><td>${w.sc}</td>` + (I ? `<td>${fmtT(w.ti)}${rg(w.til, w.tih, k)}</td>` : "") + (R ? `<td>${fmtT(w.tr)}${rg(w.trl, w.trh, k)}</td>` : "") +
+      (B ? `<td>${(w.ti / w.tr).toFixed(1)}×</td>` : "") + (I ? `<td>${w.oi}</td>` : "") + (R ? `<td>${w.or}</td>` : "") + (B ? `<td>${w.ok ? "✓" : "✗"}</td>` : "") + `<td>${fmtP(w.p)}</td></tr>`;
+  }
+  $("tbl").innerHTML = h + "</tbody></table>";
+  $("valid").textContent = B ? (rows.every(w => w.ok) ? "Validasi: hasil kedua algoritma sama (toleransi relatif 10⁻⁹) pada seluruh ukuran masukan." : "Validasi: ada perbedaan hasil pada t = " + rows.filter(w => !w.ok).map(w => w.n).join(", ") + ".") : "";
+}
+
+function fit(xs, ys, f){ let a = 0, b = 0; xs.forEach((n, i) => { const g = f(n); a += ys[i] * g; b += g * g; }); return b ? a / b : 0; }
+function renderChart(){
+  if (!data) return;
+  const { rows, mode } = data, ops = document.querySelector("input[name=ymode]:checked").value === "ops", theo = $("theo").checked;
+  const xs = rows.map(w => w.n), ser = [];
+  const add = (nm, c, key, d, f) => { const v = rows.map(w => w[key]); ser.push({ n: nm, c, d, v }); if (theo){ const cc = fit(xs, v, f); ser.push({ n: "", c, th: true, v: xs.map(n => cc * f(n)) }); } };
+  if (mode !== "rec") add("Iteratif · O(n)", "var(--a)", ops ? "oi" : "ti", "", n => n);
+  if (mode !== "iter") add("Rekursif · O(log n)", "var(--b)", ops ? "or" : "tr", "6 4", n => Math.log2(n + 1));
+  $("legend").innerHTML = ser.filter(s => s.n).map(s => `<span><span class="dot" style="border-color:${s.c};${s.d ? "border-top-style:dashed" : ""}"></span>${s.n}</span>`).join("") +
+    (theo ? '<span><span class="dot" style="border-top-style:dotted;border-color:var(--text)"></span>kurva teoretis c·f(n)</span>' : "");
+  let cr = null, ct = "";
+  if (mode === "both" && !ops){
+    let k = rows.length; while (k > 0 && rows[k - 1].ti > rows[k - 1].tr) k--;
+    if (k === rows.length) ct = "Pada rentang ini iteratif tidak lebih lambat daripada rekursif.";
+    else if (k === 0) ct = "Rekursif lebih cepat pada seluruh ukuran uji.";
+    else { cr = rows[k].n; ct = `Iteratif mulai konsisten lebih lambat sejak t ≈ ${cr}.`; }
+  }
+  $("cross").textContent = ct;
+  $("figcap").textContent = ops ? "Jumlah perkalian terhadap ukuran masukan t." : "Running time terhadap ukuran masukan t.";
+  lineChart($("chart"), xs, ser, { log: $("logy").checked, ylab: ops ? "Jumlah perkalian" : "Running time (µs)", xlab: "Ukuran masukan t", vline: cr });
+}
+function lineChart(el, xs, ser, o = {}){
+  const W = Math.max(Math.round(el.clientWidth), 320), H = Math.round(Math.min(Math.max(W * 0.38, 260), 400)), L = 66, R = 16, T = 12, B = 44;
+  const log = !!o.log, x0 = o.x0 ?? 0, xm = Math.max(...xs, x0 + 1), fy = o.fy || fmtT;
+  const vals = ser.flatMap(s => s.v).filter(isFinite), vmax = Math.max(...vals);
+  const lo = log ? Math.max(Math.min(...vals.filter(v => v > 0), vmax), 1e-3) : (o.ymin === "data" ? Math.min(...vals) : 0);
+  const y0 = log ? Math.log10(lo) : lo, y1 = log ? Math.log10(vmax) : vmax, ys = (y1 - y0) || 1;
+  const X = v => L + (v - x0) / (xm - x0) * (W - L - R);
+  const Y = v => H - B - ((log ? Math.log10(Math.max(v, lo)) : v) - y0) / ys * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.ylab)} terhadap ${esc(o.xlab)}">`;
+  for (let i = 0; i <= 5; i++){
+    const yv = y0 + ys * i / 5, yy = H - B - (H - T - B) * i / 5, xv = x0 + (xm - x0) * i / 5;
+    s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${fy(log ? 10 ** yv : yv)}</text><text x="${X(xv)}" y="${H - B + 18}" text-anchor="middle">${Math.round(xv)}</text>`;
+  }
+  s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.xlab)}</text><text x="12" y="${(T + H - B) / 2}" transform="rotate(-90 12 ${(T + H - B) / 2})" text-anchor="middle">${esc(o.ylab)}</text>`;
+  s += `<line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="var(--muted)"/><line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--muted)"/>`;
+  if (o.vline != null) s += `<line x1="${X(o.vline)}" x2="${X(o.vline)}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="${X(o.vline) + 4}" y="${T + 10}">t ≈ ${o.vline}</text>`;
+  for (const se of ser){
+    const pts = xs.map((n, i) => [X(n), Y(se.v[i]), se.v[i], n]).filter(p => isFinite(p[2]));
+    s += `<polyline fill="none" stroke="${se.c}" stroke-width="${se.th ? 1.4 : 2.2}" ${se.th ? 'stroke-dasharray="2 3"' : se.d ? `stroke-dasharray="${se.d}"` : ""} points="${pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}"/>`;
+    if (!se.th) for (const p of pts) s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${se.c}"><title>${p[3]}: ${fy(p[2])}</title></circle>`;
+  }
+  el.innerHTML = s + "</svg>";
+}
+["logy", "theo"].forEach(id => $(id).onchange = renderChart);
+document.querySelectorAll("input[name=ymode]").forEach(e => e.onchange = renderChart);
+
+/* ---------- rasio penggandaan ---------- */
+$("dbl").onclick = async () => {
+  const n0 = Math.max(1, (+$("n0").value | 0) || 1), x = 1 + (+$("r").value) / 100;
+  let h = "<table><thead><tr><th>n</th><th>Iteratif (µs)</th><th>Rasio waktu</th><th>Rasio perkalian</th><th>Rekursif (µs)</th><th>Rasio waktu</th><th>Rasio perkalian</th></tr></thead><tbody>", pa = 0, pb = 0, po = 0;
+  for (let i = 0; i < 6; i++){
+    $("dtbl").textContent = `Mengukur n = ${n0 * 2 ** i}…`; await tick();
+    const n = n0 * 2 ** i, a = measure(iter, x, n), b = measure(rec, x, n), o = recOps(n);
+    h += `<tr><td>${n}</td><td>${fmtT(a)}</td><td>${i ? (a / pa).toFixed(2) : "–"}</td><td>${i ? "2.00" : "–"}</td><td>${fmtT(b)}</td><td>${i ? (b / pb).toFixed(2) : "–"}</td><td>${i ? (o / po).toFixed(2) : "–"}</td></tr>`;
+    pa = a; pb = b; po = o;
+  }
+  $("dtbl").innerHTML = h + "</tbody></table>";
+};
+
+/* ---------- data historis dan proyeksi ---------- */
+const num = v => { if (typeof v === "number") return v; const s = String(v == null ? "" : v).trim().replace(/\s/g, ""); return /^[\d.,]+$/.test(s) ? Number(s.replace(/[.,](?=\d{3}(\D|$))/g, "")) : NaN; };
+const isYear = v => Number.isInteger(v) && v >= 1900 && v <= 2100;
+function extract(rows){
+  const pts = new Map(), R = rows.map(r => Array.from(r, num));
+  R.forEach((c, i) => {
+    const yi = c.map((v, j) => isYear(v) ? j : -1).filter(j => j >= 0);
+    if (yi.length >= 2){
+      const nx = R.slice(i + 1, i + 4).find(r => yi.filter(j => r[j] >= 1000 && !isYear(r[j])).length >= 2);
+      if (nx) yi.forEach(j => { if (nx[j] >= 1000) pts.set(c[j], nx[j]); });
+    } else if (yi.length === 1){
+      const v = c.filter((u, j) => j !== yi[0] && u >= 1000 && !isYear(u));
+      if (v.length) pts.set(c[yi[0]], Math.max(...v));
+    }
+  });
+  return [...pts].sort((p, q) => p[0] - q[0]);
+}
+const loadX = () => window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+function applyPts(pts, label){
+  const a = pts[0], z = pts[pts.length - 1], r = Math.pow(z[1] / a[1], 1 / (z[0] - a[0])) - 1;
+  $("r").value = (r * 100).toFixed(4); $("p0").value = z[1]; $("y0").value = z[0];
+  $("src").textContent = `Sumber nilai P₀ dan r: ${label}, periode ${a[0]}–${z[0]}.`;
+  $("rres").textContent = `Dari ${label}: ${pts.length} titik data (${a[0]}–${z[0]}). r = ${(r * 100).toFixed(2).replace(".", ",")}% per tahun, P₀ = ${fmtP(z[1])} (${z[0]}). Pengaturan dan tahun dasar proyeksi sudah diperbarui.`;
+}
+let PROV = [], YRS = [2000, 2010, 2020], TOT = {}; /* diisi dari data/penduduk-provinsi-sp2000-2020.csv */
+/* tahun yang cakupan wilayahnya sebanding (di luar pemekaran) */
+const LIMIT = { "Riau": [2010, 2020], "Sulawesi Selatan": [2010, 2020], "Papua": [2010, 2020], "Kalimantan Timur": [2000, 2010] };
+const rate = (a, z) => (Math.pow(z[1] / a[1], 1 / (z[0] - a[0])) - 1) * 100;
+const ptsOf = w => YRS.map((y, i) => [y, w[i + 1]]).filter(q => q[1] && (!LIMIT[w[0]] || LIMIT[w[0]].includes(q[0])));
+function initBps(){
+$("bpsT").innerHTML = "<table><thead><tr><th>Provinsi</th>" + YRS.map(y => `<th>${y}</th>`).join("") + "</tr></thead><tbody>" +
+  PROV.map(w => `<tr><td>${w[0]}</td>${w.slice(1).map(v => `<td>${v ? fmtP(v) : "–"}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+const ALL = ["Seluruh Wilayah (Indonesia)", ...YRS.map((y, k) => PROV.reduce((a, w) => a + w[k + 1], 0))];
+const LIST = [ALL, ...PROV];
+$("bpsW").innerHTML = LIST.filter(w => ptsOf(w).length > 1).map(w => `<option${w[0] === "Jawa Barat" ? " selected" : ""}>${w[0]}</option>`).join("");
+const selPts = () => ptsOf(LIST.find(w => w[0] === $("bpsW").value));
+function fillP(){
+  const t = selPts(), q = t.length > 2 ? [[0, 1], [1, 2], [0, 2]] : [[0, 1]];
+  $("bpsP").innerHTML = q.map(([i, j], k) => `<option value="${i},${j}"${k === (q.length > 1 ? 1 : 0) ? " selected" : ""}>Periode ${t[i][0]}–${t[j][0]}</option>`).join("");
+}
+const useBps = () => { const t = selPts(), [i, j] = $("bpsP").value.split(",").map(Number), n = $("bpsW").value; $("wil").value = n; applyPts([t[i], t[j]], "dataset BPS " + n); };
+fillP();
+$("bpsW").onchange = () => { fillP(); useBps(); };
+$("useBps").onclick = useBps;
+$("wil").innerHTML = $("bpsW").innerHTML;
+$("wil").onchange = () => { $("bpsW").value = $("wil").value; fillP(); useBps(); };
+["p0", "r"].forEach(id => $(id).addEventListener("input", () => { $("src").textContent = "Sumber nilai P₀ dan r: input manual (bukan dari dataset)."; }));
+useBps();
+}
+
+/* ---------- pemuatan dataset dari berkas CSV ---------- */
+const DATA_FILES = ["data/penduduk-provinsi-sp2000-2020.csv", "penduduk-provinsi-sp2000-2020.csv"];
+function parseData(text){
+  const rows = text.replace(/^\uFEFF/, "").trim().split(/\r?\n/).map(l => l.split(","));
+  const yc = rows.shift().map((h, i) => [(/^sp(\d{4})$/.exec(h.trim()) || [])[1], i]).filter(q => q[0]);
+  const prov = [], tot = {};
+  rows.forEach(r => {
+    const v = yc.map(q => +r[q[1]] || 0);
+    if (r[1] === "TOTAL_RESMI_BPS") yc.forEach((q, k) => { tot[q[0]] = v[k]; }); else prov.push([r[1], ...v]);
+  });
+  if (!prov.length || !yc.length) throw new Error("format");
+  return { prov, yrs: yc.map(q => +q[0]), tot };
+}
+async function applyData(buf, label){
+  const d = parseData(new TextDecoder().decode(buf));
+  let hash = "";
+  try { hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join(""); } catch (e) {}
+  PROV = d.prov; YRS = d.yrs; TOT = d.tot;
+  initBps();
+  const cek = YRS.map((y, k) => { const s = PROV.reduce((a, w) => a + w[k + 1], 0); return y + ": " + (TOT[y] ? (s === TOT[y] ? "cocok" : "TIDAK cocok") : "tanpa pembanding"); }).join(" · ");
+  $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi)${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}. Jumlah seluruh provinsi dibandingkan total resmi BPS, ${cek}. Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>.`;
+  if ($("trace").onclick) $("trace").onclick();
+}
+function dataFail(msg){
+  $("bpsT").innerHTML = `<p>${esc(msg || "Berkas data tidak dapat dimuat otomatis, misalnya karena halaman dibuka langsung dari folder (file://).")} Pilih berkas <b>penduduk-provinsi-sp2000-2020.csv</b> secara manual, atau jalankan <code>python3 -m http.server</code> di folder ini lalu buka <code>http://localhost:8000</code>.</p><label class="drop" for="csvPick"><input type="file" id="csvPick" accept=".csv" hidden><b>Pilih berkas CSV dataset</b></label>`;
+  $("csvPick").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { await applyData(await f.arrayBuffer(), f.name + " (dipilih manual)"); } catch (x) { dataFail("Berkas yang dipilih bukan dataset yang dikenali (kolom kode_bps, provinsi, sp2000, sp2010, sp2020)."); } };
+}
+(async () => {
+  for (const u of DATA_FILES){
+    try { const r = await fetch(u); if (!r.ok) continue; await applyData(await r.arrayBuffer(), u); return; } catch (e) {}
+  }
+  dataFail();
+})();
+async function readFile(f){
+  if (!f) return;
+  $("rres").textContent = "Membaca " + f.name + "…";
+  try {
+    let rows;
+    if (/\.xlsx?$/i.test(f.name)){ await loadX(); const wb = XLSX.read(await f.arrayBuffer()); rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true }); }
+    else rows = (await f.text()).split(/\r?\n/).map(l => (l.match(/"[^"]*"|[^,;\t]+/g) || []).map(t => t.replace(/"/g, "")));
+    const pts = extract(rows);
+    if (pts.length < 2){ $("rres").textContent = "Pasangan tahun dan jumlah penduduk tidak ditemukan di file ini (minimal dua tahun berbeda)."; return; }
+    applyPts(pts, f.name);
+  } catch (e) { $("rres").textContent = "File tidak dapat dibaca. Coba format CSV."; }
+}
+$("file").onchange = e => { readFile(e.target.files[0]); e.target.value = ""; };
+const dz = $("drop");
+dz.ondragover = e => { e.preventDefault(); dz.classList.add("on"); };
+dz.ondragleave = () => dz.classList.remove("on");
+dz.ondrop = e => { e.preventDefault(); dz.classList.remove("on"); readFile(e.dataTransfer.files[0]); };
+let pj = null;
+const proj = () => {
+  const p0 = +$("p0").value, x = 1 + (+$("r").value) / 100, y0 = (+$("y0").value | 0) || 2020, hz = Math.min(100, Math.max(1, (+$("hz").value | 0) || 1)), wil = $("wil").value.trim() || "wilayah";
+  const xs = [], v = [];
+  let h = `<table><thead><tr><th>Tahun</th><th>t</th><th>P(t), ${esc(wil)}</th><th>Pertambahan</th></tr></thead><tbody>`;
+  for (let t = 0; t <= hz; t++){ const p = p0 * rec(x, t); xs.push(y0 + t); v.push(p); h += `<tr><td>${y0 + t}</td><td>${t}</td><td>${fmtP(p)}</td><td>${t ? fmtP(p - v[t - 1]) : "–"}</td></tr>`; }
+  $("ptbl").innerHTML = h + "</tbody></table>";
+  lineChart($("pchart"), xs, [{ n: "Proyeksi", c: "var(--text)", v }], { x0: xs[0], ymin: "data", xlab: "Tahun", ylab: "Jumlah penduduk", fy: u => (u / 1e6).toFixed(1).replace(".", ",") + " jt" });
+  $("pcap").innerHTML = `<b>Gambar 2.</b> Proyeksi jumlah penduduk ${esc(wil)} dengan P₀ = ${fmtP(p0)} dan r = ${(+$("r").value).toFixed(2)}% per tahun.`;
+};
+$("proj").onclick = () => { pj = proj; proj(); };
+
+/* ---------- jejak langkah ---------- */
+$("trace").onclick = () => {
+  const n = Math.min(30, Math.max(1, (+$("tn").value | 0) || 1)), x = 1 + (+$("r").value) / 100, f = v => v.toFixed(4);
+  let a = "", h = 1;
+  for (let i = 1; i <= n; i++){ h *= x; a += `<li>i = ${i}: hasil = x<sup>${i}</sup> = ${f(h)}</li>`; }
+  const calls = [], ret = [];
+  (function g(m){ calls.push(m); if (m === 0){ ret.push("n = 0: kembalikan 1"); return 1; } const q = g(m >> 1), v = (m & 1) ? q * q * x : q * q; ret.push(`n = ${m}: ${(m & 1) ? "h × h × x" : "h × h"} = x<sup>${m}</sup> = ${f(v)}`); return v; })(n);
+  $("trc").innerHTML = `<div><h3>Iteratif · ${n} perkalian</h3><ol>${a}</ol></div><div><h3>Rekursif · ${recOps(n)} perkalian</h3><p>Pemanggilan: ${calls.map(m => "n = " + m).join(" → ")}</p><ol>${ret.map(r => `<li>${r}</li>`).join("")}</ol></div>`;
+};
+$("trace").onclick();
+
+/* ---------- ekspor ---------- */
+let dl = null;
+if (window.claude && claude.use) claude.use("downloads").then(d => { dl = d; updExport(); }).catch(() => {});
+function updExport(){ $("csv").hidden = $("svg").hidden = !(dl && data); }
+const save = (filename, d) => dl.save({ filename, data: d }).catch(e => { if (e && e.code !== "declined") $("status").textContent = "Gagal menyimpan: " + (e.message || e.code); });
+$("csv").onclick = () => {
+  const q = v => v == null ? "" : v, L = ["t,skenario,iteratif_us,iteratif_min,iteratif_maks,rekursif_us,rekursif_min,rekursif_maks,perkalian_iteratif,perkalian_rekursif,valid,P(t)"];
+  data.rows.forEach(w => L.push([w.n, w.sc, q(w.ti), q(w.til), q(w.tih), q(w.tr), q(w.trl), q(w.trh), w.oi, w.or, w.ok, isFinite(w.p) ? Math.round(w.p) : "overflow"].join(",")));
+  save("tabel-running-time.csv", L.join("\n"));
+};
+$("svg").onclick = () => {
+  const s = $("chart").querySelector("svg"); if (!s) return;
+  const C = { a: "#b45309", b: "#0f766e", muted: "#667085", line: "#dedede", text: "#1a1f26" }, vb = s.viewBox.baseVal;
+  let t = new XMLSerializer().serializeToString(s).replace(/var\(--([a-z]+)\)/g, (_, k) => C[k] || "#000");
+  t = t.replace(/<svg /, `<svg width="${vb.width}" height="${vb.height}" `).replace(/(<svg[^>]*>)/, '$1<rect width="100%" height="100%" fill="#fff"/><style>text{fill:#667085;font:13px Georgia,serif}</style>');
+  save("grafik-running-time.svg", t);
+};
+const REFS = {
+  lev: "Levitin, A. (2012). <i>Introduction to the design and analysis of algorithms</i> (ed. ke-3). Pearson.",
+  clrs: "Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2009). <i>Introduction to algorithms</i> (ed. ke-3). MIT Press.",
+  tc: "Fakultas Informatika, Telkom University. (t.t.). <i>Time complexity (Pertemuan 1–2)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  asy: "Fakultas Informatika, Telkom University. (t.t.). <i>Asymptotic notation (Pertemuan 3–4)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  it: "Fakultas Informatika, Telkom University. (t.t.). <i>Mathematical analysis of iterative algorithm (Pertemuan 5, 6, 7)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  reca: "Fakultas Informatika, Telkom University. (t.t.). <i>Mathematical analysis of recursive algorithm (Pertemuan 9–10)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  recb: "Fakultas Informatika, Telkom University. (t.t.). <i>Mathematical analysis of recursive algorithm (Pertemuan 11–14)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  bpsT20: "Badan Pusat Statistik. (t.t.-a). <i>Jumlah penduduk menurut provinsi, kelompok umur, dan jenis kelamin</i> [Tabel topik, Sensus Penduduk 2020]. Diakses pada 13 Desember 2026, dari <a href=\"https://sensus.bps.go.id/topik/tabular/sp2020/3/1/2\">https://sensus.bps.go.id/topik/tabular/sp2020/3/1/2</a>",
+  bpsT00: "Badan Pusat Statistik. (t.t.-b). <i>Penduduk Indonesia menurut provinsi 1971, 1980, 1990, 1995, 2000 dan 2010</i> [Tabel statistik]. Diakses pada 13 Desember 2026, dari <a href=\"https://www.bps.go.id/en/statistics-table/1/MTI2NyMx/penduduk-indonesia-menurut-provinsi-1971-1980-1990-1995-2000-dan-2010.html\">https://www.bps.go.id/en/statistics-table/1/MTI2NyMx/penduduk-indonesia-menurut-provinsi-1971-1980-1990-1995-2000-dan-2010.html</a>",
+  bpsT10: "Badan Pusat Statistik. (t.t.-c). <i>Penduduk menurut wilayah, daerah perkotaan/perdesaan, dan jenis kelamin, Indonesia, tahun 2010</i> [Dataset, Sensus Penduduk 2010]. Diakses pada 13 Desember 2026, dari <a href=\"https://sensus.bps.go.id/topik/tabular/sp2010/10/0/0\">https://sensus.bps.go.id/topik/tabular/sp2010/10/0/0</a>. Ekspor JSON: <a href=\"https://sensus.bps.go.id/topik/tabular/sp2010/10/91622/3\">https://sensus.bps.go.id/topik/tabular/sp2010/10/91622/3</a>",
+  bpsR20: "Badan Pusat Statistik. (2021, 21 Januari). <i>Hasil Sensus Penduduk 2020</i> [Berita resmi statistik]. <a href=\"https://www.bps.go.id/pressrelease/2021/01/21/1854/hasil-sensus-penduduk-2020.html\">https://www.bps.go.id/pressrelease/2021/01/21/1854/hasil-sensus-penduduk-2020.html</a>"
+};
+const refKey = r => r.replace(/<[^>]+>/g, "").split(" (")[0];
+$("reflist").innerHTML = Object.values(REFS).sort((x, y) => refKey(x).localeCompare(refKey(y), "id")).map(r => `<p>${r}</p>`).join("");
+pages.forEach(p => {
+  let n = 0;
+  p.querySelectorAll(".sheet").forEach(s => {
+    const map = new Map();
+    s.querySelectorAll("sup.fn").forEach(f => { f.textContent = f.dataset.r.split(",").map(id => { if (!map.has(id)) map.set(id, ++n); return map.get(id); }).join(","); });
+    if (map.size) s.insertAdjacentHTML("beforeend", '<div class="fnotes">' + [...map].map(([id, k]) => `<p><sup>${k}</sup> ${REFS[id]}</p>`).join("") + "</div>");
+  });
+});
+(() => { const m = {}; let n = 0;
+  document.querySelectorAll(".eq .no[data-k]").forEach(e => { m[e.dataset.k] = ++n; e.textContent = "(" + n + ")"; });
+  document.querySelectorAll(".eqr[data-k]").forEach(e => { e.textContent = "(" + (m[e.dataset.k] || "?") + ")"; });
+})();
+addEventListener("resize", () => { renderChart(); if (pj) pj(); });
+/* ---------- mode terang/gelap ---------- */
+const root = document.documentElement;
+const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+const themeBtns = [...document.querySelectorAll(".ph")].map(h => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "theme"; h.append(b);
+  b.onclick = () => { root.dataset.theme = isDark() ? "light" : "dark"; labelTheme(); };
+  return b;
+});
+function labelTheme(){ themeBtns.forEach(b => b.textContent = isDark() ? "☀ Mode terang" : "☾ Mode gelap"); }
+labelTheme();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", labelTheme);
+show();
+</script>
+</body>
+</html>
