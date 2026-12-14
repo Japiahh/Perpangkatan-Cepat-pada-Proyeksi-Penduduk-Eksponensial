@@ -113,21 +113,19 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 
 <section class="page" id="aplikasi" data-t="Aplikasi" data-app>
 <article class="sheet" data-t="Data Historis">
-<p>Laju pertumbuhan r dihitung dari data jumlah penduduk historis hasil sensus BPS (bps.go.id), sebagai laju pertumbuhan majemuk antara dua tahun sensus. Untuk wilayah lain, unggah file dari BPS atau data.go.id (CSV atau Excel).</p>
-<p class="cap" style="margin:0 0 8px"><b>Tabel 3.</b> Jumlah penduduk 34 provinsi, hasil Sensus Penduduk 2000, 2010, dan 2020.<sup class="fn" data-r="bpsT00,bpsT10,bpsT20,bpsR20"></sup></p>
+<p>Laju pertumbuhan r dihitung dari data jumlah penduduk historis hasil sensus BPS (bps.go.id), sebagai laju pertumbuhan majemuk antara dua tahun sensus. Untuk wilayah lain, unggah file dari BPS atau data.go.id (CSV, JSON, atau Excel).</p>
+<label class="drop" id="dsDrop" for="dsFile" style="margin:0 0 12px"><input type="file" id="dsFile" accept=".csv,.tsv,.txt,.json,.xlsx,.xls" multiple hidden><b>Pilih berkas dataset</b> atau seret ke sini (boleh beberapa berkas sekaligus, mis. tabel 1971–2015 dan SP2020)</label>
+<p class="cap" style="margin:0 0 8px"><b>Tabel 3.</b> Jumlah penduduk 34 provinsi, hasil Sensus Penduduk 2000, 2010, dan 2020.<sup class="fn" data-r="bpsT00,bpsW20"></sup></p>
 <div class="scroll" style="max-height:340px;overflow:auto" id="bpsT"></div>
 <p class="cap" id="dsrc" style="margin:6px 0 8px"></p>
 <div class="row" style="margin:10px 0 8px"><select id="bpsW" aria-label="Provinsi"></select><select id="bpsP" aria-label="Periode"></select><button id="useBps">Gunakan dataset BPS</button></div>
-<p class="cap" style="margin:0 0 14px">Data sebelum 2000 tidak dipakai. Tanda – berarti provinsi belum tercatat terpisah. Karena pemekaran, periode yang tidak sebanding tidak disediakan untuk Riau, Sulawesi Selatan, Papua, dan Kalimantan Timur; Kalimantan Utara hanya memiliki satu titik data.</p>
-<label class="drop" id="drop" for="file"><input type="file" id="file" multiple accept=".csv,.txt,.xlsx,.xls" hidden><b>Pilih file</b> atau seret ke sini</label>
-<div id="wide" hidden style="margin-top:10px"></div>
 <p class="cap" id="rres" style="margin-top:10px"></p>
 </article>
 <article class="sheet" data-t="Pengaturan">
 <div class="grid">
 <div><label for="wil">Wilayah (label)</label><select id="wil" style="width:100%"></select></div>
 <div><label for="p0">Penduduk awal P₀ (jiwa)</label><input type="number" id="p0" value="48274162" min="1"></div>
-<div><label for="r">Laju pertumbuhan r (% per tahun)</label><input type="number" id="r" value="1.57" step="0.01"></div>
+<div><label for="r">Laju pertumbuhan r (% per tahun)</label><input type="number" id="r" value="1.1510" step="0.01"></div>
 </div>
 <p class="cap" id="src" style="margin:8px 0 0"></p>
 <div style="margin-top:12px"><label>Algoritma</label>
@@ -218,6 +216,7 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <ol>
 <li>Topik yang dibahas adalah perpangkatan cepat (<i>fast exponentiation</i>) dengan studi kasus proyeksi pertumbuhan penduduk menggunakan model eksponensial.</li>
 <li>Data yang digunakan adalah data jumlah penduduk historis dari BPS / data.go.id untuk satu wilayah.</li>
+<li>Data sebelum 2000 tidak dipakai. Tanda – pada tabel data berarti provinsi belum tercatat terpisah. Karena pemekaran, periode yang tidak sebanding tidak disediakan untuk Riau, Sulawesi Selatan, Papua, dan Kalimantan Timur, sedangkan Kalimantan Utara hanya memiliki satu titik data.</li>
 <li>Algoritma yang dibandingkan adalah satu algoritma iteratif dan satu algoritma rekursif.</li>
 <li>Aplikasi yang dibuat berbasis web dengan fitur minimal sesuai ketentuan tugas: antarmuka utama, pilihan algoritma, penentuan ukuran masukan, tabel perbandingan <i>running time</i>, dan grafik <i>running time</i>.</li>
 <li>Efisiensi yang dianalisis dibatasi pada kompleksitas waktu, dengan pengujian pada berbagai ukuran masukan.</li>
@@ -283,83 +282,35 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <section class="page" id="bab-3" data-t="Pembahasan">
 <article class="sheet" data-t="Studi Kasus dan Data">
 <h3>3.1.1 Gambaran Studi Kasus</h3>
-<p>Studi kasus dalam tugas ini adalah proyeksi jumlah penduduk Provinsi Jawa Barat dengan model pertumbuhan eksponensial pada persamaan <span class="eqr" data-k="model"></span>. Data historis diambil dari tiga sensus penduduk yang diselenggarakan Badan Pusat Statistik (BPS), yaitu SP2000, SP2010, dan SP2020. Dari data tersebut ditentukan dua masukan model, yaitu jumlah penduduk awal P₀, yang diambil dari sensus terakhir (SP2020), dan laju pertumbuhan r. Laju r dihitung sebagai laju pertumbuhan majemuk antara dua tahun sensus menurut persamaan <span class="eqr" data-k="laju"></span>.</p>
+<p>Studi kasus dalam tugas ini adalah proyeksi jumlah penduduk per provinsi dengan model pertumbuhan eksponensial pada persamaan <span class="eqr" data-k="model"></span>. Pengguna memilih provinsi dan periode pada aplikasi, dengan Jawa Barat periode 2010–2020 sebagai pilihan awal. Jumlah penduduk awal P₀ diambil dari sensus pada tahun akhir periode, sedangkan laju pertumbuhan r dihitung menurut persamaan <span class="eqr" data-k="laju"></span>.</p>
 <div class="eq"><span></span><span><i>r</i> = (<i>P</i><sub><i>z</i></sub> / <i>P</i><sub><i>a</i></sub>)<sup>1/(<i>z</i> − <i>a</i>)</sup> − 1</span><span class="no" data-k="laju"></span></div>
-<p>dengan P<sub>a</sub> dan P<sub>z</sub> berturut-turut adalah jumlah penduduk pada tahun sensus awal a dan tahun sensus akhir z. Periode 2010–2020 dipakai sebagai periode utama karena paling mutakhir, sedangkan periode 2000–2010 dan 2000–2020 dipakai sebagai pembanding.</p>
-<p>Setelah P₀ dan r diperoleh, komputasi inti proyeksi adalah perpangkatan (1 + r)<sup>t</sup>. Pada Algoritma 1 dan Algoritma 2, bilangan yang dipangkatkan adalah x = 1 + r, yaitu bilangan riil yang sedikit di atas 1 (untuk Jawa Barat periode 2010–2020, x ≈ 1,0115), dan eksponennya adalah n = t, yaitu banyaknya tahun proyeksi. Dengan demikian, data BPS menentukan nilai x, sedangkan ukuran masukan yang divariasikan pada kedua algoritma adalah t.</p>
-<p>Jawa Barat dipilih karena tiga alasan. Pertama, provinsi ini berpenduduk terbanyak pada ketiga sensus dan memuat sekitar 17–18% penduduk Indonesia (Tabel 6). Kedua, angkanya tersedia pada ketiga sensus dengan cakupan wilayah yang sebanding, sebab Banten sudah tercatat sebagai provinsi tersendiri pada SP2000 sehingga tidak memengaruhi angka 2000, 2010, maupun 2020. Ketiga, tiga titik data memungkinkan penghitungan tiga laju pertumbuhan sehingga pengaruh pemilihan periode terhadap nilai x dapat ditunjukkan. Aplikasi pada tugas ini juga menyediakan provinsi lain, sehingga prosedur yang sama dapat diterapkan pada wilayah berbeda.</p>
+<p>dengan P<sub>a</sub> dan P<sub>z</sub> berturut-turut adalah jumlah penduduk pada tahun sensus awal a dan tahun sensus akhir z. Komputasi inti proyeksi adalah perpangkatan (1 + r)<sup>t</sup>. Pada Algoritma 1 dan Algoritma 2, bilangan yang dipangkatkan adalah x = 1 + r dan eksponennya adalah n = t, yaitu banyaknya tahun proyeksi.</p>
 
 <h3>3.1.2 Sumber Data</h3>
-<p>Data yang digunakan adalah data sekunder berupa jumlah penduduk menurut provinsi hasil sensus penduduk BPS. Angka tahun 2020 dan 2010 diambil dari tabel pada portal sensus BPS (sensus.bps.go.id),<sup class="fn" data-r="bpsT20,bpsT10"></sup> sedangkan angka tahun 2000 mengacu pada tabel statistik BPS “Penduduk Indonesia menurut Provinsi 1971, 1980, 1990, 1995, 2000 dan 2010”,<sup class="fn" data-r="bpsT00"></sup> yang bersumber dari Sensus Penduduk 1971, 1980, 1990, dan 2000 serta Survei Penduduk Antar Sensus (SUPAS) 1995. Data sebelum 2000 tidak digunakan agar cakupan wilayah tidak terpengaruh pemekaran Banten dari Jawa Barat.</p>
-<p>Seluruh angka merupakan hasil pencacahan sensus yang dinyatakan dalam jiwa. Hasil SP2020 mencatat 270,20 juta penduduk Indonesia pada September 2020, bertambah 32,56 juta jiwa dibandingkan hasil SP2010.<sup class="fn" data-r="bpsR20"></sup> BPS juga mempublikasikan laju pertumbuhan penduduk nasional sebesar 1,25% per tahun pada 2010–2020 dan 1,49% per tahun pada 2000–2010. Karakteristik ketiga sensus diringkas pada Tabel 4.</p>
-<p class="cap"><b>Tabel 4.</b> Karakteristik tiga sensus penduduk yang digunakan.</p>
-<div class="scroll"><table><thead><tr><th>Sensus</th><th>Waktu pelaksanaan</th><th>Penduduk Indonesia (jiwa)</th><th>Provinsi dalam data</th><th>Laju nasional per tahun menurut BPS</th></tr></thead><tbody>
-<tr><td>SP2000</td><td>Juni 2000</td><td>206.264.595</td><td>30</td><td>–</td></tr>
-<tr><td>SP2010</td><td>Mei 2010</td><td>237.641.326</td><td>33</td><td>1,49% (2000–2010)</td></tr>
-<tr><td>SP2020</td><td>September 2020</td><td>270.203.917</td><td>34</td><td>1,25% (2010–2020)</td></tr>
-</tbody></table></div>
-<p class="cap">Catatan: jumlah provinsi adalah provinsi yang memiliki angka pada sensus tersebut. Provinsi hasil pemekaran belum tercatat terpisah pada sensus sebelum pembentukannya.</p>
+<p>Data yang digunakan adalah jumlah penduduk menurut provinsi hasil Sensus Penduduk Badan Pusat Statistik (BPS) tahun 2000, 2010, dan 2020. Data tahun 2000 dan 2010 bersumber dari tabel penduduk Indonesia menurut provinsi,<sup class="fn" data-r="bpsT00"></sup> sedangkan data tahun 2020 bersumber dari dataset Sensus Penduduk 2020.<sup class="fn" data-r="bpsW20"></sup> Data lengkap seluruh provinsi ditampilkan pada Tabel 3.</p>
 
-<h3>3.1.3 Spesifikasi Data</h3>
-<p>Tabel 5 merangkum spesifikasi tabel sumber BPS yang digunakan. Tabel SP2010 menyajikan penduduk menurut provinsi, daerah perkotaan/perdesaan, dan jenis kelamin, sedangkan tabel SP2020 menyajikan penduduk menurut provinsi, kelompok umur lima tahunan, dan jenis kelamin. Dari kedua tabel hanya nilai total (seluruh daerah atau seluruh umur, laki-laki dan perempuan) yang digunakan, karena model pada persamaan <span class="eqr" data-k="model"></span> hanya memerlukan jumlah penduduk total suatu wilayah. Kolom lainnya, seperti perkotaan/perdesaan dan kelompok umur, tidak dipakai.</p>
-<p class="cap"><b>Tabel 5.</b> Spesifikasi tabel sumber data BPS.<sup class="fn" data-r="bpsT10,bpsT20"></sup></p>
-<div class="scroll"><table class="tt"><thead><tr><th>Aspek</th><th>Tabel SP2010</th><th>Tabel SP2020</th></tr></thead><tbody>
-<tr><td>Alamat</td><td>sensus.bps.go.id/topik/tabular/sp2010/10/0/0</td><td>sensus.bps.go.id/topik/tabular/sp2020/3/1/2</td></tr>
-<tr><td>Indikator</td><td>Jumlah Penduduk</td><td>Jumlah Penduduk; Jumlah Penduduk menurut Administrasi Kependudukan</td></tr>
-<tr><td>Satuan</td><td>Jiwa</td><td>Jiwa</td></tr>
-<tr><td>Baris</td><td>33 provinsi dan total Indonesia, dengan kode BPS dua digit</td><td>34 provinsi dan total Indonesia, dengan kode BPS dua digit</td></tr>
-<tr><td>Kolom</td><td>Perkotaan, Perdesaan, dan Total, masing-masing menurut laki-laki, perempuan, dan total (9 kolom)</td><td>Kelompok umur 0–4 sampai 95+, tidak terjawab, dan total, masing-masing menurut laki-laki, perempuan, dan total</td></tr>
-<tr><td>Nilai yang dipakai</td><td>Kolom Total, Total</td><td>Kolom Total, Total pada blok Jumlah Penduduk (hasil sensus)</td></tr>
-<tr><td>Total nasional</td><td>237.641.326</td><td>270.203.917</td></tr>
-<tr><td>Konsep penduduk</td><td>Menetap paling sedikit 6 bulan, atau kurang dari 6 bulan tetapi bermaksud menetap</td><td>Berdomisili 1 tahun atau lebih, atau kurang dari 1 tahun tetapi bertujuan menetap 1 tahun atau lebih</td></tr>
-<tr><td>Penerbit</td><td>BPS</td><td>BPS (Jumlah Penduduk); Kementerian Dalam Negeri (Administrasi Kependudukan)</td></tr>
-<tr><td>Frekuensi pembaruan</td><td>Lebih dari dua tahunan</td><td>Lebih dari dua tahunan (sensus); semesteran (Administrasi Kependudukan)</td></tr>
-<tr><td>Format akses</td><td>Tabel HTML dan ekspor JSON</td><td>Tabel HTML</td></tr>
-</tbody></table></div>
-<p>Tabel SP2000 berbentuk matriks dengan provinsi pada baris dan tahun pada kolom (1971, 1980, 1990, 1995, 2000, dan 2010). Kolom 1995 berasal dari SUPAS, bukan sensus, dan tidak digunakan. Pada tabel ini Jawa Barat tahun 1995 tercatat 39.206.787 jiwa, lebih besar daripada angka tahun 2000 sebesar 35.729.537 jiwa karena angka 1995 masih mencakup Banten.</p>
-<p>Ekspor JSON tabel SP2010 memuat 603 baris dengan bidang antara lain id_wilayah, kode_wilayah, nama_wilayah, level_wilayah, nama_indikator, nama_kategori_1 sampai nama_kategori_5, period, dan nilai. Jumlah penduduk total provinsi diperoleh dari baris yang kategori perkotaan/perdesaan dan kategori jenis kelaminnya sama-sama bernilai “Total”. Pada contoh yang diperiksa, baris tingkat provinsi tercatat ganda sehingga perlu dideduplikasi sebelum diolah.</p>
-<p>Data studi kasus Jawa Barat dan perhitungan laju pertumbuhannya disajikan pada Tabel 6 dan Tabel 7. Data lengkap seluruh provinsi disajikan pada Tabel 3.</p>
-<p class="cap"><b>Tabel 6.</b> Jumlah penduduk Jawa Barat dan Indonesia hasil sensus.</p>
-<div class="scroll"><table><thead><tr><th>Sensus</th><th>Jawa Barat (jiwa)</th><th>Indonesia (jiwa)</th><th>Porsi Jawa Barat (%)</th></tr></thead><tbody>
-<tr><td>SP2000</td><td>35.729.537</td><td>206.264.595</td><td>17,32</td></tr>
-<tr><td>SP2010</td><td>43.053.732</td><td>237.641.326</td><td>18,12</td></tr>
-<tr><td>SP2020</td><td>48.274.162</td><td>270.203.917</td><td>17,87</td></tr>
-</tbody></table></div>
-<p class="cap"><b>Tabel 7.</b> Laju pertumbuhan majemuk penduduk Jawa Barat menurut persamaan <span class="eqr" data-k="laju"></span>.</p>
-<div class="scroll"><table><thead><tr><th>Periode</th><th>Selang (tahun)</th><th>P<sub>a</sub> (jiwa)</th><th>P<sub>z</sub> (jiwa)</th><th>Pertambahan (jiwa)</th><th>r (% per tahun)</th></tr></thead><tbody>
-<tr><td>2000–2010</td><td>10</td><td>35.729.537</td><td>43.053.732</td><td>7.324.195</td><td>1,88</td></tr>
-<tr><td>2010–2020</td><td>10</td><td>43.053.732</td><td>48.274.162</td><td>5.220.430</td><td>1,15</td></tr>
-<tr><td>2000–2020</td><td>20</td><td>35.729.537</td><td>48.274.162</td><td>12.544.625</td><td>1,52</td></tr>
-</tbody></table></div>
-<p>Dengan periode utama 2010–2020, masukan model untuk Jawa Barat adalah P₀ = 48.274.162 jiwa pada tahun dasar 2020 dan r = 1,15% per tahun. Sebagai gambaran, proyeksi untuk t = 10 tahun menghasilkan P(10) ≈ 54,13 juta jiwa pada tahun 2030.</p>
-
-<h3>3.1.4 Praproses dan Validasi Data</h3>
-<p>Data dari tabel sumber disusun menjadi satu berkas CSV melalui langkah berikut.</p>
-<ol>
-<li>Nilai total setiap provinsi diambil dari kolom Total pada tabel sumber (Tabel 5).</li>
-<li>Nama provinsi disamakan dengan nama yang berlaku saat ini dan dikunci dengan kode BPS dua digit, karena penamaannya berbeda antarsensus, misalnya “Nanggroe Aceh Darussalam” pada SP2010 dan “Aceh” pada SP2020.</li>
-<li>Angka disimpan sebagai bilangan bulat tanpa pemisah ribuan. Sel dibiarkan kosong, bukan bernilai 0, apabila provinsi belum berdiri sendiri pada sensus tersebut, yaitu Kepulauan Riau, Sulawesi Barat, dan Papua Barat pada 2000, serta Kalimantan Utara pada 2000 dan 2010.</li>
-<li>Jumlah seluruh provinsi pada setiap tahun dibandingkan dengan total nasional resmi BPS (206.264.595; 237.641.326; dan 270.203.917). Ketiganya sama persis, dan pemeriksaan ini dijalankan otomatis oleh aplikasi setiap berkas dimuat.</li>
-<li>Periode provinsi yang cakupan wilayahnya berubah akibat pemekaran dibatasi agar laju pertumbuhan tidak terdistorsi, yaitu Riau, Sulawesi Selatan, dan Papua hanya untuk 2010–2020, serta Kalimantan Timur hanya untuk 2000–2010.</li>
-</ol>
-<p>Struktur berkas hasil praproses diringkas pada Tabel 8. Berkas berformat CSV dengan pengodean UTF-8 dan pemisah koma, terdiri atas satu baris judul, 34 baris provinsi, dan satu baris total resmi BPS. Keutuhan berkas diperiksa dengan SHA-256, yang bernilai <code style="word-break:break-all">6243a7c8405be0f7fed014e0731be6519bc44663fd37be22edd30a2f6c5264a5</code>. Rincian sumber dan langkah audit terdapat pada berkas SUMBER.md yang menyertai dataset.</p>
-<p class="cap"><b>Tabel 8.</b> Atribut berkas data penduduk-provinsi-sp2000-2020.csv.</p>
-<div class="scroll"><table class="tt"><thead><tr><th>Atribut</th><th>Tipe</th><th>Keterangan</th></tr></thead><tbody>
-<tr><td>kode_bps</td><td>Bilangan bulat</td><td>Kode provinsi BPS dua digit (misalnya 32 untuk Jawa Barat); 00 untuk baris total resmi</td></tr>
-<tr><td>provinsi</td><td>Teks</td><td>Nama provinsi yang berlaku saat ini; TOTAL_RESMI_BPS untuk baris total nasional</td></tr>
-<tr><td>sp2000</td><td>Bilangan bulat</td><td>Jumlah penduduk hasil SP2000 (jiwa); kosong bila provinsi belum ada</td></tr>
-<tr><td>sp2010</td><td>Bilangan bulat</td><td>Jumlah penduduk hasil SP2010 (jiwa); kosong bila provinsi belum ada</td></tr>
-<tr><td>sp2020</td><td>Bilangan bulat</td><td>Jumlah penduduk hasil SP2020 (jiwa)</td></tr>
+<h3>3.1.3 Bentuk dan Fitur Dataset</h3>
+<p>Kedua dataset berbentuk tabel dengan satu baris untuk setiap provinsi dan nilai dalam satuan jiwa, tetapi susunan kolomnya berbeda. Dataset pertama memuat beberapa tahun dalam satu tabel, sedangkan dataset kedua memuat satu tahun yang dirinci menurut jenis kelamin. Ringkasannya disajikan pada Tabel 4.</p>
+<p class="cap"><b>Tabel 4.</b> Bentuk dan fitur kedua dataset.<sup class="fn" data-r="bpsT00,bpsW20"></sup></p>
+<div class="scroll"><table class="tt"><thead><tr><th>Aspek</th><th>Dataset 2000 dan 2010</th><th>Dataset 2020</th></tr></thead><tbody>
+<tr><td>Bentuk</td><td>Tabel lebar: provinsi pada baris, tahun pada kolom</td><td>Tabel satu tahun: provinsi pada baris, jenis kelamin pada kolom</td></tr>
+<tr><td>Fitur (kolom)</td><td>Provinsi, 1971, 1980, 1990, 1995, 2000, 2010</td><td>Nama Provinsi (diawali kode provinsi), Laki-laki, Perempuan, Total</td></tr>
+<tr><td>Fitur yang dipakai</td><td>Provinsi, 2000, 2010</td><td>Nama Provinsi, Total</td></tr>
+<tr><td>Cakupan provinsi</td><td>30 provinsi memiliki angka tahun 2000 dan 33 provinsi tahun 2010</td><td>34 provinsi</td></tr>
+<tr><td>Catatan</td><td>Angka 1995 berasal dari SUPAS; tanda – berarti data belum tersedia</td><td>Seluruh angka berasal dari SP2020</td></tr>
 </tbody></table></div>
 
-<h3>3.1.5 Keterbatasan Data</h3>
-<ol>
-<li><b>Perbedaan konsep penduduk.</b> SP2010 memakai batas tinggal 6 bulan, sedangkan SP2020 memakai batas 1 tahun (Tabel 5). Laju pertumbuhan periode 2010–2020 karenanya tidak sepenuhnya sebanding dengan periode sebelumnya.</li>
-<li><b>Selang waktu yang tidak tepat 10 tahun.</b> Sensus dilaksanakan pada bulan yang berbeda (Mei 2010 dan September 2020), sehingga selang sebenarnya lebih dari 10 tahun, sedangkan aplikasi memakai selisih tahun kalender (z − a). Sebagai ilustrasi, dengan rumus yang sama laju nasional 2010–2020 adalah 1,29% per tahun, sedangkan BPS menerbitkan 1,25%. Karena itu, laju pada Tabel 7 tidak dimaksudkan identik dengan angka yang dipublikasikan BPS.</li>
-<li><b>Beberapa versi angka SP2000.</b> Total nasional SP2000 dijumpai dalam beberapa versi, yaitu sekitar 203 juta (hasil cacah awal), 205,1 juta pada publikasi BPS tentang SP2010, dan 206.264.595 yang memuat estimasi untuk wilayah yang tidak dapat dicacah penuh, antara lain Aceh. Tugas ini memakai 206.264.595 karena sesuai dengan tabel BPS 1971–2010 dan sama dengan jumlah angka provinsi.</li>
-<li><b>Hanya tiga titik data.</b> Laju diasumsikan konstan sepanjang horizon proyeksi. Padahal laju Jawa Barat turun dari 1,88% (2000–2010) menjadi 1,15% (2010–2020), sehingga pemilihan periode sangat memengaruhi nilai x dan hasil proyeksi.</li>
-<li><b>Perubahan wilayah administrasi.</b> Pemekaran provinsi membuat angka antarsensus tidak selalu sebanding. Hal ini ditangani dengan pembatasan periode pada langkah ke-5 praproses.</li>
-</ol>
+<h3>3.1.4 Pengolahan Data pada Aplikasi</h3>
+<p>Aplikasi memuat berkas data penduduk-provinsi-sp2000-2020.csv dan juga menerima berkas yang diunggah pengguna dalam format CSV, TSV, TXT, JSON, atau Excel. Nama provinsi dari berkas yang berbeda diseragamkan agar datanya dapat digabung, dan jumlah seluruh provinsi dibandingkan dengan total resmi BPS apabila berkas memuat baris total.</p>
+<p>Karena pemekaran wilayah, periode provinsi Riau, Sulawesi Selatan, dan Papua dibatasi pada 2010–2020, sedangkan Kalimantan Timur pada 2000–2010. Kalimantan Utara hanya memiliki satu titik data sehingga laju pertumbuhannya tidak dihitung.</p>
+<p>Sebagai contoh, data dan laju pertumbuhan Jawa Barat disajikan pada Tabel 5.</p>
+<p class="cap"><b>Tabel 5.</b> Jumlah penduduk dan laju pertumbuhan Jawa Barat.<sup class="fn" data-r="bpsT00,bpsW20"></sup></p>
+<div class="scroll"><table><thead><tr><th>Periode</th><th>P<sub>a</sub> (jiwa)</th><th>P<sub>z</sub> (jiwa)</th><th>r (% per tahun)</th></tr></thead><tbody>
+<tr><td>2000–2010</td><td>35.729.537</td><td>43.053.732</td><td>1,88</td></tr>
+<tr><td>2010–2020</td><td>43.053.732</td><td>48.274.162</td><td>1,15</td></tr>
+<tr><td>2000–2020</td><td>35.729.537</td><td>48.274.162</td><td>1,52</td></tr>
+</tbody></table></div>
+<p>Dengan periode 2010–2020, masukan model untuk Jawa Barat adalah P₀ = 48.274.162 jiwa pada tahun dasar 2020 dan r = 1,15% per tahun, sehingga proyeksi untuk t = 10 tahun menghasilkan P(10) ≈ 54,13 juta jiwa pada tahun 2030.</p>
 </article>
 <article class="sheet" data-t="Algoritma Iteratif">
 <p>Algoritma iteratif menghitung x<sup>n</sup> dengan mengalikan variabel hasil dengan x sebanyak n kali (Algoritma 1). Pada aplikasi, algoritma ini diimplementasikan sebagai fungsi <code>iter(x, n)</code> dengan x = 1 + r dan n = t.</p>
@@ -412,8 +363,8 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <p>Hasil waktu bergantung pada perangkat, peramban, dan beban sistem, sehingga jumlah perkalian dipakai sebagai pembanding yang bebas derau.</p>
 </article>
 <article class="sheet" data-t="Hasil dan Analisis Perbandingan">
-<p><b>Jumlah perkalian.</b> Tabel 8 menunjukkan jumlah perkalian pada beberapa ukuran masukan bawaan aplikasi. Angka ini sama di perangkat mana pun.</p>
-<p class="cap"><b>Tabel 8.</b> Perbandingan jumlah perkalian kedua algoritma.</p>
+<p><b>Jumlah perkalian.</b> Tabel 6 menunjukkan jumlah perkalian pada beberapa ukuran masukan bawaan aplikasi. Angka ini sama di perangkat mana pun.</p>
+<p class="cap"><b>Tabel 6.</b> Perbandingan jumlah perkalian kedua algoritma.</p>
 <div class="scroll"><table><thead><tr><th>t</th><th>Iteratif</th><th>Rekursif</th><th>Iteratif ÷ rekursif</th></tr></thead><tbody>
 <tr><td>1</td><td>1</td><td>2</td><td>0,5×</td></tr>
 <tr><td>10</td><td>10</td><td>6</td><td>1,7×</td></tr>
@@ -424,8 +375,8 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 </tbody></table></div>
 <p>Pada t = 1 algoritma rekursif justru memerlukan lebih banyak perkalian (2 berbanding 1). Pada t = 10 ia sudah lebih hemat (6 berbanding 10), dan selisihnya terus membesar: ketika t naik dari 1.000 ke 10.000, perkalian iteratif naik sepuluh kali lipat, sedangkan perkalian rekursif hanya naik dari 16 menjadi 19.</p>
 <p><b>Skenario masukan.</b> Pada ukuran yang berdekatan, t = 8192 (terbaik) memerlukan 15 perkalian rekursif, sedangkan t = 8191 (terburuk) memerlukan 26. Algoritma iteratif memerlukan 8192 dan 8191 perkalian, sehingga praktis tidak terpengaruh skenario.</p>
-<p><b>Running time.</b> Pengujian memakai “Isi otomatis 1–10000” (38 ukuran) dengan 5 pengulangan pada Chrome 158 (8 prosesor logis, RAM ≥8 GB menurut peramban). Sebagian hasilnya disajikan pada Tabel 9.</p>
-<p class="cap"><b>Tabel 9.</b> Rata-rata running time hasil pengukuran.</p>
+<p><b>Running time.</b> Pengujian memakai “Isi otomatis 1–10000” (38 ukuran) dengan 5 pengulangan pada Chrome 158 (8 prosesor logis, RAM ≥8 GB menurut peramban). Sebagian hasilnya disajikan pada Tabel 7.</p>
+<p class="cap"><b>Tabel 7.</b> Rata-rata running time hasil pengukuran.</p>
 <div class="scroll"><table><thead><tr><th>t</th><th>Iteratif (µs)</th><th>Rekursif (µs)</th><th>Rasio</th></tr></thead><tbody>
 <tr><td>1.500</td><td>1,825</td><td>0,073</td><td>24,9×</td></tr>
 <tr><td>2.500</td><td>3,380</td><td>0,085</td><td>39,8×</td></tr>
@@ -483,7 +434,7 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 </section>
 
 <section class="page" id="referensi" data-t="Referensi" data-app>
-<article class="sheet" data-t="Daftar Referensi"><div class="reflist" id="reflist"></div><p class="cap">Berkas data yang dipakai aplikasi: data/penduduk-provinsi-sp2000-2020.csv. Rincian sumber, hash berkas, dan langkah audit: data/SUMBER.md.</p></article>
+<article class="sheet" data-t="Daftar Referensi"><div class="reflist" id="reflist"></div></article>
 </section>
 
 </div></main>
@@ -491,7 +442,7 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <footer>
 <div><small>Analisis Kompleksitas Algoritma</small>Tugas Besar 2026/2027 · Kelompok 2<br>Fakultas Informatika, Telkom University</div>
 <div><small>Topik 58</small>Perpangkatan Cepat (Fast Exponentiation)<br>Proyeksi penduduk model eksponensial</div>
-<div><small>Sumber data</small>BPS, Sensus Penduduk 2000, 2010, 2020 (sensus.bps.go.id)<br>Berkas: data/penduduk-provinsi-sp2000-2020.csv</div>
+<div><small>Sumber data</small>BPS, Sensus Penduduk 2000, 2010, 2020 (bps.go.id)<br>Berkas: data/penduduk-provinsi-sp2000-2020.csv</div>
 <div><small>Created by · Kelompok 2 · IF-49-06</small>Mochamad Rizkyka Zainal Rafi`i · 103012500055<br>Rayhan Muzab Fauzan · 103012530021<br>Lazhi Nadri Ramadhan · 103012500295</div>
 </footer>
 
@@ -698,7 +649,6 @@ const loadX = () => window.XLSX ? Promise.resolve() : new Promise((ok, no) => { 
 /* ---------- tabel lebar BPS: satu baris per wilayah, satu kolom per tahun ---------- */
 const splitLine = l => { const d = l.includes("\t") ? "\t" : (l.split(";").length > l.split(",").length ? ";" : ",");
   return l.replace(/^\uFEFF/, "").split(new RegExp(`${d}(?=(?:[^"]*"[^"]*")*[^"]*$)`)).map(c => c.trim().replace(/^"|"$/g, "")); };
-const extractWideAll = rows => extractWide(rows, 1);
 function extractWide(rows, min = 2){
   const yr = v => { const t = String(v == null ? "" : v).replace(/\s/g, ""); return /^(19|20)\d\d$/.test(t) ? +t : 0; };
   const h = rows.findIndex(r => new Set(Array.from(r, yr).filter(Boolean)).size >= 2);
@@ -710,19 +660,6 @@ function extractWide(rows, min = 2){
     if (/[a-z]/i.test(name) && pts.length >= min) out.push([name, pts.sort((a, b) => a[0] - b[0])]);
   });
   return out;
-}
-function useWide(list, file){
-  const box = $("wide"); box.hidden = false;
-  box.innerHTML = `<select id="fw" aria-label="Wilayah dari file">${list.map((w, i) => `<option value="${i}">${esc(w[0])}</option>`).join("")}</select> <select id="fy" aria-label="Tahun awal"></select>`;
-  const apply = () => { const [name, pts] = list[$("fw").value];
-    applyPts([pts[+$("fy").value], pts[pts.length - 1]], `file ${file}, ${name}`);
-    const key = name.toUpperCase() === "INDONESIA" ? "SELURUH WILAYAH (INDONESIA)" : name.toUpperCase();
-    const o = [...$("wil").options].find(x => x.value.toUpperCase() === key); if (o) $("wil").value = o.value; };
-  const years = () => { const pts = list[$("fw").value][1];
-    $("fy").innerHTML = pts.slice(0, -1).map((q, i) => `<option value="${i}"${i === pts.length - 2 ? " selected" : ""}>${q[0]}–${pts[pts.length - 1][0]}</option>`).join(""); };
-  const jb = list.findIndex(w => w[0].toUpperCase() === $("wil").value.toUpperCase()); if (jb >= 0) $("fw").value = jb;
-  $("fw").onchange = () => { years(); apply(); }; $("fy").onchange = apply;
-  years(); apply();
 }
 function applyPts(pts, label){
   const a = pts[0], z = pts[pts.length - 1], r = Math.pow(z[1] / a[1], 1 / (z[0] - a[0])) - 1;
@@ -736,6 +673,7 @@ const LIMIT = { "Riau": [2010, 2020], "Sulawesi Selatan": [2010, 2020], "Papua":
 const rate = (a, z) => (Math.pow(z[1] / a[1], 1 / (z[0] - a[0])) - 1) * 100;
 const ptsOf = w => YRS.map((y, i) => [y, w[i + 1]]).filter(q => q[1] && (!LIMIT[w[0]] || LIMIT[w[0]].includes(q[0])));
 function initBps(){
+["bpsW", "bpsP", "useBps"].forEach(id => { $(id).disabled = false; });
 $("bpsT").innerHTML = "<table><thead><tr><th>Provinsi</th>" + YRS.map(y => `<th>${y}</th>`).join("") + "</tr></thead><tbody>" +
   PROV.map(w => `<tr><td>${w[0]}</td>${w.slice(1).map(v => `<td>${v ? fmtP(v) : "–"}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
 const ALL = ["Seluruh Wilayah (Indonesia)", ...YRS.map((y, k) => PROV.reduce((a, w) => a + w[k + 1], 0))];
@@ -758,100 +696,124 @@ useBps();
 
 /* ---------- pemuatan dataset dari berkas CSV ---------- */
 const DATA_FILES = ["data/penduduk-provinsi-sp2000-2020.csv", "penduduk-provinsi-sp2000-2020.csv"];
-function parseData(text){
-  const rows = text.replace(/^\uFEFF/, "").trim().split(/\r?\n/).map(l => l.split(","));
-  const yc = rows.shift().map((h, i) => [(/^sp(\d{4})$/.exec(h.trim()) || [])[1], i]).filter(q => q[0]);
-  const prov = [], tot = {};
-  rows.forEach(r => {
-    const v = yc.map(q => +r[q[1]] || 0);
-    if (r[1] === "TOTAL_RESMI_BPS") yc.forEach((q, k) => { tot[q[0]] = v[k]; }); else prov.push([r[1], ...v]);
-  });
-  if (!prov.length || !yc.length) throw new Error("format");
-  return { prov, yrs: yc.map(q => +q[0]), tot };
-}
-function fromWide(text){
-  const list = extractWideAll(text.split(/\r?\n/).map(splitLine)), yrs = [2000, 2010], prov = [], tot = {};
-  list.forEach(([name, pts]) => {
-    const v = yrs.map(y => (pts.find(q => q[0] === y) || [0, 0])[1]);
-    if (name.toUpperCase() === "INDONESIA") yrs.forEach((y, k) => { tot[y] = v[k]; }); else if (v.some(Boolean)) prov.push([name, ...v]);
-  });
-  if (!prov.length) throw new Error("format");
-  return { prov, yrs, tot, bps: true };
-}
-async function applyData(buf, label){
-  const text = new TextDecoder().decode(buf);
-  let d; try { d = parseData(text); } catch (e) { d = fromWide(text); }
-  let hash = "";
-  try { hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join(""); } catch (e) {}
-  PROV = d.prov; YRS = d.yrs; TOT = d.tot;
-  initBps();
-  const cek = YRS.map((y, k) => { const s = PROV.reduce((a, w) => a + w[k + 1], 0); return y + ": " + (TOT[y] ? (s === TOT[y] ? "cocok" : "TIDAK cocok") : "tanpa pembanding"); }).join(" · ");
-  $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi)${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}. Jumlah seluruh provinsi dibandingkan total resmi BPS, ${cek}. ${d.bps ? "Tabel asli BPS: hanya tahun 2000 dan 2010 yang dipakai." : "Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>."}`;
-  if ($("trace").onclick) $("trace").onclick();
-}
-function dataFail(msg){
-  $("bpsT").innerHTML = `<p>${esc(msg || "Berkas data tidak dapat dimuat otomatis, misalnya karena halaman dibuka langsung dari folder (file://).")} Pilih berkas <b>penduduk-provinsi-sp2000-2020.csv</b> secara manual, atau jalankan <code>python3 -m http.server</code> di folder ini lalu buka <code>http://localhost:8000</code>.</p><label class="drop" for="csvPick"><input type="file" id="csvPick" accept=".csv" hidden><b>Pilih berkas CSV dataset</b></label>`;
-  $("csvPick").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { await applyData(await f.arrayBuffer(), f.name + " (dipilih manual)"); } catch (x) { dataFail("Berkas yang dipilih bukan dataset yang dikenali (kolom kode_bps, provinsi, sp2000, sp2010, sp2020)."); } };
-}
-(async () => {
-  for (const u of DATA_FILES){
-    try { const r = await fetch(u); if (!r.ok) continue; await applyData(await r.arrayBuffer(), u); return; } catch (e) {}
-  }
-  dataFail();
-})();
-/* tabel BPS satu tahun (mis. SP2020): satu baris per wilayah, nilai total = angka terbesar di baris */
+const CENSUS = [2000, 2010, 2020];
+/* nama wilayah diseragamkan agar berkas berbeda (mis. tabel 1971–2015 dan SP2020) dapat digabung */
+const areaKey = n => String(n).toUpperCase().replace(/^\d+\.?\s*/, "").replace(/^KEP\.\s*/, "KEPULAUAN ").replace(/^DAERAH ISTIMEWA /, "DI ").replace(/^D\.?\s?I\.?\s+(?=YOGYA)/, "DI ").replace(/^(NANGGROE ACEH DARUSSALAM|NAD)$/, "ACEH").replace(/^IRIAN JAYA BARAT$/, "PAPUA BARAT").replace(/^IRIAN JAYA$/, "PAPUA").replace(/\s+/g, " ").trim();
+const isTotalKey = k => /^(INDONESIA|TOTAL|JUMLAH)/.test(k);
+const niceName = k => k.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()).replace(/^Dki /, "DKI ").replace(/^Di /, "DI ");
+const cellStr = v => String(v == null ? "" : v).trim();
+/* tabel BPS satu tahun (mis. SP2020 salinan dari situs): satu baris per wilayah, tahun dari judul atau nama berkas */
 function extractSingle(rows, fname){
-  const years = new Set();
-  let data = false;
-  const out = [];
+  const years = new Set(); let data = false; const out = [];
   rows.forEach(r => {
-    const c = Array.from(r, v => String(v == null ? "" : v).trim());
+    const c = Array.from(r, cellStr);
     const name = c.find(v => /[a-z]{3}/i.test(v)) || "";
     const vals = c.filter(v => v !== name).map(num).filter(v => v >= 1000 && !isYear(v));
     if (name && vals.length){ data = true; out.push([name, Math.max(...vals)]); }
     else if (!data) c.join(" ").replace(/(19|20)\d\d/g, y => years.add(+y));
   });
   if (!years.size) (fname.match(/(19|20)\d\d/g) || []).forEach(y => years.add(+y));
-  return years.size === 1 && out.length >= 5 ? { year: [...years][0], list: out.map(([n, v]) => [n, [[[...years][0], v]]]) } : null;
+  if (years.size !== 1 || out.length < 5) return null;
+  const y = [...years][0];
+  return out.map(([n, v]) => [n, [[y, v]]]);
 }
-const areaKey = n => n.toUpperCase().replace(/^\d+\.?\s*/, "").replace(/^KEP\.\s*/, "KEPULAUAN ").replace(/^DAERAH ISTIMEWA /, "DI ").replace(/\s+/g, " ").trim();
+/* baris tabel -> [[nama, [[tahun, jumlah], ...]], ...]; tiga bentuk: kolom spTAHUN, tabel lebar BPS, tabel satu tahun */
+function tableToList(rows, fname){
+  const hi = rows.findIndex(r => Array.from(r, cellStr).some(t => /^sp\d{4}$/i.test(t)));
+  if (hi >= 0){
+    const h = Array.from(rows[hi], cellStr), yc = h.map((t, i) => [(/^sp(\d{4})$/i.exec(t) || [])[1], i]).filter(q => q[0]);
+    let ni = h.findIndex(t => /^(provinsi|wilayah|nama|name)/i.test(t));
+    if (ni < 0) ni = h.findIndex(t => t && !/^kode/i.test(t) && !/^sp\d{4}$/i.test(t));
+    return rows.slice(hi + 1).map(r => [cellStr(r[ni]), yc.map(([y, i]) => [+y, num(r[i])]).filter(q => q[1] > 0)]).filter(x => x[0] && x[1].length);
+  }
+  const wide = extractWide(rows, 1);
+  return wide.length ? wide : (extractSingle(rows, fname) || []);
+}
 let STORE = new Map(), FILES = [];
-function addTable(list, fname){
-  list.forEach(([name, pts]) => {
-    const k = areaKey(name), w = STORE.get(k) || { name: name.replace(/^\d+\.?\s*/, ""), pts: new Map() };
-    pts.forEach(([y, v]) => w.pts.set(y, v));
-    STORE.set(k, w);
-  });
+function addList(list, fname){
+  list.forEach(([name, pts]) => { const k = areaKey(name), w = STORE.get(k) || new Map(); pts.forEach(([y, v]) => w.set(y, v)); STORE.set(k, w); });
   if (!FILES.includes(fname)) FILES.push(fname);
 }
-async function readRows(f){
-  if (/\.xlsx?$/i.test(f.name)){ await loadX(); const wb = XLSX.read(await f.arrayBuffer()); return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true }); }
-  return (await f.text()).split(/\r?\n/).map(splitLine);
+function buildData(){
+  const yrs = CENSUS.filter(y => [...STORE.values()].some(w => w.get(y) > 0)), prov = [], tot = {};
+  STORE.forEach((w, k) => {
+    const v = yrs.map(y => w.get(y) || 0);
+    if (isTotalKey(k)) yrs.forEach((y, i) => { if (v[i]) tot[y] = v[i]; });
+    else if (v.some(Boolean)) prov.push([niceName(k), ...v]);
+  });
+  if (!prov.length) throw new Error("format");
+  return { prov, yrs, tot };
 }
-async function readFiles(files){
-  for (const f of [...files]){
-    $("rres").textContent = "Membaca " + f.name + "…";
-    try {
-      const rows = await readRows(f), wide = extractWide(rows, 1), one = wide.length ? null : extractSingle(rows, f.name);
-      if (wide.length || one){ addTable(wide.length ? wide : one.list, f.name); showStore(); continue; }
-      const pts = extract(rows);
-      $("wide").hidden = true;
-      if (pts.length < 2){ $("rres").textContent = `Data penduduk tidak dikenali di ${f.name}.`; continue; }
-      applyPts(pts, f.name);
-    } catch (e) { $("rres").textContent = "File tidak dapat dibaca. Coba format CSV."; }
+async function showData(label, hash, bundled){
+  const d = buildData();
+  if (d.yrs.length < 2){
+    $("dsrc").innerHTML = `Terbaca: <b>${esc(FILES.join(", "))}</b>, baru data tahun ${d.yrs.join(", ")}. Seret juga berkas tahun lain (mis. tabel BPS 1971–2015 untuk 2000 dan 2010) agar laju pertumbuhan dapat dihitung.`;
+    return;
   }
+  PROV = d.prov; YRS = d.yrs; TOT = d.tot;
+  initBps();
+  const cek = YRS.map((y, k) => { const s = PROV.reduce((a, w) => a + w[k + 1], 0); return y + ": " + (TOT[y] ? (s === TOT[y] ? "cocok" : "TIDAK cocok") : "tanpa pembanding"); }).join(" · ");
+  $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi; tahun ${YRS.join(", ")})${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}. Jumlah seluruh provinsi dibandingkan total resmi BPS, ${cek}.${bundled ? " Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>." : ""}${YRS.includes(2020) ? "" : " Data SP2020 belum ada: seret juga berkas SP2020 untuk periode 2010–2020."}`;
+  if ($("trace").onclick) $("trace").onclick();
 }
-function showStore(){
-  const list = [...STORE.values()].map(w => [w.name, [...w.pts].sort((a, b) => a[0] - b[0])]).filter(w => w[1].length > 1);
-  if (list.length){ useWide(list, FILES.join(" + ")); return; }
-  $("wide").hidden = true;
-  $("rres").textContent = `Terbaca: ${FILES.join(", ")} (baru satu tahun). Masukkan juga file BPS tahun lain, misalnya tabel 1971–2010.`;
+async function applyData(buf, label){
+  const list = tableToList(new TextDecoder().decode(buf).split(/\r?\n/).map(splitLine), label);
+  if (!list.length) throw new Error("format");
+  STORE = new Map(); FILES = []; addList(list, label);
+  let hash = "";
+  try { hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join(""); } catch (e) {}
+  await showData(label, hash, true);
 }
-$("file").onchange = e => { readFiles(e.target.files); e.target.value = ""; };
-const dz = $("drop");
-dz.ondragover = e => { e.preventDefault(); dz.classList.add("on"); };
-dz.ondragleave = () => dz.classList.remove("on");
-dz.ondrop = e => { e.preventDefault(); dz.classList.remove("on"); readFiles(e.dataTransfer.files); };
+function dataFail(msg){
+  $("bpsT").innerHTML = msg ? `<p>${esc(msg)}</p>` : "";
+  /* kontrol yang bergantung pada dataset dinonaktifkan agar tidak tampak kosong atau tidak berfungsi */
+  ["bpsW", "bpsP", "useBps"].forEach(id => { $(id).disabled = true; });
+  $("bpsW").innerHTML = $("bpsP").innerHTML = "";
+  $("wil").innerHTML = "<option>Jawa Barat</option>"; /* label sesuai nilai bawaan P₀ dan r (Jawa Barat, 2010–2020) */
+  $("src").textContent = "Sumber nilai P₀ dan r: nilai bawaan Jawa Barat 2010–2020 (dataset BPS belum dimuat). Ubah manual atau seret berkas dataset ke kotak di atas.";
+  ["p0", "r"].forEach(id => $(id).addEventListener("input", () => { $("src").textContent = "Sumber nilai P₀ dan r: input manual (bukan dari dataset)."; }));
+}
+/* JSON -> baris tabel: larik objek, larik larik, objek berisi larik, atau objek {wilayah: {tahun: nilai}} */
+function jsonRows(j){
+  if (!Array.isArray(j) && j && typeof j === "object"){
+    const arr = Object.values(j).find(Array.isArray);
+    j = arr || Object.entries(j).map(([k, v]) => (v && typeof v === "object" ? { provinsi: k, ...v } : null)).filter(Boolean);
+  }
+  if (!Array.isArray(j) || !j.length) throw new Error("json");
+  if (Array.isArray(j[0])) return j;
+  const keys = [...new Set(j.flatMap(o => Object.keys(o)))];
+  const yr = k => { const m = /^(?:sp)?\s*((?:19|20)\d\d)$/i.exec(k.trim()); return m ? "sp" + m[1] : null; };
+  const nameKey = keys.find(k => /^(provinsi|wilayah|nama|name|region|province|area)/i.test(k.trim())) || keys.find(k => !yr(k) && !/^kode/i.test(k));
+  const codeKey = keys.find(k => /^kode/i.test(k.trim()));
+  const rest = keys.filter(k => k !== nameKey && k !== codeKey);
+  return [["kode_bps", "provinsi", ...rest.map(k => yr(k) || k)], ...j.map(o => [codeKey ? o[codeKey] : "", o[nameKey], ...rest.map(k => o[k])])];
+}
+const fileTables = async f => /\.json$/i.test(f.name) ? [jsonRows(JSON.parse(await f.text()))] : readTables(f);
+async function loadDs(files){
+  const bad = [];
+  for (const f of [...files]){
+    try { const list = (await fileTables(f)).flatMap(t => tableToList(t, f.name)); if (!list.length) throw new Error("format"); addList(list, f.name); }
+    catch (x) { bad.push(f.name); }
+  }
+  if (FILES.length){ try { await showData(FILES.join(" + ")); } catch (x) { bad.push("(gabungan berkas)"); } }
+  if (bad.length) $("dsrc").innerHTML = ($("dsrc").innerHTML ? $("dsrc").innerHTML + "<br>" : "") + `Tidak dikenali sebagai dataset penduduk: ${bad.map(esc).join(", ")} (butuh kolom nama wilayah dan kolom tahun, mis. kode_bps, provinsi, sp2020).`;
+}
+$("dsFile").onchange = e => { loadDs(e.target.files); e.target.value = ""; };
+const dd = $("dsDrop");
+dd.ondragover = e => { e.preventDefault(); dd.classList.add("on"); };
+dd.ondragleave = () => dd.classList.remove("on");
+["dragover", "drop"].forEach(t => addEventListener(t, e => { if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) e.preventDefault(); }));
+dd.ondrop = e => { e.preventDefault(); dd.classList.remove("on"); loadDs(e.dataTransfer.files); };
+(async () => {
+  for (const u of DATA_FILES){
+    try { const r = await fetch(u); if (!r.ok) continue; await applyData(await r.arrayBuffer(), u); return; } catch (e) {}
+  }
+  dataFail();
+})();
+async function readTables(f){
+  if (/\.xlsx?$/i.test(f.name)){ await loadX(); const wb = XLSX.read(await f.arrayBuffer()); return wb.SheetNames.map(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true })); }
+  return [(await f.text()).split(/\r?\n/).map(splitLine)];
+}
 let pj = null;
 const proj = () => {
   const p0 = +$("p0").value, x = 1 + (+$("r").value) / 100, y0 = (+$("y0").value | 0) || 2020, hz = Math.min(100, Math.max(1, (+$("hz").value | 0) || 1)), wil = $("wil").value.trim() || "wilayah";
@@ -895,15 +857,13 @@ $("svg").onclick = () => {
 const REFS = {
   lev: "Levitin, A. (2012). <i>Introduction to the design and analysis of algorithms</i> (ed. ke-3). Pearson.",
   clrs: "Cormen, T. H., Leiserson, C. E., Rivest, R. L., &amp; Stein, C. (2009). <i>Introduction to algorithms</i> (ed. ke-3). MIT Press.",
-  tc: "Fakultas Informatika, Telkom University. (t.t.). <i>Time complexity (Pertemuan 1–2)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
-  asy: "Fakultas Informatika, Telkom University. (t.t.). <i>Asymptotic notation (Pertemuan 3–4)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
-  it: "Fakultas Informatika, Telkom University. (t.t.). <i>Mathematical analysis of iterative algorithm (Pertemuan 5, 6, 7)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
-  reca: "Fakultas Informatika, Telkom University. (t.t.). <i>Mathematical analysis of recursive algorithm (Pertemuan 9–10)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
-  recb: "Fakultas Informatika, Telkom University. (t.t.). <i>Mathematical analysis of recursive algorithm (Pertemuan 11–14)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
-  bpsT20: "Badan Pusat Statistik. (t.t.-a). <i>Jumlah penduduk menurut provinsi, kelompok umur, dan jenis kelamin</i> [Tabel topik, Sensus Penduduk 2020]. Diakses pada 13 Desember 2026, dari <a href=\"https://sensus.bps.go.id/topik/tabular/sp2020/3/1/2\">https://sensus.bps.go.id/topik/tabular/sp2020/3/1/2</a>",
+  asy: "Fakultas Informatika, Telkom University. (t.t.-a). <i>Asymptotic notation (Pertemuan 3–4)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  it: "Fakultas Informatika, Telkom University. (t.t.-b). <i>Mathematical analysis of iterative algorithm (Pertemuan 5, 6, 7)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  reca: "Fakultas Informatika, Telkom University. (t.t.-c). <i>Mathematical analysis of recursive algorithm (Pertemuan 9–10)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  recb: "Fakultas Informatika, Telkom University. (t.t.-d). <i>Mathematical analysis of recursive algorithm (Pertemuan 11–14)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  tc: "Fakultas Informatika, Telkom University. (t.t.-e). <i>Time complexity (Pertemuan 1–2)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
+  bpsW20: "Badan Pusat Statistik. (t.t.-a). <i>Jumlah penduduk menurut wilayah dan jenis kelamin, Indonesia, tahun 2020</i> [Dataset, Sensus Penduduk 2020]. Diakses pada 14 Desember 2026, dari <a href=\"https://sensus.bps.go.id/topik/tabular/sp2020/1\">https://sensus.bps.go.id/topik/tabular/sp2020/1</a>",
   bpsT00: "Badan Pusat Statistik. (t.t.-b). <i>Penduduk Indonesia menurut provinsi 1971, 1980, 1990, 1995, 2000 dan 2010</i> [Tabel statistik]. Diakses pada 13 Desember 2026, dari <a href=\"https://www.bps.go.id/en/statistics-table/1/MTI2NyMx/penduduk-indonesia-menurut-provinsi-1971-1980-1990-1995-2000-dan-2010.html\">https://www.bps.go.id/en/statistics-table/1/MTI2NyMx/penduduk-indonesia-menurut-provinsi-1971-1980-1990-1995-2000-dan-2010.html</a>",
-  bpsT10: "Badan Pusat Statistik. (t.t.-c). <i>Penduduk menurut wilayah, daerah perkotaan/perdesaan, dan jenis kelamin, Indonesia, tahun 2010</i> [Dataset, Sensus Penduduk 2010]. Diakses pada 13 Desember 2026, dari <a href=\"https://sensus.bps.go.id/topik/tabular/sp2010/10/0/0\">https://sensus.bps.go.id/topik/tabular/sp2010/10/0/0</a>. Ekspor JSON: <a href=\"https://sensus.bps.go.id/topik/tabular/sp2010/10/91622/3\">https://sensus.bps.go.id/topik/tabular/sp2010/10/91622/3</a>",
-  bpsR20: "Badan Pusat Statistik. (2021, 21 Januari). <i>Hasil Sensus Penduduk 2020</i> [Berita resmi statistik]. <a href=\"https://www.bps.go.id/pressrelease/2021/01/21/1854/hasil-sensus-penduduk-2020.html\">https://www.bps.go.id/pressrelease/2021/01/21/1854/hasil-sensus-penduduk-2020.html</a>"
 };
 const refKey = r => r.replace(/<[^>]+>/g, "").split(" (")[0];
 $("reflist").innerHTML = Object.values(REFS).sort((x, y) => refKey(x).localeCompare(refKey(y), "id")).map(r => `<p>${r}</p>`).join("");
