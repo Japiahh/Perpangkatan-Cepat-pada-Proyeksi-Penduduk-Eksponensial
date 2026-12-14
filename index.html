@@ -119,7 +119,8 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <p class="cap" id="dsrc" style="margin:6px 0 8px"></p>
 <div class="row" style="margin:10px 0 8px"><select id="bpsW" aria-label="Provinsi"></select><select id="bpsP" aria-label="Periode"></select><button id="useBps">Gunakan dataset BPS</button></div>
 <p class="cap" style="margin:0 0 14px">Data sebelum 2000 tidak dipakai. Tanda – berarti provinsi belum tercatat terpisah. Karena pemekaran, periode yang tidak sebanding tidak disediakan untuk Riau, Sulawesi Selatan, Papua, dan Kalimantan Timur; Kalimantan Utara hanya memiliki satu titik data.</p>
-<label class="drop" id="drop" for="file"><input type="file" id="file" accept=".csv,.txt,.xlsx,.xls" hidden><b>Pilih file</b> atau seret ke sini</label>
+<label class="drop" id="drop" for="file"><input type="file" id="file" multiple accept=".csv,.txt,.xlsx,.xls" hidden><b>Pilih file</b> atau seret ke sini</label>
+<div id="wide" hidden style="margin-top:10px"></div>
 <p class="cap" id="rres" style="margin-top:10px"></p>
 </article>
 <article class="sheet" data-t="Pengaturan">
@@ -694,6 +695,35 @@ function extract(rows){
   return [...pts].sort((p, q) => p[0] - q[0]);
 }
 const loadX = () => window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+/* ---------- tabel lebar BPS: satu baris per wilayah, satu kolom per tahun ---------- */
+const splitLine = l => { const d = l.includes("\t") ? "\t" : (l.split(";").length > l.split(",").length ? ";" : ",");
+  return l.replace(/^\uFEFF/, "").split(new RegExp(`${d}(?=(?:[^"]*"[^"]*")*[^"]*$)`)).map(c => c.trim().replace(/^"|"$/g, "")); };
+const extractWideAll = rows => extractWide(rows, 1);
+function extractWide(rows, min = 2){
+  const yr = v => { const t = String(v == null ? "" : v).replace(/\s/g, ""); return /^(19|20)\d\d$/.test(t) ? +t : 0; };
+  const h = rows.findIndex(r => new Set(Array.from(r, yr).filter(Boolean)).size >= 2);
+  if (h < 0) return [];
+  const cols = Array.from(rows[h], (v, j) => [yr(v), j]).filter(c => c[0]), out = [];
+  rows.slice(h + 1).forEach(r => {
+    const name = String(r[0] == null ? "" : r[0]).trim();
+    const pts = cols.map(([y, j]) => [y, num(r[j])]).filter(q => q[1] >= 1000);
+    if (/[a-z]/i.test(name) && pts.length >= min) out.push([name, pts.sort((a, b) => a[0] - b[0])]);
+  });
+  return out;
+}
+function useWide(list, file){
+  const box = $("wide"); box.hidden = false;
+  box.innerHTML = `<select id="fw" aria-label="Wilayah dari file">${list.map((w, i) => `<option value="${i}">${esc(w[0])}</option>`).join("")}</select> <select id="fy" aria-label="Tahun awal"></select>`;
+  const apply = () => { const [name, pts] = list[$("fw").value];
+    applyPts([pts[+$("fy").value], pts[pts.length - 1]], `file ${file}, ${name}`);
+    const key = name.toUpperCase() === "INDONESIA" ? "SELURUH WILAYAH (INDONESIA)" : name.toUpperCase();
+    const o = [...$("wil").options].find(x => x.value.toUpperCase() === key); if (o) $("wil").value = o.value; };
+  const years = () => { const pts = list[$("fw").value][1];
+    $("fy").innerHTML = pts.slice(0, -1).map((q, i) => `<option value="${i}"${i === pts.length - 2 ? " selected" : ""}>${q[0]}–${pts[pts.length - 1][0]}</option>`).join(""); };
+  const jb = list.findIndex(w => w[0].toUpperCase() === $("wil").value.toUpperCase()); if (jb >= 0) $("fw").value = jb;
+  $("fw").onchange = () => { years(); apply(); }; $("fy").onchange = apply;
+  years(); apply();
+}
 function applyPts(pts, label){
   const a = pts[0], z = pts[pts.length - 1], r = Math.pow(z[1] / a[1], 1 / (z[0] - a[0])) - 1;
   $("r").value = (r * 100).toFixed(4); $("p0").value = z[1]; $("y0").value = z[0];
@@ -739,14 +769,24 @@ function parseData(text){
   if (!prov.length || !yc.length) throw new Error("format");
   return { prov, yrs: yc.map(q => +q[0]), tot };
 }
+function fromWide(text){
+  const list = extractWideAll(text.split(/\r?\n/).map(splitLine)), yrs = [2000, 2010], prov = [], tot = {};
+  list.forEach(([name, pts]) => {
+    const v = yrs.map(y => (pts.find(q => q[0] === y) || [0, 0])[1]);
+    if (name.toUpperCase() === "INDONESIA") yrs.forEach((y, k) => { tot[y] = v[k]; }); else if (v.some(Boolean)) prov.push([name, ...v]);
+  });
+  if (!prov.length) throw new Error("format");
+  return { prov, yrs, tot, bps: true };
+}
 async function applyData(buf, label){
-  const d = parseData(new TextDecoder().decode(buf));
+  const text = new TextDecoder().decode(buf);
+  let d; try { d = parseData(text); } catch (e) { d = fromWide(text); }
   let hash = "";
   try { hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join(""); } catch (e) {}
   PROV = d.prov; YRS = d.yrs; TOT = d.tot;
   initBps();
   const cek = YRS.map((y, k) => { const s = PROV.reduce((a, w) => a + w[k + 1], 0); return y + ": " + (TOT[y] ? (s === TOT[y] ? "cocok" : "TIDAK cocok") : "tanpa pembanding"); }).join(" · ");
-  $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi)${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}. Jumlah seluruh provinsi dibandingkan total resmi BPS, ${cek}. Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>.`;
+  $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi)${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}. Jumlah seluruh provinsi dibandingkan total resmi BPS, ${cek}. ${d.bps ? "Tabel asli BPS: hanya tahun 2000 dan 2010 yang dipakai." : "Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>."}`;
   if ($("trace").onclick) $("trace").onclick();
 }
 function dataFail(msg){
@@ -759,23 +799,59 @@ function dataFail(msg){
   }
   dataFail();
 })();
-async function readFile(f){
-  if (!f) return;
-  $("rres").textContent = "Membaca " + f.name + "…";
-  try {
-    let rows;
-    if (/\.xlsx?$/i.test(f.name)){ await loadX(); const wb = XLSX.read(await f.arrayBuffer()); rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true }); }
-    else rows = (await f.text()).split(/\r?\n/).map(l => (l.match(/"[^"]*"|[^,;\t]+/g) || []).map(t => t.replace(/"/g, "")));
-    const pts = extract(rows);
-    if (pts.length < 2){ $("rres").textContent = "Pasangan tahun dan jumlah penduduk tidak ditemukan di file ini (minimal dua tahun berbeda)."; return; }
-    applyPts(pts, f.name);
-  } catch (e) { $("rres").textContent = "File tidak dapat dibaca. Coba format CSV."; }
+/* tabel BPS satu tahun (mis. SP2020): satu baris per wilayah, nilai total = angka terbesar di baris */
+function extractSingle(rows, fname){
+  const years = new Set();
+  let data = false;
+  const out = [];
+  rows.forEach(r => {
+    const c = Array.from(r, v => String(v == null ? "" : v).trim());
+    const name = c.find(v => /[a-z]{3}/i.test(v)) || "";
+    const vals = c.filter(v => v !== name).map(num).filter(v => v >= 1000 && !isYear(v));
+    if (name && vals.length){ data = true; out.push([name, Math.max(...vals)]); }
+    else if (!data) c.join(" ").replace(/(19|20)\d\d/g, y => years.add(+y));
+  });
+  if (!years.size) (fname.match(/(19|20)\d\d/g) || []).forEach(y => years.add(+y));
+  return years.size === 1 && out.length >= 5 ? { year: [...years][0], list: out.map(([n, v]) => [n, [[[...years][0], v]]]) } : null;
 }
-$("file").onchange = e => { readFile(e.target.files[0]); e.target.value = ""; };
+const areaKey = n => n.toUpperCase().replace(/^\d+\.?\s*/, "").replace(/^KEP\.\s*/, "KEPULAUAN ").replace(/^DAERAH ISTIMEWA /, "DI ").replace(/\s+/g, " ").trim();
+let STORE = new Map(), FILES = [];
+function addTable(list, fname){
+  list.forEach(([name, pts]) => {
+    const k = areaKey(name), w = STORE.get(k) || { name: name.replace(/^\d+\.?\s*/, ""), pts: new Map() };
+    pts.forEach(([y, v]) => w.pts.set(y, v));
+    STORE.set(k, w);
+  });
+  if (!FILES.includes(fname)) FILES.push(fname);
+}
+async function readRows(f){
+  if (/\.xlsx?$/i.test(f.name)){ await loadX(); const wb = XLSX.read(await f.arrayBuffer()); return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true }); }
+  return (await f.text()).split(/\r?\n/).map(splitLine);
+}
+async function readFiles(files){
+  for (const f of [...files]){
+    $("rres").textContent = "Membaca " + f.name + "…";
+    try {
+      const rows = await readRows(f), wide = extractWide(rows, 1), one = wide.length ? null : extractSingle(rows, f.name);
+      if (wide.length || one){ addTable(wide.length ? wide : one.list, f.name); showStore(); continue; }
+      const pts = extract(rows);
+      $("wide").hidden = true;
+      if (pts.length < 2){ $("rres").textContent = `Data penduduk tidak dikenali di ${f.name}.`; continue; }
+      applyPts(pts, f.name);
+    } catch (e) { $("rres").textContent = "File tidak dapat dibaca. Coba format CSV."; }
+  }
+}
+function showStore(){
+  const list = [...STORE.values()].map(w => [w.name, [...w.pts].sort((a, b) => a[0] - b[0])]).filter(w => w[1].length > 1);
+  if (list.length){ useWide(list, FILES.join(" + ")); return; }
+  $("wide").hidden = true;
+  $("rres").textContent = `Terbaca: ${FILES.join(", ")} (baru satu tahun). Masukkan juga file BPS tahun lain, misalnya tabel 1971–2010.`;
+}
+$("file").onchange = e => { readFiles(e.target.files); e.target.value = ""; };
 const dz = $("drop");
 dz.ondragover = e => { e.preventDefault(); dz.classList.add("on"); };
 dz.ondragleave = () => dz.classList.remove("on");
-dz.ondrop = e => { e.preventDefault(); dz.classList.remove("on"); readFile(e.dataTransfer.files[0]); };
+dz.ondrop = e => { e.preventDefault(); dz.classList.remove("on"); readFiles(e.dataTransfer.files); };
 let pj = null;
 const proj = () => {
   const p0 = +$("p0").value, x = 1 + (+$("r").value) / 100, y0 = (+$("y0").value | 0) || 2020, hz = Math.min(100, Math.max(1, (+$("hz").value | 0) || 1)), wil = $("wil").value.trim() || "wilayah";
