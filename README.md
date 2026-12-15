@@ -6,3 +6,5 @@ Mochamad Rizkyka Zainal Rafi`i - 103012500055
 Rayhan Muzab Fauzan	- 103012530021
 
 Lazhi Nadri Ramadhan	- 103012500295
+
+sources code ada di index.html
