@@ -123,8 +123,8 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <article class="sheet" data-t="Pengaturan">
 <div class="grid">
 <div><label for="wil">Wilayah (label)</label><select id="wil" style="width:100%"></select></div>
-<div><label for="p0">Penduduk awal P₀ (jiwa)</label><input type="number" id="p0" value="48274162" min="1"></div>
-<div><label for="r">Laju pertumbuhan r (% per tahun)</label><input type="number" id="r" value="1.1510" step="0.01"></div>
+<div><label for="p0">Penduduk awal P₀ (jiwa)</label><input type="number" id="p0" value="270203917" min="1"></div>
+<div><label for="r">Laju pertumbuhan r (% per tahun)</label><input type="number" id="r" value="1.2924" step="0.01"></div>
 </div>
 <p class="cap" id="src" style="margin:8px 0 0"></p>
 <div style="margin-top:12px"><label>Algoritma</label>
@@ -215,7 +215,7 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <p>Ruang lingkup tugas besar ini dibatasi sebagai berikut.</p>
 <ol>
 <li>Topik yang dibahas adalah perpangkatan cepat (<i>fast exponentiation</i>) dengan studi kasus proyeksi pertumbuhan penduduk menggunakan model eksponensial.</li>
-<li>Data yang digunakan adalah data jumlah penduduk historis dari BPS / data.go.id untuk satu wilayah.</li>
+<li>Data bawaan adalah data jumlah penduduk historis dari BPS. Pengguna dapat mengunggah dataset lain yang memuat nama wilayah dan tahun, dan setiap perhitungan proyeksi dilakukan untuk satu wilayah.</li>
 <li>Data sebelum 2000 tidak dipakai. Tanda – pada tabel data berarti provinsi belum tercatat terpisah. Karena pemekaran, periode yang tidak sebanding tidak disediakan untuk Riau, Sulawesi Selatan, Papua, dan Kalimantan Timur, sedangkan Kalimantan Utara hanya memiliki satu titik data.</li>
 <li>Algoritma yang dibandingkan adalah satu algoritma iteratif dan satu algoritma rekursif.</li>
 <li>Aplikasi yang dibuat berbasis web dengan fitur minimal sesuai ketentuan tugas: antarmuka utama, pilihan algoritma, penentuan ukuran masukan, tabel perbandingan <i>running time</i>, dan grafik <i>running time</i>.</li>
@@ -282,35 +282,51 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <section class="page" id="bab-3" data-t="Pembahasan">
 <article class="sheet" data-t="Studi Kasus dan Data">
 <h3>3.1.1 Gambaran Studi Kasus</h3>
-<p>Studi kasus dalam tugas ini adalah proyeksi jumlah penduduk per provinsi dengan model pertumbuhan eksponensial pada persamaan <span class="eqr" data-k="model"></span>. Pengguna memilih provinsi dan periode pada aplikasi, dengan Jawa Barat periode 2010–2020 sebagai pilihan awal. Jumlah penduduk awal P₀ diambil dari sensus pada tahun akhir periode, sedangkan laju pertumbuhan r dihitung menurut persamaan <span class="eqr" data-k="laju"></span>.</p>
+<p>Studi kasus dalam tugas ini adalah proyeksi jumlah penduduk per provinsi dengan model pertumbuhan eksponensial pada persamaan <span class="eqr" data-k="model"></span>. Pengguna memilih provinsi dan periode pada aplikasi, dengan Seluruh Wilayah (Indonesia) periode 2010–2020 sebagai pilihan awal. Jumlah penduduk awal P₀ diambil dari sensus pada tahun akhir periode, sedangkan laju pertumbuhan r dihitung menurut persamaan <span class="eqr" data-k="laju"></span>.</p>
 <div class="eq"><span></span><span><i>r</i> = (<i>P</i><sub><i>z</i></sub> / <i>P</i><sub><i>a</i></sub>)<sup>1/(<i>z</i> − <i>a</i>)</sup> − 1</span><span class="no" data-k="laju"></span></div>
 <p>dengan P<sub>a</sub> dan P<sub>z</sub> berturut-turut adalah jumlah penduduk pada tahun sensus awal a dan tahun sensus akhir z. Komputasi inti proyeksi adalah perpangkatan (1 + r)<sup>t</sup>. Pada Algoritma 1 dan Algoritma 2, bilangan yang dipangkatkan adalah x = 1 + r dan eksponennya adalah n = t, yaitu banyaknya tahun proyeksi.</p>
 
 <h3>3.1.2 Sumber Data</h3>
-<p>Data yang digunakan adalah jumlah penduduk menurut provinsi hasil Sensus Penduduk Badan Pusat Statistik (BPS) tahun 2000, 2010, dan 2020. Data tahun 2000 dan 2010 bersumber dari tabel penduduk Indonesia menurut provinsi,<sup class="fn" data-r="bpsT00"></sup> sedangkan data tahun 2020 bersumber dari dataset Sensus Penduduk 2020.<sup class="fn" data-r="bpsW20"></sup> Data lengkap seluruh provinsi ditampilkan pada Tabel 3.</p>
+<p>Data yang digunakan adalah jumlah penduduk menurut provinsi hasil Sensus Penduduk Badan Pusat Statistik (BPS) tahun 2000, 2010, dan 2020. Data tahun 2000 dan 2010 bersumber dari tabel penduduk Indonesia menurut provinsi,<sup class="fn" data-r="bpsT00"></sup> sedangkan data tahun 2020 bersumber dari tabel statistik penduduk menurut provinsi tahun 2020.<sup class="fn" data-r="bpsW20"></sup> Data lengkap seluruh provinsi ditampilkan pada Tabel 3.</p>
 
 <h3>3.1.3 Bentuk dan Fitur Dataset</h3>
-<p>Kedua dataset berbentuk tabel dengan satu baris untuk setiap provinsi dan nilai dalam satuan jiwa, tetapi susunan kolomnya berbeda. Dataset pertama memuat beberapa tahun dalam satu tabel, sedangkan dataset kedua memuat satu tahun yang dirinci menurut jenis kelamin. Ringkasannya disajikan pada Tabel 4.</p>
+<p>Kedua dataset berbentuk tabel dengan satu baris untuk setiap provinsi dan nilai dalam satuan jiwa, tetapi susunan kolomnya berbeda. Dataset pertama memuat beberapa tahun dalam satu tabel, sedangkan dataset kedua memuat satu tahun beserta laju pertumbuhan, distribusi persentase, kepadatan, dan rasio jenis kelamin. Ringkasannya disajikan pada Tabel 4.</p>
 <p class="cap"><b>Tabel 4.</b> Bentuk dan fitur kedua dataset.<sup class="fn" data-r="bpsT00,bpsW20"></sup></p>
 <div class="scroll"><table class="tt"><thead><tr><th>Aspek</th><th>Dataset 2000 dan 2010</th><th>Dataset 2020</th></tr></thead><tbody>
-<tr><td>Bentuk</td><td>Tabel lebar: provinsi pada baris, tahun pada kolom</td><td>Tabel satu tahun: provinsi pada baris, jenis kelamin pada kolom</td></tr>
-<tr><td>Fitur (kolom)</td><td>Provinsi, 1971, 1980, 1990, 1995, 2000, 2010</td><td>Nama Provinsi (diawali kode provinsi), Laki-laki, Perempuan, Total</td></tr>
-<tr><td>Fitur yang dipakai</td><td>Provinsi, 2000, 2010</td><td>Nama Provinsi, Total</td></tr>
+<tr><td>Bentuk</td><td>Tabel lebar: provinsi pada baris, tahun pada kolom</td><td>Tabel satu tahun: provinsi pada baris, jumlah penduduk dan indikator kependudukan pada kolom</td></tr>
+<tr><td>Fitur (kolom)</td><td>Provinsi, 1971, 1980, 1990, 1995, 2000, 2010</td><td>Provinsi, Jumlah Penduduk (ribuan jiwa), Laju Pertumbuhan Penduduk, Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin</td></tr>
+<tr><td>Fitur yang dipakai</td><td>Provinsi, 2000, 2010</td><td>Provinsi, Jumlah Penduduk</td></tr>
 <tr><td>Cakupan provinsi</td><td>30 provinsi memiliki angka tahun 2000 dan 33 provinsi tahun 2010</td><td>34 provinsi</td></tr>
-<tr><td>Catatan</td><td>Angka 1995 berasal dari SUPAS; tanda – berarti data belum tersedia</td><td>Seluruh angka berasal dari SP2020</td></tr>
+<tr><td>Catatan</td><td>Angka 1995 berasal dari SUPAS; tanda – berarti data belum tersedia</td><td>Jumlah penduduk dalam ribuan jiwa sehingga dikalikan 1.000 dan menjadi kurang tepat (misalnya 48.274.162 menjadi 48.274.200)</td></tr>
 </tbody></table></div>
 
 <h3>3.1.4 Pengolahan Data pada Aplikasi</h3>
-<p>Aplikasi memuat berkas data penduduk-provinsi-sp2000-2020.csv dan juga menerima berkas yang diunggah pengguna dalam format CSV, TSV, TXT, JSON, atau Excel. Nama provinsi dari berkas yang berbeda diseragamkan agar datanya dapat digabung, dan jumlah seluruh provinsi dibandingkan dengan total resmi BPS apabila berkas memuat baris total.</p>
+<p>Aplikasi menerima berkas data yang diunggah pengguna dalam format CSV, TSV, TXT, JSON, atau Excel. Nama wilayah dari berkas yang berbeda diseragamkan agar datanya dapat digabung, dan berkas yang berlabel ribuan dikonversi ke satuan jiwa.</p>
 <p>Karena pemekaran wilayah, periode provinsi Riau, Sulawesi Selatan, dan Papua dibatasi pada 2010–2020, sedangkan Kalimantan Timur pada 2000–2010. Kalimantan Utara hanya memiliki satu titik data sehingga laju pertumbuhannya tidak dihitung.</p>
-<p>Sebagai contoh, data dan laju pertumbuhan Jawa Barat disajikan pada Tabel 5.</p>
-<p class="cap"><b>Tabel 5.</b> Jumlah penduduk dan laju pertumbuhan Jawa Barat.<sup class="fn" data-r="bpsT00,bpsW20"></sup></p>
+<p>Sebagai contoh, data dan laju pertumbuhan seluruh Indonesia disajikan pada Tabel 5.</p>
+<p class="cap"><b>Tabel 5.</b> Jumlah penduduk dan laju pertumbuhan seluruh Indonesia.<sup class="fn" data-r="bpsT00,bpsW20"></sup></p>
 <div class="scroll"><table><thead><tr><th>Periode</th><th>P<sub>a</sub> (jiwa)</th><th>P<sub>z</sub> (jiwa)</th><th>r (% per tahun)</th></tr></thead><tbody>
-<tr><td>2000–2010</td><td>35.729.537</td><td>43.053.732</td><td>1,88</td></tr>
-<tr><td>2010–2020</td><td>43.053.732</td><td>48.274.162</td><td>1,15</td></tr>
-<tr><td>2000–2020</td><td>35.729.537</td><td>48.274.162</td><td>1,52</td></tr>
+<tr><td>2000–2010</td><td>206.264.595</td><td>237.641.326</td><td>1,43</td></tr>
+<tr><td>2010–2020</td><td>237.641.326</td><td>270.203.917</td><td>1,29</td></tr>
+<tr><td>2000–2020</td><td>206.264.595</td><td>270.203.917</td><td>1,36</td></tr>
 </tbody></table></div>
-<p>Dengan periode 2010–2020, masukan model untuk Jawa Barat adalah P₀ = 48.274.162 jiwa pada tahun dasar 2020 dan r = 1,15% per tahun, sehingga proyeksi untuk t = 10 tahun menghasilkan P(10) ≈ 54,13 juta jiwa pada tahun 2030.</p>
+<p>Dengan periode 2010–2020, masukan model untuk seluruh Indonesia adalah P₀ = 270.203.917 jiwa pada tahun dasar 2020 dan r = 1,29% per tahun, sehingga proyeksi untuk t = 10 tahun menghasilkan P(10) ≈ 307,23 juta jiwa pada tahun 2030.</p>
+</article>
+<article class="sheet" data-t="Fitur dan Fleksibilitas Aplikasi">
+<p>Aplikasi tidak terikat pada satu dataset atau satu pengaturan. Pengguna dapat memakai data bawaan atau mengunggah dataset sendiri dengan cara memilih atau menyeret berkas, lalu menentukan wilayah, algoritma, ukuran masukan, dan jumlah pengulangan. Berkas yang diunggah harus memuat kolom nama wilayah dan kolom tahun agar dapat dikenali. Pilihan yang tersedia dirangkum pada Tabel 6.</p>
+<p class="cap"><b>Tabel 6.</b> Pengaturan yang dapat diubah pengguna.</p>
+<div class="scroll"><table class="tt"><thead><tr><th>Pengaturan</th><th>Pilihan pada aplikasi</th></tr></thead><tbody>
+<tr><td>Dataset</td><td>Dataset bawaan atau unggahan sendiri (CSV, TSV, TXT, JSON, XLS, XLSX), dapat beberapa berkas sekaligus</td></tr>
+<tr><td>Wilayah dan periode</td><td>Dipilih dari data yang dimuat</td></tr>
+<tr><td>P₀ dan r</td><td>Terisi dari dataset dan dapat diisi sendiri</td></tr>
+<tr><td>Algoritma</td><td>Iteratif, rekursif, atau keduanya</td></tr>
+<tr><td>Ukuran masukan t</td><td>Diisi bebas (dipisahkan koma) atau otomatis: 1–10.000, terbaik, terburuk, terbaik dan terburuk</td></tr>
+<tr><td>Pengulangan</td><td>1 sampai 20 kali per ukuran</td></tr>
+<tr><td>Grafik</td><td>Running time atau jumlah perkalian, kurva teoretis, skala log, zoom dan geser</td></tr>
+<tr><td>Analisis tambahan</td><td>Rasio penggandaan (n awal), proyeksi (tahun dasar dan horizon), jejak langkah (n = 1–30)</td></tr>
+<tr><td>Unduhan</td><td>Tabel (CSV) dan grafik (SVG)</td></tr>
+</tbody></table></div>
+<p>Seluruh Wilayah (Indonesia) periode 2010–2020 merupakan pilihan awal aplikasi dan dipakai pada hasil pengujian dalam laporan ini. Dengan dataset atau pengaturan lain, nilai proyeksi dan running time akan berbeda, tetapi cara kerja kedua algoritma tetap sama.</p>
 </article>
 <article class="sheet" data-t="Algoritma Iteratif">
 <p>Algoritma iteratif menghitung x<sup>n</sup> dengan mengalikan variabel hasil dengan x sebanyak n kali (Algoritma 1). Pada aplikasi, algoritma ini diimplementasikan sebagai fungsi <code>iter(x, n)</code> dengan x = 1 + r dan n = t.</p>
@@ -363,8 +379,8 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <p>Hasil waktu bergantung pada perangkat, peramban, dan beban sistem, sehingga jumlah perkalian dipakai sebagai pembanding yang bebas derau.</p>
 </article>
 <article class="sheet" data-t="Hasil dan Analisis Perbandingan">
-<p><b>Jumlah perkalian.</b> Tabel 6 menunjukkan jumlah perkalian pada beberapa ukuran masukan bawaan aplikasi. Angka ini sama di perangkat mana pun.</p>
-<p class="cap"><b>Tabel 6.</b> Perbandingan jumlah perkalian kedua algoritma.</p>
+<p><b>Jumlah perkalian.</b> Tabel 7 menunjukkan jumlah perkalian pada beberapa ukuran masukan bawaan aplikasi. Angka ini sama di perangkat mana pun.</p>
+<p class="cap"><b>Tabel 7.</b> Perbandingan jumlah perkalian kedua algoritma.</p>
 <div class="scroll"><table><thead><tr><th>t</th><th>Iteratif</th><th>Rekursif</th><th>Iteratif ÷ rekursif</th></tr></thead><tbody>
 <tr><td>1</td><td>1</td><td>2</td><td>0,5×</td></tr>
 <tr><td>10</td><td>10</td><td>6</td><td>1,7×</td></tr>
@@ -375,42 +391,42 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 </tbody></table></div>
 <p>Pada t = 1 algoritma rekursif justru memerlukan lebih banyak perkalian (2 berbanding 1). Pada t = 10 ia sudah lebih hemat (6 berbanding 10), dan selisihnya terus membesar: ketika t naik dari 1.000 ke 10.000, perkalian iteratif naik sepuluh kali lipat, sedangkan perkalian rekursif hanya naik dari 16 menjadi 19.</p>
 <p><b>Skenario masukan.</b> Pada ukuran yang berdekatan, t = 8192 (terbaik) memerlukan 15 perkalian rekursif, sedangkan t = 8191 (terburuk) memerlukan 26. Algoritma iteratif memerlukan 8192 dan 8191 perkalian, sehingga praktis tidak terpengaruh skenario.</p>
-<p><b>Running time.</b> Pengujian memakai “Isi otomatis 1–10000” (38 ukuran) dengan 5 pengulangan pada Chrome 158 (8 prosesor logis, RAM ≥8 GB menurut peramban). Sebagian hasilnya disajikan pada Tabel 7.</p>
-<p class="cap"><b>Tabel 7.</b> Rata-rata running time hasil pengukuran.</p>
+<p><b>Running time.</b> Pengujian memakai data Seluruh Wilayah (Indonesia) periode 2010–2020 dan “Isi otomatis 1–10000” (38 ukuran) dengan 5 pengulangan pada Chrome 158 (8 prosesor logis, RAM ≥8 GB menurut peramban). Sebagian hasilnya disajikan pada Tabel 8.</p>
+<p class="cap"><b>Tabel 8.</b> Rata-rata running time hasil pengukuran.</p>
 <div class="scroll"><table><thead><tr><th>t</th><th>Iteratif (µs)</th><th>Rekursif (µs)</th><th>Rasio</th></tr></thead><tbody>
-<tr><td>1.500</td><td>1,825</td><td>0,073</td><td>24,9×</td></tr>
-<tr><td>2.500</td><td>3,380</td><td>0,085</td><td>39,8×</td></tr>
-<tr><td>5.000</td><td>5,823</td><td>0,090</td><td>64,6×</td></tr>
-<tr><td>7.500</td><td>7,442</td><td>0,081</td><td>91,4×</td></tr>
-<tr><td>10.000</td><td>10,38</td><td>0,084</td><td>123,2×</td></tr>
+<tr><td>1.500</td><td>1,527</td><td>0,080</td><td>19,0×</td></tr>
+<tr><td>2.500</td><td>2,949</td><td>0,078</td><td>37,7×</td></tr>
+<tr><td>5.000</td><td>6,074</td><td>0,096</td><td>63,4×</td></tr>
+<tr><td>7.500</td><td>7,402</td><td>0,075</td><td>98,7×</td></tr>
+<tr><td>10.000</td><td>9,712</td><td>0,077</td><td>126,0×</td></tr>
 </tbody></table></div>
-<p>Waktu iteratif naik kira-kira sebanding dengan t, sedangkan waktu rekursif pada t = 1.500 sampai 10.000 tetap berkisar 0,07–0,10 µs. Iteratif mulai konsisten lebih lambat sejak t ≈ 50. Kenaikan sesaat pada t = 6.000 (8,491 µs, lalu 7,247 µs pada t = 6.500) merupakan fluktuasi pengukuran, karena jumlah perkaliannya tetap bertambah teratur. Kedua algoritma menghasilkan nilai yang sama pada seluruh ukuran masukan. Jumlah perkalian yang lebih sedikit tidak selalu berarti waktu lebih singkat pada t kecil, karena pemanggilan rekursif memiliki biaya tambahan.</p>
+<p>Waktu iteratif naik kira-kira sebanding dengan t, sedangkan waktu rekursif pada t = 1.500 sampai 10.000 tetap berkisar 0,07–0,11 µs. Iteratif mulai konsisten lebih lambat sejak t ≈ 40. Penurunan dari 9,609 µs pada t = 6.500 menjadi 7,212 µs pada t = 7.000 merupakan fluktuasi pengukuran, karena jumlah perkaliannya tetap bertambah teratur. Kedua algoritma menghasilkan nilai yang sama pada seluruh ukuran masukan. Jumlah perkalian yang lebih sedikit tidak selalu berarti waktu lebih singkat pada t kecil, karena pemanggilan rekursif memiliki biaya tambahan.</p>
 
 <p>Selisih efisiensi kedua algoritma bersumber dari strateginya, yaitu perkalian berulang dibandingkan pembagian dua, dan bukan dari teknik iterasi atau rekursi. Oleh karena itu, perbandingan dalam tugas ini dipahami sebagai algoritma iteratif naif terhadap algoritma rekursif fast exponentiation.</p>
 </article>
 <article class="sheet" data-t="Penjelasan Konten Aplikasi">
 <p>Bagian ini menjelaskan setiap konten pada halaman Aplikasi sesuai urutan tampilnya.</p>
 <h3>Data Historis</h3>
-<p>Tabel jumlah penduduk 34 provinsi dari sensus 2000, 2010, dan 2020. Keterangan di bawahnya menampilkan nama berkas CSV, sidik SHA-256, dan hasil pencocokan total dengan angka resmi BPS (ketiga tahun cocok). Pengguna memilih provinsi dan periode, atau mengunggah berkas sendiri.</p>
+<p>Tabel jumlah penduduk 34 provinsi dari sensus 2000, 2010, dan 2020. Keterangan di bawahnya menampilkan nama berkas yang dimuat, jumlah provinsi, dan tahun yang tersedia. Pengguna memilih provinsi dan periode, atau mengunggah berkas sendiri.</p>
 <p><b>Poin penting:</b> Data dapat diperiksa, dan dari data inilah laju r diperoleh.</p>
 <h3>Pengaturan</h3>
-<p>Masukan untuk Jawa Barat periode 2010–2020: P₀ = 48.274.162 dan r = 1,1510% per tahun. Di sini dipilih algoritma, daftar ukuran t, jumlah pengulangan, serta skenario terbaik atau terburuk.</p>
-<p><b>Poin penting:</b> x = 1 + r ≈ 1,0115 adalah basis, sedangkan t adalah ukuran masukan.</p>
+<p>Masukan pada pengujian ini adalah Seluruh Wilayah (Indonesia) periode 2010–2020: P₀ = 270.203.917 dan r = 1,2924% per tahun. Di sini dipilih algoritma, daftar ukuran t, jumlah pengulangan, serta skenario terbaik atau terburuk.</p>
+<p><b>Poin penting:</b> x = 1 + r ≈ 1,0129 adalah basis, sedangkan t adalah ukuran masukan.</p>
 <h3>Tabel running time</h3>
 <p>Untuk setiap t ditampilkan skenario, rata-rata waktu (min–maks), rasio waktu, jumlah perkalian, tanda validasi, dan P(t). Pada t = 10.000: 10.000 berbanding 19 perkalian.</p>
-<p><b>Poin penting:</b> P(t) untuk t ribuan tahun bernilai sangat besar (orde 10<sup>57</sup> jiwa pada t = 10.000) dan tidak realistis; t sebesar itu hanya untuk menguji pertumbuhan waktu.</p>
+<p><b>Poin penting:</b> P(t) untuk t ribuan tahun bernilai sangat besar (orde 10<sup>64</sup> jiwa pada t = 10.000) dan tidak realistis; t sebesar itu hanya untuk menguji pertumbuhan waktu.</p>
 <h3>Grafik</h3>
-<p>Garis iteratif naik hampir lurus, sedangkan garis rekursif tampak mendatar. Garis putus vertikal menandai t ≈ 50. Tersedia pilihan jumlah perkalian, kurva teoretis, dan skala logaritmik.</p>
+<p>Garis iteratif naik hampir lurus, sedangkan garis rekursif tampak mendatar. Garis putus vertikal menandai t ≈ 40. Tersedia pilihan jumlah perkalian, kurva teoretis, dan skala logaritmik. Grafik dapat diperbesar, diperkecil, dan digeser pada sumbu ukuran masukan untuk mengamati titik-titik pada ukuran kecil.</p>
 <p><b>Poin penting:</b> Bentuk grafik memperlihatkan perbedaan Θ(n) dan Θ(log n). Skala log membantu melihat garis rekursif.</p>
 <h3>Rasio Penggandaan</h3>
-<p>Ukuran digandakan dari 1.000 sampai 32.000. Waktu iteratif naik dari 1,081 µs menjadi 31,76 µs, sedangkan rekursif hanya dari 0,068 µs menjadi 0,099 µs. Rasio perkalian iteratif 2,00 dan rekursif 1,05–1,06.</p>
+<p>Ukuran digandakan dari 1.000 sampai 32.000. Waktu iteratif naik dari 1,007 µs menjadi 33,40 µs, sedangkan rekursif hanya dari 0,067 µs menjadi 0,108 µs. Rasio perkalian iteratif 2,00 dan rekursif 1,05–1,06.</p>
 <p><b>Poin penting:</b> Jika n menjadi dua kali, pekerjaan iteratif ikut dua kali, sedangkan rekursif hanya bertambah sekitar satu perkalian.</p>
 <h3>Proyeksi</h3>
-<p>Proyeksi Jawa Barat 2020–2030 dengan algoritma rekursif: dari 48.274.162 menjadi 54.127.323 jiwa. Pertambahan tahunan naik dari 555.636 menjadi 615.916.</p>
+<p>Proyeksi Seluruh Wilayah (Indonesia) 2020–2030 dengan algoritma rekursif: dari 270.203.917 menjadi 307.227.618 jiwa. Pertambahan tahunan naik dari 3.492.115 menjadi 3.919.948.</p>
 <p><b>Poin penting:</b> Pertumbuhannya eksponensial, walaupun pada rentang 10 tahun grafiknya tampak hampir lurus.</p>
 <h3>Jejak Langkah</h3>
-<p>Untuk n = 13, iteratif melakukan 13 perkalian satu per satu. Rekursif memanggil 13 → 6 → 3 → 1 → 0 lalu menghitung x¹, x³, x⁶, dan x¹³ dengan 7 perkalian. Keduanya menghasilkan 1,1604.</p>
-<p><b>Poin penting:</b> 13 = 1101<sub>2</sub>: ada 4 bit dan 3 bit bernilai 1, sehingga M(13) = 4 + 3 = 7.</p>
+<p>Untuk n = 15, iteratif melakukan 15 perkalian satu per satu. Rekursif memanggil 15 → 7 → 3 → 1 → 0 lalu menghitung x¹, x³, x⁷, dan x¹⁵ dengan 8 perkalian. Keduanya menghasilkan 1,2124.</p>
+<p><b>Poin penting:</b> 15 = 1111<sub>2</sub>: ada 4 bit dan 4 bit bernilai 1, sehingga M(15) = 4 + 4 = 8.</p>
 </article>
 </section>
 
@@ -420,7 +436,7 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <li>Perpangkatan (1 + r)<sup>t</sup> pada proyeksi penduduk dapat dihitung dengan algoritma iteratif, yang mengalikan x sebanyak t kali, atau algoritma rekursif fast exponentiation, yang membagi dua eksponen pada setiap pemanggilan dan menggunakan kembali hasilnya melalui pengkuadratan.</li>
 <li>Kompleksitas waktu algoritma iteratif adalah Θ(t), sedangkan algoritma rekursif Θ(log t), baik pada skenario terbaik (t = 2<sup>k</sup>), terburuk (t = 2<sup>k</sup> − 1), maupun umum. Skenario hanya mengubah faktor pengali pada algoritma rekursif.</li>
 <li>Dari sisi jumlah perkalian, algoritma rekursif jauh lebih efisien pada ukuran masukan besar: untuk t = 10.000 hanya diperlukan 19 perkalian, dibandingkan 10.000 pada algoritma iteratif. Pada t = 1 algoritma iteratif justru lebih hemat.</li>
-<li>Pada perangkat uji (Intel Core i5-1135G7, 8 GB, Windows 10, Chrome), iteratif konsisten lebih lambat sejak t ≈ 50. Pada t = 10.000 waktunya 10,38 µs, sedangkan rekursif 0,084 µs (sekitar 123 kali lebih cepat). Rasio penggandaan waktu iteratif berkisar 1,71–2,30 (mendekati 2) dan rekursif 0,95–1,20 (mendekati 1), sesuai dengan Θ(t) dan Θ(log t).</li>
+<li>Pada perangkat uji (Intel Core i5-1135G7, 8 GB, Windows 10, Chrome), iteratif konsisten lebih lambat sejak t ≈ 40. Pada t = 10.000 waktunya 9,712 µs, sedangkan rekursif 0,077 µs (sekitar 126 kali lebih cepat). Rasio penggandaan waktu iteratif berkisar 1,96–2,08 (mendekati 2) dan rekursif 0,95–1,24 (mendekati 1), sesuai dengan Θ(t) dan Θ(log t).</li>
 </ol>
 </article>
 <article class="sheet" data-t="Saran">
@@ -701,7 +717,7 @@ $("bpsT").innerHTML = "<table><thead><tr><th>Provinsi</th>" + YRS.map(y => `<th>
   PROV.map(w => `<tr><td>${w[0]}</td>${w.slice(1).map(v => `<td>${v ? fmtP(v) : "–"}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
 const ALL = ["Seluruh Wilayah (Indonesia)", ...YRS.map((y, k) => PROV.reduce((a, w) => a + w[k + 1], 0))];
 const LIST = [ALL, ...PROV];
-$("bpsW").innerHTML = LIST.filter(w => ptsOf(w).length > 1).map(w => `<option${w[0] === "Jawa Barat" ? " selected" : ""}>${w[0]}</option>`).join("");
+$("bpsW").innerHTML = LIST.filter(w => ptsOf(w).length > 1).map(w => `<option${w[0] === "Seluruh Wilayah (Indonesia)" ? " selected" : ""}>${w[0]}</option>`).join("");
 const selPts = () => ptsOf(LIST.find(w => w[0] === $("bpsW").value));
 function fillP(){
   const t = selPts(), q = t.length > 2 ? [[0, 1], [1, 2], [0, 2]] : [[0, 1]];
@@ -741,7 +757,12 @@ function extractSingle(rows, fname){
   return out.map(([n, v]) => [n, [[y, v]]]);
 }
 /* baris tabel -> [[nama, [[tahun, jumlah], ...]], ...]; tiga bentuk: kolom spTAHUN, tabel lebar BPS, tabel satu tahun */
+/* berkas berlabel "ribuan"/"thousands": nilai dikalikan 1000 agar satuannya jiwa */
 function tableToList(rows, fname){
+  const list = tableToList0(rows, fname), ribu = rows.slice(0, 12).some(r => Array.from(r, cellStr).some(t => /\b(thousands?|ribu(an)?)\b/i.test(t)));
+  return ribu ? list.map(([n, pts]) => [n, pts.map(([y, v]) => [y, Math.round(v * 1000)])]) : list;
+}
+function tableToList0(rows, fname){
   const hi = rows.findIndex(r => Array.from(r, cellStr).some(t => /^sp\d{4}$/i.test(t)));
   if (hi >= 0){
     const h = Array.from(rows[hi], cellStr), yc = h.map((t, i) => [(/^sp(\d{4})$/i.exec(t) || [])[1], i]).filter(q => q[0]);
@@ -775,8 +796,7 @@ async function showData(label, hash, bundled){
   }
   PROV = d.prov; YRS = d.yrs; TOT = d.tot;
   initBps();
-  const cek = YRS.map((y, k) => { const s = PROV.reduce((a, w) => a + w[k + 1], 0); return y + ": " + (TOT[y] ? (s === TOT[y] ? "cocok" : "TIDAK cocok") : "tanpa pembanding"); }).join(" · ");
-  $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi; tahun ${YRS.join(", ")})${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}. Jumlah seluruh provinsi dibandingkan total resmi BPS, ${cek}.${bundled ? " Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>." : ""}${YRS.includes(2020) ? "" : " Data SP2020 belum ada: seret juga berkas SP2020 untuk periode 2010–2020."}`;
+    $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi; tahun ${YRS.join(", ")})${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}.${bundled ? " Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>." : ""}${YRS.includes(2020) ? "" : " Data SP2020 belum ada: seret juga berkas SP2020 untuk periode 2010–2020."}`;
   if ($("trace").onclick) $("trace").onclick();
 }
 async function applyData(buf, label){
@@ -792,8 +812,8 @@ function dataFail(msg){
   /* kontrol yang bergantung pada dataset dinonaktifkan agar tidak tampak kosong atau tidak berfungsi */
   ["bpsW", "bpsP", "useBps"].forEach(id => { $(id).disabled = true; });
   $("bpsW").innerHTML = $("bpsP").innerHTML = "";
-  $("wil").innerHTML = "<option>Jawa Barat</option>"; /* label sesuai nilai bawaan P₀ dan r (Jawa Barat, 2010–2020) */
-  $("src").textContent = "Sumber nilai P₀ dan r: nilai bawaan Jawa Barat 2010–2020 (dataset BPS belum dimuat). Ubah manual atau seret berkas dataset ke kotak di atas.";
+  $("wil").innerHTML = "<option>Seluruh Wilayah (Indonesia)</option>"; /* label sesuai nilai bawaan P₀ dan r (Indonesia, 2010–2020) */
+  $("src").textContent = "Sumber nilai P₀ dan r: nilai bawaan Seluruh Wilayah (Indonesia) 2010–2020 (dataset BPS belum dimuat). Ubah manual atau seret berkas dataset ke kotak di atas.";
   ["p0", "r"].forEach(id => $(id).addEventListener("input", () => { $("src").textContent = "Sumber nilai P₀ dan r: input manual (bukan dari dataset)."; }));
 }
 /* JSON -> baris tabel: larik objek, larik larik, objek berisi larik, atau objek {wilayah: {tahun: nilai}} */
@@ -885,7 +905,7 @@ const REFS = {
   reca: "Fakultas Informatika, Telkom University. (t.t.-c). <i>Mathematical analysis of recursive algorithm (Pertemuan 9–10)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
   recb: "Fakultas Informatika, Telkom University. (t.t.-d). <i>Mathematical analysis of recursive algorithm (Pertemuan 11–14)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
   tc: "Fakultas Informatika, Telkom University. (t.t.-e). <i>Time complexity (Pertemuan 1–2)</i> [Slide kuliah CII2C2 Analisis Kompleksitas Algoritma].",
-  bpsW20: "Badan Pusat Statistik. (t.t.-a). <i>Jumlah penduduk menurut wilayah dan jenis kelamin, Indonesia, tahun 2020</i> [Dataset, Sensus Penduduk 2020]. Diakses pada 14 Desember 2026, dari <a href=\"https://sensus.bps.go.id/topik/tabular/sp2020/1\">https://sensus.bps.go.id/topik/tabular/sp2020/1</a>",
+  bpsW20: "Badan Pusat Statistik. (t.t.-a). <i>Jumlah penduduk, laju pertumbuhan penduduk, distribusi persentase penduduk, kepadatan penduduk, rasio jenis kelamin penduduk menurut provinsi, 2020</i> [Tabel statistik]. Diakses pada 17 Desember 2026, dari <a href=\"https://www.bps.go.id/en/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/jumlah-penduduk--laju-pertumbuhan-penduduk--distribusi-persentase-penduduk--kepadatan-penduduk--rasio-jenis-kelamin-penduduk-menurut-provinsi--2020.html?year=2020\">https://www.bps.go.id/en/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw==/jumlah-penduduk--laju-pertumbuhan-penduduk--distribusi-persentase-penduduk--kepadatan-penduduk--rasio-jenis-kelamin-penduduk-menurut-provinsi--2020.html?year=2020</a>",
   bpsT00: "Badan Pusat Statistik. (t.t.-b). <i>Penduduk Indonesia menurut provinsi 1971, 1980, 1990, 1995, 2000 dan 2010</i> [Tabel statistik]. Diakses pada 13 Desember 2026, dari <a href=\"https://www.bps.go.id/en/statistics-table/1/MTI2NyMx/penduduk-indonesia-menurut-provinsi-1971-1980-1990-1995-2000-dan-2010.html\">https://www.bps.go.id/en/statistics-table/1/MTI2NyMx/penduduk-indonesia-menurut-provinsi-1971-1980-1990-1995-2000-dan-2010.html</a>",
 };
 const refKey = r => r.replace(/<[^>]+>/g, "").split(" (")[0];
