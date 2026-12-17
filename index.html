@@ -114,17 +114,23 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <article class="sheet" data-t="Data Historis">
 <p>Laju pertumbuhan r dihitung dari data jumlah penduduk historis hasil sensus BPS (bps.go.id), sebagai laju pertumbuhan majemuk antara dua tahun sensus. Untuk wilayah lain, unggah file dari BPS atau data.go.id (CSV, JSON, atau Excel).</p>
 <label class="drop" id="dsDrop" for="dsFile" style="margin:0 0 12px"><input type="file" id="dsFile" accept=".csv,.tsv,.txt,.json,.xlsx,.xls" multiple hidden><b>Pilih berkas dataset</b> atau seret ke sini (boleh beberapa berkas sekaligus, mis. tabel 1971–2015 dan SP2020)</label>
-<p class="cap" style="margin:0 0 8px"><b>Tabel 3.</b> Jumlah penduduk 34 provinsi, hasil Sensus Penduduk 2000, 2010, dan 2020.<sup class="fn" data-r="bpsT00,bpsW20"></sup></p>
+<p class="cap" style="margin:0 0 8px"><b>Tabel 3.</b> Jumlah penduduk per provinsi dari dataset yang diunggah.<sup class="fn" data-r="bpsT00,bpsW20"></sup></p>
 <div class="scroll" style="max-height:340px;overflow:auto" id="bpsT"></div>
 <p class="cap" id="dsrc" style="margin:6px 0 8px"></p>
 <div class="row" style="margin:10px 0 8px"><select id="bpsW" aria-label="Provinsi"></select><select id="bpsP" aria-label="Periode"></select><button id="useBps">Gunakan dataset BPS</button></div>
 <p class="cap" id="rres" style="margin-top:10px"></p>
 </article>
 <article class="sheet" data-t="Pengaturan">
+<label>Mode sumber data</label>
+<div class="radios" style="margin-bottom:10px">
+<label><input type="radio" name="src_mode" value="ds" checked> Mode Dataset (P₀ dan r dari berkas yang diunggah)</label>
+<label><input type="radio" name="src_mode" value="man"> Mode Manual (P₀ dan r diisi sendiri)</label>
+</div>
+<p class="cap" id="gate" style="margin:0 0 10px"></p>
 <div class="grid">
-<div><label for="wil">Wilayah (label)</label><select id="wil" style="width:100%"></select></div>
-<div><label for="p0">Penduduk awal P₀ (jiwa)</label><input type="number" id="p0" value="270203917" min="1"></div>
-<div><label for="r">Laju pertumbuhan r (% per tahun)</label><input type="number" id="r" value="1.2924" step="0.01"></div>
+<div><label for="wil">Wilayah (label)</label><select id="wil" style="width:100%"></select><input type="text" id="wilm" style="width:100%" placeholder="Nama wilayah (opsional)" hidden></div>
+<div><label for="p0">Penduduk awal P₀ (jiwa)</label><input type="number" id="p0" min="1"></div>
+<div><label for="r">Laju pertumbuhan r (% per tahun)</label><input type="number" id="r" step="0.01"></div>
 </div>
 <p class="cap" id="src" style="margin:8px 0 0"></p>
 <div style="margin-top:12px"><label>Algoritma</label>
@@ -167,7 +173,7 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <div class="scroll" id="dtbl"><div class="empty">Tekan “Hitung rasio”.</div></div>
 </article>
 <article class="sheet" data-t="Proyeksi">
-<div class="row" style="margin:0 0 10px"><label for="y0" style="margin:0">Tahun dasar</label><input type="number" id="y0" value="2020" style="width:100px"><label for="hz" style="margin:0">Horizon (tahun)</label><input type="number" id="hz" value="10" min="1" max="100" style="width:90px"><button id="proj">Hitung proyeksi</button></div>
+<div class="row" style="margin:0 0 10px"><label for="y0" style="margin:0">Tahun dasar</label><input type="number" id="y0" style="width:100px"><label for="hz" style="margin:0">Horizon (tahun)</label><input type="number" id="hz" value="10" min="1" max="100" style="width:90px"><button id="proj">Hitung proyeksi</button></div>
 <div class="scroll" id="ptbl"><div class="empty">Tekan “Hitung proyeksi”.</div></div>
 <div id="pchart" style="margin-top:16px"></div>
 <p class="cap" id="pcap"></p>
@@ -215,7 +221,7 @@ sup.fn{font-size:.7em;line-height:0;margin-left:1px}
 <p>Ruang lingkup tugas besar ini dibatasi sebagai berikut.</p>
 <ol>
 <li>Topik yang dibahas adalah perpangkatan cepat (<i>fast exponentiation</i>) dengan studi kasus proyeksi pertumbuhan penduduk menggunakan model eksponensial.</li>
-<li>Data bawaan adalah data jumlah penduduk historis dari BPS. Pengguna dapat mengunggah dataset lain yang memuat nama wilayah dan tahun, dan setiap perhitungan proyeksi dilakukan untuk satu wilayah.</li>
+<li>Aplikasi tidak menyertakan data bawaan. Pengguna mengunggah dataset lain yang memuat nama wilayah dan tahun, dan setiap perhitungan proyeksi dilakukan untuk satu wilayah.</li>
 <li>Data sebelum 2000 tidak dipakai. Tanda – pada tabel data berarti provinsi belum tercatat terpisah. Karena pemekaran, periode yang tidak sebanding tidak disediakan untuk Riau, Sulawesi Selatan, Papua, dan Kalimantan Timur, sedangkan Kalimantan Utara hanya memiliki satu titik data.</li>
 <li>Algoritma yang dibandingkan adalah satu algoritma iteratif dan satu algoritma rekursif.</li>
 <li>Aplikasi yang dibuat berbasis web dengan fitur minimal sesuai ketentuan tugas: antarmuka utama, pilihan algoritma, penentuan ukuran masukan, tabel perbandingan <i>running time</i>, dan grafik <i>running time</i>.</li>
@@ -547,10 +553,11 @@ function envInfo(){
 $("env").textContent = "Lingkungan uji: " + envInfo() + ".";
 
 $("run").onclick = async () => {
-  const sizes = parseSizes(), p0 = +$("p0").value, r = (+$("r").value) / 100, k = Math.min(20, Math.max(1, (+$("reps").value | 0) || 1));
+  const sizes = parseSizes(), q = params(), k = Math.min(20, Math.max(1, (+$("reps").value | 0) || 1));
   const mode = document.querySelector("input[name=alg]:checked").value;
-  if (!sizes.length || !(p0 > 0) || !isFinite(r)) { $("status").textContent = "Periksa kembali input (ukuran t harus bilangan bulat 0–1.000.000)."; return; }
-  const x = 1 + r, rows = [], btn = $("run");
+  if (!q) return;
+  if (!sizes.length) { $("status").textContent = "Periksa kembali input (ukuran t harus bilangan bulat 0–1.000.000)."; return; }
+  const { p0, x } = q, rows = [], btn = $("run");
   btn.disabled = true;
   for (let i = 0; i < sizes.length; i++){
     const n = sizes[i];
@@ -564,8 +571,8 @@ $("run").onclick = async () => {
     w.p = p0 * (mode === "iter" ? a : b);
     rows.push(w);
   }
-  data = { rows, mode, k, wil: $("wil").value.trim() || "wilayah" };
-  btn.disabled = false;
+  data = { rows, mode, k, wil: wilName() };
+  gate();
   $("status").textContent = "Selesai.";
   renderTable(); renderChart(); updExport();
 };
@@ -656,7 +663,8 @@ $("chart").onpointerup = $("chart").onpointercancel = () => drag = null;
 
 /* ---------- rasio penggandaan ---------- */
 $("dbl").onclick = async () => {
-  const n0 = Math.max(1, (+$("n0").value | 0) || 1), x = 1 + (+$("r").value) / 100;
+  const n0 = Math.max(1, (+$("n0").value | 0) || 1), x = params()?.x;
+  if (!x) return;
   let h = "<table><thead><tr><th>n</th><th>Iteratif (µs)</th><th>Rasio waktu</th><th>Rasio perkalian</th><th>Rekursif (µs)</th><th>Rasio waktu</th><th>Rasio perkalian</th></tr></thead><tbody>", pa = 0, pb = 0, po = 0;
   for (let i = 0; i < 6; i++){
     $("dtbl").textContent = `Mengukur n = ${n0 * 2 ** i}…`; await tick();
@@ -700,11 +708,39 @@ function extractWide(rows, min = 2){
   });
   return out;
 }
+let DS = null, MAN = { p0: "", r: "", y0: "", wil: "" };
+const srcMode = () => document.querySelector("input[name=src_mode]:checked").value;
+const wilName = () => (srcMode() === "ds" ? $("wil").value : $("wilm").value.trim()) || "wilayah";
+function params(){
+  if (srcMode() === "ds" && !DS) return null;
+  const p0 = +$("p0").value, r = $("r").value.trim();
+  return p0 > 0 && r !== "" && isFinite(+r) && +r > -100 ? { p0, x: 1 + +r / 100 } : null;
+}
+function clearResults(){
+  data = null; pj = null;
+  $("tbl").innerHTML = '<div class="empty">Tekan “Jalankan” untuk melihat hasil.</div>';
+  $("chart").innerHTML = '<div class="empty">Grafik muncul setelah dijalankan.</div>';
+  $("dtbl").innerHTML = '<div class="empty">Tekan “Hitung rasio”.</div>';
+  ["legend", "ptbl", "pchart", "pcap", "trc", "valid", "cross", "status"].forEach(id => { $(id).innerHTML = ""; });
+  updExport();
+}
+function gate(){
+  const ok = !!params(), ds = srcMode() === "ds";
+  ["run", "dbl", "proj", "trace"].forEach(id => { $(id).disabled = !ok; });
+  $("gate").textContent = ok ? "" : ds ? "Belum ada dataset. Unggah berkas pada “Data Historis” (minimal dua tahun sensus) untuk menjalankan aplikasi." : "Isi P₀ dan r untuk menjalankan aplikasi.";
+}
+function setMode(){
+  const ds = srcMode() === "ds", v = ds ? (DS || { p0: "", r: "", y0: "" }) : MAN;
+  ["p0", "r", "y0"].forEach(id => { $(id).value = v[id]; $(id).readOnly = ds; });
+  $("wil").hidden = !ds; $("wilm").hidden = ds;
+  $("src").textContent = ds ? (DS ? DS.src : "") : "Sumber nilai P₀ dan r: input manual (bukan dari dataset).";
+  clearResults(); gate();
+}
 function applyPts(pts, label){
   const a = pts[0], z = pts[pts.length - 1], r = Math.pow(z[1] / a[1], 1 / (z[0] - a[0])) - 1;
-  $("r").value = (r * 100).toFixed(4); $("p0").value = z[1]; $("y0").value = z[0];
-  $("src").textContent = `Sumber nilai P₀ dan r: ${label}, periode ${a[0]}–${z[0]}.`;
-  $("rres").textContent = `Dari ${label}: ${pts.length} titik data (${a[0]}–${z[0]}). r = ${(r * 100).toFixed(2).replace(".", ",")}% per tahun, P₀ = ${fmtP(z[1])} (${z[0]}). Pengaturan dan tahun dasar proyeksi sudah diperbarui.`;
+  DS = { p0: z[1], r: (r * 100).toFixed(4), y0: z[0], src: `Sumber nilai P₀ dan r: ${label}, periode ${a[0]}–${z[0]}.` };
+  $("rres").textContent = `Dari ${label}: ${pts.length} titik data (${a[0]}–${z[0]}). r = ${(r * 100).toFixed(2).replace(".", ",")}% per tahun, P₀ = ${fmtP(z[1])} (${z[0]}). Nilai ini dipakai pada Mode Dataset.`;
+  if (srcMode() === "ds") setMode();
 }
 let PROV = [], YRS = [2000, 2010, 2020], TOT = {}; /* diisi dari data/penduduk-provinsi-sp2000-2020.csv */
 /* tahun yang cakupan wilayahnya sebanding (di luar pemekaran) */
@@ -715,8 +751,7 @@ function initBps(){
 ["bpsW", "bpsP", "useBps"].forEach(id => { $(id).disabled = false; });
 $("bpsT").innerHTML = "<table><thead><tr><th>Provinsi</th>" + YRS.map(y => `<th>${y}</th>`).join("") + "</tr></thead><tbody>" +
   PROV.map(w => `<tr><td>${w[0]}</td>${w.slice(1).map(v => `<td>${v ? fmtP(v) : "–"}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
-const SUMP = YRS.map((y, k) => PROV.reduce((a, w) => a + w[k + 1], 0));
-const ALL = ["Seluruh Wilayah (Indonesia)", ...YRS.map((y, k) => TOT[y] || SUMP[k])]; /* utamakan total resmi BPS; jumlah provinsi hanya cadangan */
+const ALL = ["Seluruh Wilayah (Indonesia)", ...YRS.map((y, k) => TOT[y] || PROV.reduce((a, w) => a + w[k + 1], 0))];
 const LIST = [ALL, ...PROV];
 $("bpsW").innerHTML = LIST.filter(w => ptsOf(w).length > 1).map(w => `<option${w[0] === "Seluruh Wilayah (Indonesia)" ? " selected" : ""}>${w[0]}</option>`).join("");
 const selPts = () => ptsOf(LIST.find(w => w[0] === $("bpsW").value));
@@ -730,12 +765,10 @@ $("bpsW").onchange = () => { fillP(); useBps(); };
 $("useBps").onclick = useBps;
 $("wil").innerHTML = $("bpsW").innerHTML;
 $("wil").onchange = () => { $("bpsW").value = $("wil").value; fillP(); useBps(); };
-["p0", "r"].forEach(id => $(id).addEventListener("input", () => { $("src").textContent = "Sumber nilai P₀ dan r: input manual (bukan dari dataset)."; }));
 useBps();
 }
 
-/* ---------- pemuatan dataset dari berkas CSV ---------- */
-const DATA_FILES = ["data/penduduk-provinsi-sp2000-2020.csv", "penduduk-provinsi-sp2000-2020.csv"];
+/* ---------- pemuatan dataset dari berkas unggahan ---------- */
 const CENSUS = [2000, 2010, 2020];
 /* nama wilayah diseragamkan agar berkas berbeda (mis. tabel 1971–2015 dan SP2020) dapat digabung */
 const areaKey = n => String(n).toUpperCase().replace(/^\d+\.?\s*/, "").replace(/^KEP\.\s*/, "KEPULAUAN ").replace(/^DAERAH ISTIMEWA /, "DI ").replace(/^D\.?\s?I\.?\s+(?=YOGYA)/, "DI ").replace(/^(NANGGROE ACEH DARUSSALAM|NAD)$/, "ACEH").replace(/^IRIAN JAYA BARAT$/, "PAPUA BARAT").replace(/^IRIAN JAYA$/, "PAPUA").replace(/\s+/g, " ").trim();
@@ -744,17 +777,14 @@ const niceName = k => k.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())
 const cellStr = v => String(v == null ? "" : v).trim();
 /* tabel BPS satu tahun (mis. SP2020 salinan dari situs): satu baris per wilayah, tahun dari judul atau nama berkas */
 function extractSingle(rows, fname){
-  const years = new Set(); let data = false, pc = -1; const out = [];
-  /* kolom jumlah penduduk dikenali dari judul kolom; kolom lain (kepadatan, laju, rasio) tidak boleh terpilih */
-  const isPopHead = t => /jumlah\s*penduduk|^population\b|^penduduk$/i.test(t) && !/laju|growth|persen|percent|kepadatan|density|rasio|ratio/i.test(t);
+  const years = new Set(); let data = false; const out = [];
+  let pc = -1;
+  rows.slice(0, 5).some(r => (pc = Array.from(r, cellStr).findIndex(t => /^(population\s*(\(|$)|jumlah penduduk)(?!.*(growth|density|laju|kepadatan))/i.test(t))) >= 0);
   rows.forEach(r => {
     const c = Array.from(r, cellStr);
     const name = c.find(v => /[a-z]{3}/i.test(v)) || "";
-    if (!data){ const j = c.findIndex(isPopHead); if (j >= 0 && c.filter(Boolean).length >= 3) pc = j; } /* baris judul terakhir sebelum data yang dipakai */
-    let val;
-    if (pc >= 0){ val = num(c[pc]); if (!(val > 0) || isYear(val)) val = NaN; }
-    else { const vals = c.filter(v => v !== name).map(num).filter(v => v >= 1000 && !isYear(v)); val = vals.length ? vals[0] : NaN; }
-    if (name && val === val){ data = true; out.push([name, val]); }
+    const vals = pc >= 0 ? [num(c[pc])].filter(v => v > 0) : c.filter(v => v !== name).map(num).filter(v => v >= 1000 && !isYear(v));
+    if (name && vals.length){ data = true; out.push([name, Math.max(...vals)]); }
     else if (!data) c.join(" ").replace(/(19|20)\d\d/g, y => years.add(+y));
   });
   if (!years.size) (fname.match(/(19|20)\d\d/g) || []).forEach(y => years.add(+y));
@@ -794,13 +824,7 @@ function buildData(){
   if (!prov.length) throw new Error("format");
   return { prov, yrs, tot };
 }
-/* membandingkan jumlah seluruh provinsi dengan total resmi BPS (bila berkas memuatnya) */
-function crossCheck(){
-  const t = YRS.map((y, k) => { const sum = PROV.reduce((a, w) => a + w[k + 1], 0), o = TOT[y];
-    return o ? `${y}: ${Math.abs(sum - o) / o < 0.001 ? "cocok" : "selisih " + fmtP(sum - o) + " jiwa"}` : `${y}: tanpa pembanding`; });
-  return `Jumlah seluruh provinsi dibandingkan total resmi BPS, ${t.join(" · ")}.`;
-}
-async function showData(label, hash, bundled){
+async function showData(label){
   const d = buildData();
   if (d.yrs.length < 2){
     $("dsrc").innerHTML = `Terbaca: <b>${esc(FILES.join(", "))}</b>, baru data tahun ${d.yrs.join(", ")}. Seret juga berkas tahun lain (mis. tabel BPS 1971–2015 untuk 2000 dan 2010) agar laju pertumbuhan dapat dihitung.`;
@@ -808,26 +832,8 @@ async function showData(label, hash, bundled){
   }
   PROV = d.prov; YRS = d.yrs; TOT = d.tot;
   initBps();
-    $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi; tahun ${YRS.join(", ")})${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}.${bundled ? " Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>." : ""}${YRS.includes(2020) ? "" : " Data SP2020 belum ada: seret juga berkas SP2020 untuk periode 2010–2020."} ${crossCheck()}`;
-  if ($("trace").onclick) $("trace").onclick();
-}
-async function applyData(buf, label){
-  const list = tableToList(new TextDecoder().decode(buf).split(/\r?\n/).map(splitLine), label);
-  if (!list.length) throw new Error("format");
-  STORE = new Map(); FILES = []; addList(list, label);
-  let hash = "";
-  try { hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buf))].map(b => b.toString(16).padStart(2, "0")).join(""); } catch (e) {}
-  await showData(label, hash, true);
-}
-function dataFail(msg){
-  $("bpsT").innerHTML = msg ? `<p>${esc(msg)}</p>` : "";
-  /* kontrol yang bergantung pada dataset dinonaktifkan agar tidak tampak kosong atau tidak berfungsi */
-  ["bpsW", "bpsP", "useBps"].forEach(id => { $(id).disabled = true; });
-  $("bpsW").innerHTML = $("bpsP").innerHTML = "";
-  $("wil").innerHTML = "<option>Seluruh Wilayah (Indonesia)</option>"; /* label sesuai nilai bawaan P₀ dan r (Indonesia, 2010–2020) */
-  $("src").textContent = "Sumber nilai P₀ dan r: nilai bawaan Seluruh Wilayah (Indonesia) 2010–2020 (dataset BPS belum dimuat). Ubah manual atau seret berkas dataset ke kotak di atas.";
-  ["p0", "r"].forEach(id => $(id).addEventListener("input", () => { $("src").textContent = "Sumber nilai P₀ dan r: input manual (bukan dari dataset)."; }));
-}
+    $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi; tahun ${YRS.join(", ")}).${YRS.includes(2020) ? "" : " Data SP2020 belum ada: seret juga berkas SP2020 untuk periode 2010–2020."}`;
+  }
 /* JSON -> baris tabel: larik objek, larik larik, objek berisi larik, atau objek {wilayah: {tahun: nilai}} */
 function jsonRows(j){
   if (!Array.isArray(j) && j && typeof j === "object"){
@@ -859,19 +865,15 @@ dd.ondragover = e => { e.preventDefault(); dd.classList.add("on"); };
 dd.ondragleave = () => dd.classList.remove("on");
 ["dragover", "drop"].forEach(t => addEventListener(t, e => { if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) e.preventDefault(); }));
 dd.ondrop = e => { e.preventDefault(); dd.classList.remove("on"); loadDs(e.dataTransfer.files); };
-(async () => {
-  for (const u of DATA_FILES){
-    try { const r = await fetch(u); if (!r.ok) continue; await applyData(await r.arrayBuffer(), u); return; } catch (e) {}
-  }
-  dataFail();
-})();
 async function readTables(f){
   if (/\.xlsx?$/i.test(f.name)){ await loadX(); const wb = XLSX.read(await f.arrayBuffer()); return wb.SheetNames.map(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true })); }
   return [(await f.text()).split(/\r?\n/).map(splitLine)];
 }
 let pj = null;
 const proj = () => {
-  const p0 = +$("p0").value, x = 1 + (+$("r").value) / 100, y0 = (+$("y0").value | 0) || 2020, hz = Math.min(100, Math.max(1, (+$("hz").value | 0) || 1)), wil = $("wil").value.trim() || "wilayah";
+  const q = params(), y0 = +$("y0").value | 0;
+  if (!q || !y0){ $("pcap").textContent = q ? "Isi tahun dasar proyeksi." : ""; return; }
+  const { p0, x } = q, hz = Math.min(100, Math.max(1, (+$("hz").value | 0) || 1)), wil = wilName();
   const xs = [], v = [];
   let h = `<table><thead><tr><th>Tahun</th><th>t</th><th>P(t), ${esc(wil)}</th><th>Pertambahan</th></tr></thead><tbody>`;
   for (let t = 0; t <= hz; t++){ const p = p0 * rec(x, t); xs.push(y0 + t); v.push(p); h += `<tr><td>${y0 + t}</td><td>${t}</td><td>${fmtP(p)}</td><td>${t ? fmtP(p - v[t - 1]) : "–"}</td></tr>`; }
@@ -883,14 +885,21 @@ $("proj").onclick = () => { pj = proj; proj(); };
 
 /* ---------- jejak langkah ---------- */
 $("trace").onclick = () => {
-  const n = Math.min(30, Math.max(1, (+$("tn").value | 0) || 1)), x = 1 + (+$("r").value) / 100, f = v => v.toFixed(4);
+  const n = Math.min(30, Math.max(1, (+$("tn").value | 0) || 1)), x = params()?.x, f = v => v.toFixed(4);
+  if (!x) return;
   let a = "", h = 1;
   for (let i = 1; i <= n; i++){ h *= x; a += `<li>i = ${i}: hasil = x<sup>${i}</sup> = ${f(h)}</li>`; }
   const calls = [], ret = [];
   (function g(m){ calls.push(m); if (m === 0){ ret.push("n = 0: kembalikan 1"); return 1; } const q = g(m >> 1), v = (m & 1) ? q * q * x : q * q; ret.push(`n = ${m}: ${(m & 1) ? "h × h × x" : "h × h"} = x<sup>${m}</sup> = ${f(v)}`); return v; })(n);
   $("trc").innerHTML = `<div><h3>Iteratif · ${n} perkalian</h3><ol>${a}</ol></div><div><h3>Rekursif · ${recOps(n)} perkalian</h3><p>Pemanggilan: ${calls.map(m => "n = " + m).join(" → ")}</p><ol>${ret.map(r => `<li>${r}</li>`).join("")}</ol></div>`;
 };
-$("trace").onclick();
+document.querySelectorAll("input[name=src_mode]").forEach(e => { e.onchange = setMode; });
+["p0", "r", "y0", "wilm"].forEach(id => $(id).addEventListener("input", () => {
+  if (srcMode() !== "man") return;
+  MAN = { p0: $("p0").value, r: $("r").value, y0: $("y0").value, wil: $("wilm").value };
+  clearResults(); gate();
+}));
+["bpsW", "bpsP", "useBps"].forEach(id => { $(id).disabled = true; });
 
 /* ---------- ekspor ---------- */
 let dl = null;
@@ -948,6 +957,7 @@ function labelTheme(){ themeBtns.forEach(b => b.textContent = isDark() ? "☀ Mo
 labelTheme();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", labelTheme);
 show();
+setMode();
 </script>
 </body>
 </html>
