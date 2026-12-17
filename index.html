@@ -715,7 +715,8 @@ function initBps(){
 ["bpsW", "bpsP", "useBps"].forEach(id => { $(id).disabled = false; });
 $("bpsT").innerHTML = "<table><thead><tr><th>Provinsi</th>" + YRS.map(y => `<th>${y}</th>`).join("") + "</tr></thead><tbody>" +
   PROV.map(w => `<tr><td>${w[0]}</td>${w.slice(1).map(v => `<td>${v ? fmtP(v) : "–"}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
-const ALL = ["Seluruh Wilayah (Indonesia)", ...YRS.map((y, k) => PROV.reduce((a, w) => a + w[k + 1], 0))];
+const SUMP = YRS.map((y, k) => PROV.reduce((a, w) => a + w[k + 1], 0));
+const ALL = ["Seluruh Wilayah (Indonesia)", ...YRS.map((y, k) => TOT[y] || SUMP[k])]; /* utamakan total resmi BPS; jumlah provinsi hanya cadangan */
 const LIST = [ALL, ...PROV];
 $("bpsW").innerHTML = LIST.filter(w => ptsOf(w).length > 1).map(w => `<option${w[0] === "Seluruh Wilayah (Indonesia)" ? " selected" : ""}>${w[0]}</option>`).join("");
 const selPts = () => ptsOf(LIST.find(w => w[0] === $("bpsW").value));
@@ -743,12 +744,17 @@ const niceName = k => k.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())
 const cellStr = v => String(v == null ? "" : v).trim();
 /* tabel BPS satu tahun (mis. SP2020 salinan dari situs): satu baris per wilayah, tahun dari judul atau nama berkas */
 function extractSingle(rows, fname){
-  const years = new Set(); let data = false; const out = [];
+  const years = new Set(); let data = false, pc = -1; const out = [];
+  /* kolom jumlah penduduk dikenali dari judul kolom; kolom lain (kepadatan, laju, rasio) tidak boleh terpilih */
+  const isPopHead = t => /jumlah\s*penduduk|^population\b|^penduduk$/i.test(t) && !/laju|growth|persen|percent|kepadatan|density|rasio|ratio/i.test(t);
   rows.forEach(r => {
     const c = Array.from(r, cellStr);
     const name = c.find(v => /[a-z]{3}/i.test(v)) || "";
-    const vals = c.filter(v => v !== name).map(num).filter(v => v >= 1000 && !isYear(v));
-    if (name && vals.length){ data = true; out.push([name, Math.max(...vals)]); }
+    if (!data){ const j = c.findIndex(isPopHead); if (j >= 0 && c.filter(Boolean).length >= 3) pc = j; } /* baris judul terakhir sebelum data yang dipakai */
+    let val;
+    if (pc >= 0){ val = num(c[pc]); if (!(val > 0) || isYear(val)) val = NaN; }
+    else { const vals = c.filter(v => v !== name).map(num).filter(v => v >= 1000 && !isYear(v)); val = vals.length ? vals[0] : NaN; }
+    if (name && val === val){ data = true; out.push([name, val]); }
     else if (!data) c.join(" ").replace(/(19|20)\d\d/g, y => years.add(+y));
   });
   if (!years.size) (fname.match(/(19|20)\d\d/g) || []).forEach(y => years.add(+y));
@@ -788,6 +794,12 @@ function buildData(){
   if (!prov.length) throw new Error("format");
   return { prov, yrs, tot };
 }
+/* membandingkan jumlah seluruh provinsi dengan total resmi BPS (bila berkas memuatnya) */
+function crossCheck(){
+  const t = YRS.map((y, k) => { const sum = PROV.reduce((a, w) => a + w[k + 1], 0), o = TOT[y];
+    return o ? `${y}: ${Math.abs(sum - o) / o < 0.001 ? "cocok" : "selisih " + fmtP(sum - o) + " jiwa"}` : `${y}: tanpa pembanding`; });
+  return `Jumlah seluruh provinsi dibandingkan total resmi BPS, ${t.join(" · ")}.`;
+}
 async function showData(label, hash, bundled){
   const d = buildData();
   if (d.yrs.length < 2){
@@ -796,7 +808,7 @@ async function showData(label, hash, bundled){
   }
   PROV = d.prov; YRS = d.yrs; TOT = d.tot;
   initBps();
-    $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi; tahun ${YRS.join(", ")})${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}.${bundled ? " Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>." : ""}${YRS.includes(2020) ? "" : " Data SP2020 belum ada: seret juga berkas SP2020 untuk periode 2010–2020."}`;
+    $("dsrc").innerHTML = `Dataset dimuat dari <b>${esc(label)}</b> (${PROV.length} provinsi; tahun ${YRS.join(", ")})${hash ? `, SHA-256 <code style="word-break:break-all">${hash}</code>` : ""}.${bundled ? " Rincian sumber dan cara audit ada di <b>data/SUMBER.md</b>." : ""}${YRS.includes(2020) ? "" : " Data SP2020 belum ada: seret juga berkas SP2020 untuk periode 2010–2020."} ${crossCheck()}`;
   if ($("trace").onclick) $("trace").onclick();
 }
 async function applyData(buf, label){
